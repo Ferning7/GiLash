@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GiLash — Agenda</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/imagens/icons/logo.ico">
+  <link rel="stylesheet" href="/css/app.css">
+
+  <!--
+    Esta página existe por dois motivos:
+
+    1. O roteador de assets do Cloudflare responde a requisições de
+       navegação (Sec-Fetch-Mode: navigate) ANTES do Worker. Sem um
+       index.html aqui, abrir a raiz no navegador caía direto na
+       página 404 — o redirecionamento do Worker nunca chegava a rodar.
+       Com curl parecia funcionar, porque curl não manda esse cabeçalho.
+
+    2. O link de recuperação de senha volta do Supabase com os dados
+       num #fragmento, e fragmento não é enviado ao servidor. Só o
+       navegador enxerga — então é aqui que ele é lido e encaminhado
+       para /entrar, que sabe tratá-lo.
+  -->
+  <noscript><meta http-equiv="refresh" content="0; url=/agendar"></noscript>
+</head>
+<body>
+  <div class="container container-estreito">
+    <div class="carregando" style="padding-top:4rem;">Abrindo a agenda</div>
+    <noscript>
+      <p class="centro mt">
+        <a class="btn btn-ouro btn-bloco" href="/agendar">Ir para a agenda</a>
+      </p>
+    </noscript>
+  </div>
+
+  <script type="module" src="/js/inicio.js"></script>
+</body>
+</html>

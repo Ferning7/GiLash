@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerenciador — GiLash</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/imagens/icons/logo.ico">
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/gerenciador.css">
+</head>
+<body>
+
+  <header class="topo">
+    <a href="/agendar" class="topo-logo">Gi<span>Lash</span></a>
+    <span class="selo selo-ouro" style="margin-left:.5rem;">Gerenciador</span>
+    <nav class="topo-nav">
+      <button type="button" id="btnSair">Sair</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <!-- Cinco destinos, nenhum fora da tela.
+           Sete abas numa tira rolável escondiam Resumo e Ajustes no celular:
+           o que não aparece, ninguém lembra que existe. -->
+      <nav class="navbar" role="tablist" aria-label="Seções do gerenciador">
+        <button class="nav-item ativa" data-aba="agenda" role="tab" aria-selected="true">
+          <span class="nav-ico" aria-hidden="true">📅</span><span>Agenda</span>
+        </button>
+        <button class="nav-item" data-aba="clientes" role="tab" aria-selected="false">
+          <span class="nav-ico" aria-hidden="true">👥</span><span>Clientes</span>
+        </button>
+        <button class="nav-item" data-aba="whatsapp" role="tab" aria-selected="false">
+          <span class="nav-ico" aria-hidden="true">💬</span><span>Mensagens</span>
+          <span class="nav-badge oculto" id="badgeZap" aria-hidden="true"></span>
+        </button>
+        <button class="nav-item" data-aba="resumo" role="tab" aria-selected="false">
+          <span class="nav-ico" aria-hidden="true">📊</span><span>Resumo</span>
+        </button>
+        <button class="nav-item" data-aba="ajustes" role="tab" aria-selected="false">
+          <span class="nav-ico" aria-hidden="true">⚙️</span><span>Ajustes</span>
+        </button>
+      </nav>
+
+      <!-- Sem o WhatsApp da barbearia, três coisas não funcionam: o
+           cliente não confirma o agendamento, não avisa cancelamento e
+           não avisa remarcação. Vale gritar. -->
+      <div id="avisoSemZap" class="aviso oculto" role="alert">
+        <strong>Falta seu WhatsApp.</strong> Sem ele o cliente não consegue te avisar
+        quando agenda, cancela ou remarca.
+        <button class="btn btn-p mt-p" type="button" id="irParaAjustes"
+                style="display:block">Preencher agora</button>
+      </div>
+
+      <!-- ══════════ AGENDA — dia, semana e mês ══════════ -->
+      <section data-painel="agenda">
+
+        <div class="segmentos" role="tablist" aria-label="Como ver a agenda">
+          <button class="segmento ativo" data-vista="dia"    role="tab">Dia</button>
+          <button class="segmento"       data-vista="semana" role="tab">Semana</button>
+          <button class="segmento"       data-vista="mes"    role="tab">Mês</button>
+        </div>
+
+        <!-- ── DIA ── -->
+        <div data-vista="dia">
+        <div class="nav-dia">
+          <button class="cal-seta" type="button" id="diaAnterior" aria-label="Dia anterior">‹</button>
+          <input class="entrada nav-dia-data" type="date" id="dataPicker">
+          <button class="cal-seta" type="button" id="diaSeguinte" aria-label="Próximo dia">›</button>
+          <button class="btn btn-fantasma btn-p" type="button" id="btnHoje">Hoje</button>
+        </div>
+
+        <div class="resumo-dia" id="resumoDia"></div>
+
+        <div class="acoes-dia">
+          <button class="btn btn-ouro btn-p" type="button" id="btnNovoAg">+ Encaixar cliente</button>
+          <button class="btn btn-p" type="button" id="btnBloquearHora">Bloquear horário</button>
+          <button class="btn btn-p" type="button" id="btnEditarDia">Editar o dia</button>
+        </div>
+
+        <section class="painel">
+          <h2 class="painel-titulo" id="tituloAgendaDia">Agenda</h2>
+          <div id="agendaDia"><div class="carregando">Carregando</div></div>
+        </section>
+        </div>
+
+        <!-- ── SEMANA ── -->
+        <div data-vista="semana" class="oculto">
+          <div class="nav-dia">
+            <button class="cal-seta" type="button" id="semanaAnterior" aria-label="Semana anterior">‹</button>
+            <span class="nav-dia-rotulo" id="rotuloSemana"></span>
+            <button class="cal-seta" type="button" id="semanaSeguinte" aria-label="Próxima semana">›</button>
+            <button class="btn btn-fantasma btn-p" type="button" id="btnSemanaAtual">Esta semana</button>
+          </div>
+          <div id="gradeSemana"><div class="carregando">Carregando</div></div>
+        </div>
+
+        <!-- ── MÊS ── -->
+        <div data-vista="mes" class="oculto">
+          <div class="nav-dia">
+            <button class="cal-seta" type="button" id="mesAnterior" aria-label="Mês anterior">‹</button>
+            <span class="nav-dia-rotulo" id="rotuloMes"></span>
+            <button class="cal-seta" type="button" id="mesSeguinte" aria-label="Próximo mês">›</button>
+            <button class="btn btn-fantasma btn-p" type="button" id="btnMesHoje">Este mês</button>
+          </div>
+
+          <div class="mes-total" id="mesTotal"></div>
+          <div id="gradeMes"><div class="carregando">Carregando</div></div>
+
+          <div class="legenda-mes">
+            <span><i class="pt cheio"></i> com atendimento</span>
+            <span><i class="pt fechado"></i> fechado</span>
+            <span><i class="pt alterado"></i> horário alterado</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════ RESUMO DO MÊS ══════════ -->
+      <section data-painel="resumo" class="oculto">
+        <div class="nav-dia">
+          <button class="cal-seta" type="button" id="mesAnteriorResumo" aria-label="Mês anterior">‹</button>
+          <span class="nav-dia-rotulo" id="rotuloMesResumo"></span>
+          <button class="cal-seta" type="button" id="mesSeguinteResumo" aria-label="Próximo mês">›</button>
+          <button class="btn btn-fantasma btn-p" type="button" id="btnMesAtual">Este mês</button>
+        </div>
+
+        <div id="painelResumo"><div class="carregando">Carregando</div></div>
+      </section>
+
+      <!-- ══════════ CLIENTES ══════════ -->
+      <section data-painel="clientes" class="oculto">
+        <div class="campo">
+          <input class="entrada" type="search" id="buscaCliente"
+                 placeholder="Buscar por nome ou telefone">
+        </div>
+        <div class="lista" id="listaClientes"><div class="carregando">Carregando</div></div>
+      </section>
+
+      <!-- ══════════ WHATSAPP ══════════ -->
+      <section data-painel="whatsapp" class="oculto">
+        <div class="aviso aviso-info">
+          As mensagens já vêm escritas. Toque em enviar, confira e mande —
+          sem custo e sem cadastro na Meta.
+        </div>
+
+        <section class="painel">
+          <h2 class="painel-titulo">Lembretes de amanhã</h2>
+          <div class="lista" id="filaLembretes"><div class="carregando">Carregando</div></div>
+        </section>
+
+        <section class="painel">
+          <h2 class="painel-titulo">Sumidos há mais de 30 dias</h2>
+          <div class="lista" id="filaSumidos"><div class="carregando">Carregando</div></div>
+        </section>
+      </section>
+
+      <!-- ══════════ AJUSTES ══════════ -->
+      <!-- Reservas fixas abre a seção: das configurações, é a única que
+           ele mexe toda semana. Horário, serviços e regras se acertam
+           uma vez e ficam quietos. -->
+      <section data-painel="ajustes" class="oculto">
+        <h2 class="secao-titulo">Reservas fixas</h2>
+        <div class="aviso aviso-info">
+          Reserva fixa segura o horário de quem tem mensalidade. O horário some da
+          agenda pública sozinho, toda semana, sem você precisar marcar nada.
+        </div>
+
+        <section class="painel">
+          <h2 class="painel-titulo">Nova reserva</h2>
+          <form id="formBloqueio">
+            <div class="campo">
+              <label class="rotulo" for="blqTitulo">Quem / o quê</label>
+              <input class="entrada" type="text" id="blqTitulo" required
+                     placeholder="Ex: João — mensalista, ou Almoço">
+            </div>
+
+            <div class="campo">
+              <label class="rotulo">Repete?</label>
+              <div class="opcoes">
+                <label class="opcao">
+                  <input type="radio" name="tipoBlq" value="recorrente" checked>
+                  <span>Toda semana</span>
+                </label>
+                <label class="opcao">
+                  <input type="radio" name="tipoBlq" value="avulso">
+                  <span>Só uma vez</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="campo" id="campoDow">
+              <label class="rotulo" for="blqDow">Dia da semana</label>
+              <select class="entrada" id="blqDow">
+                <option value="1">Segunda</option>
+                <option value="2">Terça</option>
+                <option value="3">Quarta</option>
+                <option value="4">Quinta</option>
+                <option value="5">Sexta</option>
+                <option value="6">Sábado</option>
+                <option value="0">Domingo</option>
+              </select>
+            </div>
+
+            <div class="campo oculto" id="campoData">
+              <label class="rotulo" for="blqData">Data</label>
+              <input class="entrada" type="date" id="blqData">
+            </div>
+
+            <div class="linha">
+              <div class="campo">
+                <label class="rotulo" for="blqInicio">Começa</label>
+                <input class="entrada" type="time" id="blqInicio" step="900" value="15:00" required>
+              </div>
+              <div class="campo">
+                <label class="rotulo" for="blqFim">Termina</label>
+                <input class="entrada" type="time" id="blqFim" step="900" value="16:00" required>
+              </div>
+            </div>
+
+            <div class="linha" id="camposVigencia">
+              <div class="campo">
+                <label class="rotulo" for="blqDe">A partir de</label>
+                <input class="entrada" type="date" id="blqDe">
+              </div>
+              <div class="campo">
+                <label class="rotulo" for="blqAte">Até (opcional)</label>
+                <input class="entrada" type="date" id="blqAte">
+                <div class="dica">Deixe vazio para não ter prazo.</div>
+              </div>
+            </div>
+
+            <div class="campo">
+              <label class="rotulo" for="blqTelefone">WhatsApp (opcional)</label>
+              <input class="entrada" type="tel" id="blqTelefone" inputmode="numeric"
+                     placeholder="(31) 90000-0000">
+              <div class="dica">Guardado para você falar com essa pessoa em um toque.</div>
+            </div>
+
+            <button class="btn btn-ouro btn-bloco" type="submit" id="btnSalvarBloqueio">
+              Criar reserva
+            </button>
+          </form>
+        </section>
+
+        <section class="painel">
+          <h2 class="painel-titulo">Reservas ativas</h2>
+          <div class="lista" id="listaBloqueios"><div class="carregando">Carregando</div></div>
+        </section>
+
+        <section class="painel">
+          <h2 class="painel-titulo">Dias alterados</h2>
+          <div class="lista" id="listaExcecoes"><div class="carregando">Carregando</div></div>
+          <button class="btn btn-fantasma btn-bloco mt" type="button" id="btnLimparExcecoes">
+            Voltar todos ao horário padrão
+          </button>
+        </section>
+
+
+        <h2 class="secao-titulo">Funcionamento</h2>
+        <section class="painel">
+          <h2 class="painel-titulo">Horário padrão da semana</h2>
+          <div id="horarioSemana"><div class="carregando">Carregando</div></div>
+          <button class="btn btn-ouro btn-bloco mt" type="button" id="btnSalvarSemana">
+            Salvar horário da semana
+          </button>
+        </section>
+
+        <section class="painel">
+          <h2 class="painel-titulo">Serviços e preços</h2>
+          <div id="listaServicosCfg"><div class="carregando">Carregando</div></div>
+          <button class="btn btn-fantasma btn-bloco mt-p" type="button" id="btnAddServico">
+            + Adicionar serviço
+          </button>
+          <button class="btn btn-ouro btn-bloco mt-p" type="button" id="btnSalvarServicos">
+            Salvar serviços
+          </button>
+        </section>
+
+        <section class="painel">
+          <h2 class="painel-titulo">Regras de agendamento</h2>
+          <div class="linha">
+            <div class="campo">
+              <label class="rotulo" for="cfgSlot">Intervalo entre horários</label>
+              <select class="entrada" id="cfgSlot">
+                <option value="15">15 minutos</option>
+                <option value="20">20 minutos</option>
+                <option value="30">30 minutos</option>
+                <option value="60">1 hora</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label class="rotulo" for="cfgAntecedencia">Antecedência mínima</label>
+              <select class="entrada" id="cfgAntecedencia">
+                <option value="0">Sem mínimo</option>
+                <option value="30">30 minutos</option>
+                <option value="60">1 hora</option>
+                <option value="120">2 horas</option>
+                <option value="1440">1 dia</option>
+              </select>
+            </div>
+          </div>
+          <div class="linha">
+            <div class="campo">
+              <label class="rotulo" for="cfgDias">Agendar até</label>
+              <select class="entrada" id="cfgDias">
+                <option value="7">1 semana à frente</option>
+                <option value="15">15 dias à frente</option>
+                <option value="30">30 dias à frente</option>
+                <option value="60">60 dias à frente</option>
+                <option value="90">90 dias à frente</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label class="rotulo" for="cfgMaxAtivos">Horários em aberto por cliente</label>
+              <select class="entrada" id="cfgMaxAtivos">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="5">5</option>
+              </select>
+              <div class="dica">Segura quem tenta entupir a agenda.</div>
+            </div>
+          </div>
+          <div class="campo">
+            <label class="rotulo" for="cfgWhatsapp">Seu WhatsApp</label>
+            <input class="entrada" type="tel" id="cfgWhatsapp" inputmode="numeric"
+                   placeholder="(31) 90000-0000">
+            <div class="dica">É para onde o cliente manda a confirmação depois de agendar.</div>
+          </div>
+          <button class="btn btn-ouro btn-bloco" type="button" id="btnSalvarConfig">
+            Salvar regras
+          </button>
+        </section>
+
+        <section class="painel">
+          <h2 class="painel-titulo">Contato da barbearia</h2>
+          <p class="dica" style="margin:-.4rem 0 1rem;">
+            Aparece no rodapé das telas do cliente. Deixe em branco o que não quiser mostrar.
+          </p>
+
+          <div class="campo">
+            <label class="rotulo" for="cfgEndereco">Endereço</label>
+            <input class="entrada" type="text" id="cfgEndereco" maxlength="200"
+                   placeholder="Rua Exemplo, 123 · Sala 4 — Bairro">
+          </div>
+
+          <div class="campo">
+            <label class="rotulo" for="cfgInstagram">Instagram</label>
+            <input class="entrada" type="text" id="cfgInstagram" maxlength="60"
+                   placeholder="seuperfil">
+            <div class="dica">Só o perfil — pode colar com @ ou o link inteiro que a gente limpa.</div>
+          </div>
+
+          <div class="campo">
+            <label class="rotulo" for="cfgMaps">Link do Google Maps (opcional)</label>
+            <input class="entrada" type="url" id="cfgMaps" maxlength="500"
+                   placeholder="https://maps.app.goo.gl/...">
+            <div class="dica">Com ele, o endereço no rodapé vira link e abre o mapa.</div>
+          </div>
+
+          <button class="btn btn-ouro btn-bloco" type="button" id="btnSalvarContato">
+            Salvar contato
+          </button>
+        </section>
+      </section>
+
+    </div>
+  </main>
+
+
+  <!-- ══════════ MODAL: AGENDAMENTO ══════════ -->
+  <div class="modal-overlay" id="modalAg">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalAgTitulo">
+      <div class="modal-title" id="modalAgTitulo">Encaixar cliente</div>
+      <form id="formAg">
+        <div class="campo">
+          <label class="rotulo" for="agNome">Nome</label>
+          <input class="entrada" type="text" id="agNome" required placeholder="Nome do cliente">
+        </div>
+        <div class="campo">
+          <label class="rotulo" for="agTelefone">WhatsApp</label>
+          <input class="entrada" type="tel" id="agTelefone" inputmode="numeric"
+                 placeholder="(31) 90000-0000">
+        </div>
+        <div class="campo">
+          <label class="rotulo" for="agServico">Serviço</label>
+          <select class="entrada" id="agServico" required></select>
+        </div>
+        <div class="linha">
+          <div class="campo">
+            <label class="rotulo" for="agData">Data</label>
+            <input class="entrada" type="date" id="agData" required>
+          </div>
+          <div class="campo">
+            <label class="rotulo" for="agHorario">Horário</label>
+            <input class="entrada" type="time" id="agHorario" step="900" required>
+          </div>
+        </div>
+        <div class="campo">
+          <label class="rotulo" for="agObs">Observação</label>
+          <textarea class="entrada" id="agObs" placeholder="Opcional"></textarea>
+        </div>
+        <div class="aviso oculto" id="avisoAg" role="alert"></div>
+        <div class="modal-actions">
+          <button class="modal-btn-cancel" type="button" data-fechar="modalAg">Cancelar</button>
+          <button class="modal-btn-confirm" type="submit" id="btnSalvarAg">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ══════════ MODAL: EDITAR O DIA ══════════ -->
+  <div class="modal-overlay" id="modalDia">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalDiaTitulo">
+      <div class="modal-title" id="modalDiaTitulo">Editar o dia</div>
+      <div class="modal-sub" id="modalDiaSub"></div>
+      <form id="formDia">
+        <div class="campo">
+          <div class="opcoes">
+            <label class="opcao">
+              <input type="radio" name="modoDia" value="fechar" checked>
+              <span>Não abro nesse dia</span>
+            </label>
+            <label class="opcao">
+              <input type="radio" name="modoDia" value="horario">
+              <span>Abro em outro horário</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="linha oculto" id="camposHorarioDia">
+          <div class="campo">
+            <label class="rotulo" for="diaAbre">Abre</label>
+            <input class="entrada" type="time" id="diaAbre" step="900" value="09:00">
+          </div>
+          <div class="campo">
+            <label class="rotulo" for="diaFecha">Fecha</label>
+            <input class="entrada" type="time" id="diaFecha" step="900" value="20:00">
+          </div>
+        </div>
+
+        <div class="campo">
+          <label class="rotulo" for="diaMotivo">Motivo (opcional)</label>
+          <input class="entrada" type="text" id="diaMotivo" placeholder="Ex: Viagem, feriado, médico">
+        </div>
+
+        <div class="campo">
+          <label class="rotulo" for="diaAte">Repetir até (opcional)</label>
+          <input class="entrada" type="date" id="diaAte">
+          <div class="dica">Aplica de uma vez para todos os dias do período.</div>
+        </div>
+
+        <div class="aviso oculto" id="avisoDia" role="alert"></div>
+
+        <div class="modal-actions">
+          <button class="modal-btn-cancel" type="button" data-fechar="modalDia">Cancelar</button>
+          <button class="modal-btn-confirm" type="submit" id="btnSalvarDia">Aplicar</button>
+        </div>
+      </form>
+      <button class="btn btn-fantasma btn-bloco mt-p" type="button" id="btnRestaurarDia">
+        Voltar ao horário padrão
+      </button>
+    </div>
+  </div>
+
+  <!-- ══════════ MODAL: AVISAR QUEM PERDEU O HORÁRIO ══════════ -->
+  <!-- Aparece depois de fechar ou encurtar um dia que tinha gente
+       marcada. Os horários já foram cancelados; falta a parte que só
+       uma pessoa faz — dizer isso a quem estava contando com ele. -->
+  <div class="modal-overlay" id="modalAvisos">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalAvisosTitulo">
+      <div class="modal-title" id="modalAvisosTitulo">Avise quem perdeu o horário</div>
+      <div class="modal-sub">
+        Os horários já foram cancelados. As mensagens estão prontas — confira e envie.
+      </div>
+      <div id="listaAvisos"></div>
+      <div class="modal-actions">
+        <button class="modal-btn-confirm" type="button" data-fechar="modalAvisos">Pronto</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ MODAL: FICHA DO CLIENTE ══════════ -->
+  <div class="modal-overlay" id="modalCliente">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-title" id="clienteNome">Cliente</div>
+      <div class="modal-sub" id="clienteSub"></div>
+      <div id="clienteHistorico"></div>
+      <div class="modal-actions mt">
+        <button class="modal-btn-cancel" type="button" data-fechar="modalCliente">Fechar</button>
+        <button class="modal-btn-confirm perigo" type="button" id="btnBloquearCliente">Bloquear</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/gerenciador.js"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar — GiLash</title>
+  <meta name="description" content="Acesse sua conta para agendar seu horário na GiLash.">
+  <link rel="icon" href="/imagens/icons/logo.ico">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+  <header class="topo">
+    <a href="/entrar" class="topo-logo">Gi<span>Lash</span></a>
+    <nav class="topo-nav">
+      <!-- A vitrine é outro domínio; o endereço vem de /api/config -->
+      <a href="#" data-vitrine class="oculto">A barbearia</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container container-estreito">
+
+      <h1 class="titulo-pagina" id="tituloPagina">Entrar</h1>
+      <p class="sub-pagina" id="subPagina">Acesse sua conta para agendar seu horário.</p>
+
+      <div id="aviso" class="aviso oculto" role="alert"></div>
+
+      <!-- ── LOGIN ── -->
+      <section class="painel" id="painelLogin">
+        <form id="formLogin" novalidate>
+          <div class="campo">
+            <label class="rotulo" for="loginEmail">Email</label>
+            <input class="entrada" type="email" id="loginEmail" autocomplete="email"
+                   placeholder="voce@email.com" required>
+          </div>
+          <div class="campo">
+            <label class="rotulo" for="loginSenha">Senha</label>
+            <input class="entrada" type="password" id="loginSenha"
+                   autocomplete="current-password" placeholder="Sua senha" required>
+          </div>
+          <button class="btn btn-ouro btn-bloco" type="submit" id="btnEntrar">Entrar</button>
+        </form>
+
+        <div class="centro mt">
+          <button class="btn btn-fantasma btn-p" type="button" data-ir="recuperar">
+            Esqueci minha senha
+          </button>
+        </div>
+      </section>
+
+      <p class="centro" style="color:var(--gray-mid);font-size:.87rem;" id="rodapeLogin">
+        Ainda não tem conta?
+        <button class="btn btn-fantasma btn-p" type="button" data-ir="cadastro"
+                style="margin-left:.3rem;">Criar conta</button>
+      </p>
+
+      <!-- ── CADASTRO ── -->
+      <section class="painel oculto" id="painelCadastro">
+        <form id="formCadastro" novalidate>
+          <div class="campo">
+            <label class="rotulo" for="cadNome">Nome completo</label>
+            <input class="entrada" type="text" id="cadNome" autocomplete="name"
+                   placeholder="Como podemos te chamar" required>
+            <div class="erro-campo" id="erroCadNome">Informe seu nome.</div>
+          </div>
+          <div class="campo">
+            <label class="rotulo" for="cadTelefone">WhatsApp</label>
+            <input class="entrada" type="tel" id="cadTelefone" autocomplete="tel"
+                   placeholder="(31) 90000-0000" inputmode="numeric" required>
+            <div class="dica">É por aqui que o barbeiro fala com você sobre o horário.</div>
+            <div class="erro-campo" id="erroCadTelefone">Informe um telefone válido.</div>
+          </div>
+          <div class="campo">
+            <label class="rotulo" for="cadEmail">Email</label>
+            <input class="entrada" type="email" id="cadEmail" autocomplete="email"
+                   placeholder="voce@email.com" required>
+            <div class="erro-campo" id="erroCadEmail">Informe um email válido.</div>
+          </div>
+          <div class="campo">
+            <label class="rotulo" for="cadSenha">Senha</label>
+            <input class="entrada" type="password" id="cadSenha" autocomplete="new-password"
+                   placeholder="Mínimo 6 caracteres" minlength="6" required>
+            <div class="erro-campo" id="erroCadSenha">A senha precisa ter ao menos 6 caracteres.</div>
+          </div>
+          <button class="btn btn-ouro btn-bloco" type="submit" id="btnCadastrar">Criar conta</button>
+        </form>
+
+        <div class="centro mt">
+          <button class="btn btn-fantasma btn-p" type="button" data-ir="login">
+            Já tenho conta
+          </button>
+        </div>
+      </section>
+
+      <!-- ── RECUPERAR SENHA ── -->
+      <section class="painel oculto" id="painelRecuperar">
+        <form id="formRecuperar" novalidate>
+          <div class="campo">
+            <label class="rotulo" for="recEmail">Email da conta</label>
+            <input class="entrada" type="email" id="recEmail" autocomplete="email"
+                   placeholder="voce@email.com" required>
+            <div class="dica">Enviamos um link para você criar uma senha nova.</div>
+          </div>
+          <button class="btn btn-ouro btn-bloco" type="submit" id="btnRecuperar">
+            Enviar link
+          </button>
+        </form>
+
+        <div class="centro mt">
+          <button class="btn btn-fantasma btn-p" type="button" data-ir="login">Voltar</button>
+        </div>
+      </section>
+
+      <!-- ── NOVA SENHA (chega pelo link do email) ── -->
+      <section class="painel oculto" id="painelNovaSenha">
+        <form id="formNovaSenha" novalidate>
+          <div class="campo">
+            <label class="rotulo" for="novaSenha">Nova senha</label>
+            <input class="entrada" type="password" id="novaSenha" autocomplete="new-password"
+                   placeholder="Mínimo 6 caracteres" minlength="6" required>
+            <div class="erro-campo" id="erroNovaSenha">A senha precisa ter ao menos 6 caracteres.</div>
+          </div>
+          <button class="btn btn-ouro btn-bloco" type="submit" id="btnNovaSenha">
+            Salvar nova senha
+          </button>
+        </form>
+      </section>
+
+    </div>
+  </main>
+
+  <script type="module" src="/js/entrar.js"></script>
+</body>
+</html>

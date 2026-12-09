@@ -1,0 +1,112 @@
+<!--
+  GiLash — email de recuperação de senha
+
+  ONDE COLAR: Supabase → Authentication → Email Templates → Reset Password
+  Cole no campo "Message body". O "Subject heading" fica:
+
+      Redefinir sua senha — GiLash
+
+  ─────────────────────────────────────────────────────────────────
+  POR QUE ESTE HTML É "FEIO" POR DENTRO
+
+  Email não é página web. Outlook usa o motor do Word, Gmail remove
+  <style>, e nenhum deles tem flexbox ou grid confiável. Por isso:
+  tabelas para layout, estilo inline em tudo, e largura fixa.
+
+  A cor de fundo vai em CADA célula, não só no <body>: vários clientes
+  ignoram o body e a peça ficaria com texto claro sobre fundo branco.
+-->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+       style="background-color:#0a0a0a;margin:0;padding:24px 12px;">
+  <tr>
+    <td align="center" style="background-color:#0a0a0a;">
+
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+             style="max-width:460px;background-color:#1c1c1e;border:1px solid #363638;border-radius:12px;">
+
+        <!-- Marca -->
+        <tr>
+          <td align="center" style="padding:28px 24px 4px;">
+            <span style="font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;
+                         letter-spacing:2px;color:#efefef;">STUDIO<span style="color:#c8a96e;">7</span></span>
+          </td>
+        </tr>
+
+        <tr>
+          <td align="center" style="padding:20px 28px 0;">
+            <h1 style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:21px;
+                       font-weight:bold;color:#efefef;">Redefinir sua senha</h1>
+          </td>
+        </tr>
+
+        <tr>
+          <td align="center" style="padding:12px 28px 0;">
+            <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:15px;
+                      line-height:22px;color:#aeaeb4;">
+              Alguém pediu para trocar a senha da sua conta. Se foi você, toque no botão
+              abaixo para escolher uma nova.
+            </p>
+          </td>
+        </tr>
+
+        <!-- Botão em tabela: <a> com padding some no Outlook -->
+        <tr>
+          <td align="center" style="padding:26px 28px 0;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td align="center" style="background-color:#c8a96e;border-radius:8px;">
+                  <a href="{{ .ConfirmationURL }}"
+                     style="display:inline-block;padding:14px 34px;font-family:Arial,Helvetica,sans-serif;
+                            font-size:15px;font-weight:bold;color:#0a0a0a;text-decoration:none;">
+                    Criar nova senha
+                  </a>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <tr>
+          <td align="center" style="padding:18px 28px 0;">
+            <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:13px;
+                      line-height:19px;color:#8c8c91;">
+              O link vale por 1 hora e só pode ser usado uma vez.
+            </p>
+          </td>
+        </tr>
+
+        <!-- Link cru: cliente que bloqueia botão ainda consegue copiar -->
+        <tr>
+          <td style="padding:22px 28px 0;">
+            <p style="margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#606065;">
+              Se o botão não funcionar, copie este endereço:
+            </p>
+            <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:11px;
+                      line-height:16px;color:#c8a96e;word-break:break-all;">
+              {{ .ConfirmationURL }}
+            </p>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:24px 28px 28px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr><td style="border-top:1px solid #363638;font-size:0;line-height:0;">&nbsp;</td></tr>
+            </table>
+            <p style="margin:16px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;
+                      line-height:18px;color:#606065;">
+              <strong style="color:#8c8c91;">Não foi você?</strong> Pode ignorar esta mensagem —
+              sua senha continua a mesma enquanto o link não for usado.
+            </p>
+          </td>
+        </tr>
+
+      </table>
+
+      <p style="margin:18px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#606065;">
+        GiLash
+      </p>
+
+    </td>
+  </tr>
+</table>

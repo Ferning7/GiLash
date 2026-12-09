@@ -1,0 +1,62 @@
+# ── Sistema de agenda ──
+#
+# Login, agendamento, minha conta, gerenciador e a API, tudo no mesmo
+# Worker. A vitrine da barbearia é OUTRO projeto (site/wrangler.toml),
+# de propósito: quem vai marcar horário abre este domínio e já cai na
+# tela de agendar, sem atravessar a landing.
+#
+# Deploy:  npx wrangler deploy
+
+name = "gilash-agenda"
+main = "backend/index.js"
+compatibility_date = "2025-08-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Endereço público em *.workers.dev
+workers_dev = true
+
+# Preview URL por versão: DESLIGADO de propósito. Cada versão publicada
+# ganharia um endereço próprio e público, conversando com o mesmo banco
+# de produção — versões antigas do sistema de login continuariam
+# acessíveis por quem tivesse o link. Não há ganho aqui.
+preview_urls = false
+
+# As páginas em public/ são servidas como assets (não contam na cota
+# diária); o resto cai no Worker. É isso que faz o CORS deixar de existir.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+# "/agendar" resolve para public/agendar.html automaticamente
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"
+
+# Lembretes e recuperação de clientes — 11:00 UTC = 08:00 em Brasília
+[triggers]
+crons = ["0 11 * * *"]
+
+[observability]
+enabled = true
+
+# ── Segredos (NÃO ficam aqui) ──
+# Configure com: npx wrangler secret put NOME
+#   SUPABASE_URL
+#   SUPABASE_SERVICE_KEY
+#   SUPABASE_ANON_KEY
+#   BREVO_API_KEY
+#   BARBER_EMAIL
+#
+# Para desenvolvimento local, crie um .dev.vars na raiz (já ignorado
+# pelo git) com as mesmas chaves no formato NOME=valor.
+
+[vars]
+# Endereço deste Worker — usado nos links dos emails do cron
+SITE_URL = "https://gilash-agenda.barbearia.workers.dev"
+
+# Endereço da vitrine (site/wrangler.toml). Alimenta o link
+# "A barbearia" na tela de login. Deixe vazio para escondê-lo.
+VITRINE_URL = ""
+
+# Schema do Postgres: "public" em produção, "test" para o ambiente
+# isolado. Substitui o antigo TABLE_PREFIX, que não funcionava com
+# funções SQL (o nome da tabela fica cravado dentro da função).
+DB_SCHEMA = "public"

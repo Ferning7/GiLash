@@ -1,0 +1,424 @@
+/* ══════════════════════════════════════════════════════════════
+   Gerenciador — complementos ao app.css
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Navegação de dia / semana ────────────────────────────── */
+
+.nav-dia {
+  display: flex; align-items: center; gap: .5rem;
+  margin-bottom: 1rem; flex-wrap: wrap;
+}
+.nav-dia-data { flex: 1; min-width: 140px; max-width: 220px; }
+.nav-dia-rotulo {
+  flex: 1; text-align: center; font-size: .9rem; font-weight: 600;
+  color: var(--lead);
+}
+
+/* ── Resumo do dia ────────────────────────────────────────── */
+
+.resumo-dia {
+  display: flex; flex-wrap: wrap; gap: .5rem;
+  margin-bottom: 1rem; font-size: .8rem;
+}
+.pilula {
+  padding: .35rem .7rem; border-radius: 999px;
+  background: var(--card2); border: 1px solid var(--border);
+  color: var(--gray-light);
+}
+.pilula strong { color: var(--white); }
+.pilula.fechado { background: var(--red-dim); border-color: var(--red); color: var(--red); }
+.pilula.alterado { background: var(--gold-dim); border-color: var(--gold); color: var(--gold); }
+
+.acoes-dia {
+  display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1rem;
+}
+.acoes-dia .btn { flex: 1; min-width: 130px; }
+
+/* ── Linha do tempo do dia ────────────────────────────────── */
+
+.linha-tempo { display: flex; flex-direction: column; gap: .4rem; }
+
+.faixa {
+  display: flex; align-items: center; gap: .8rem;
+  padding: .7rem .85rem; border-radius: var(--raio-s);
+  border: 1px solid var(--border); background: var(--card2);
+}
+.faixa-hora {
+  flex-shrink: 0; width: 48px;
+  font-size: .85rem; font-weight: 700; color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+.faixa-corpo { flex: 1; min-width: 0; }
+.faixa-titulo {
+  display: flex; align-items: center; gap: .4rem; min-width: 0;
+  font-size: .9rem; font-weight: 600;
+}
+/* Só o nome corta; o selo nunca é comido pelas reticências */
+.faixa-nome { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.faixa-titulo > .selo { flex-shrink: 0; }
+.faixa-sub { font-size: .76rem; color: var(--gray-mid); margin-top: .1rem; }
+.faixa-acoes { display: flex; gap: .3rem; flex-shrink: 0; }
+
+/* Atendido: verde na lateral e na hora, para bater o olho e saber
+   quem já passou pela cadeira sem precisar abrir nada. */
+.faixa.atendida {
+  border-color: var(--green);
+  border-left: 3px solid var(--green);
+  background: var(--green-dim);
+}
+.faixa.atendida .faixa-hora { color: var(--green); }
+.faixa.atendida .faixa-nome { color: var(--gray-light); }
+
+/* No celular os 4 botões comiam a largura e o nome virava "Mathe…".
+   Descem para uma linha própria, e o texto fica com a linha inteira. */
+@media (max-width: 560px) {
+  .faixa { flex-wrap: wrap; row-gap: .5rem; }
+  .faixa-acoes { flex-basis: 100%; justify-content: flex-end; }
+  .faixa.livre { flex-wrap: nowrap; }   /* a vaga não tem botão, não precisa quebrar */
+}
+
+.faixa.livre {
+  background: none; border-style: dashed; border-color: var(--border);
+  cursor: pointer;
+}
+.faixa.livre .faixa-titulo { color: var(--gray); font-weight: 400; font-size: .82rem; }
+.faixa.livre .faixa-hora { color: var(--gray-mid); }
+
+.faixa.reservada { border-left: 3px solid var(--gold); }
+.faixa.reservada .faixa-hora { color: var(--gold-light); }
+.faixa.passada { opacity: .5; }
+
+/* ── Semana ───────────────────────────────────────────────── */
+
+.semana { display: flex; flex-direction: column; gap: .6rem; }
+
+.dia-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--raio); overflow: hidden;
+}
+.dia-card-topo {
+  display: flex; align-items: center; gap: .6rem;
+  padding: .7rem .9rem; background: var(--card2);
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+.dia-card-nome { font-size: .88rem; font-weight: 600; text-transform: capitalize; }
+.dia-card-info { margin-left: auto; font-size: .76rem; color: var(--gray-mid); }
+.dia-card-corpo { padding: .7rem .9rem; }
+.dia-card.fechado .dia-card-nome { color: var(--gray); }
+
+.mini-lista { display: flex; flex-wrap: wrap; gap: .35rem; }
+.mini {
+  padding: .25rem .55rem; border-radius: var(--raio-s);
+  background: var(--card2); border: 1px solid var(--border);
+  font-size: .74rem; color: var(--lead);
+  font-variant-numeric: tabular-nums;
+}
+.mini.reservada { border-color: var(--gold); color: var(--gold); }
+
+/* ── Opções (radio estilizado) ────────────────────────────── */
+
+.opcoes { display: flex; gap: .5rem; flex-wrap: wrap; }
+.opcao {
+  flex: 1; min-width: 140px;
+  display: flex; align-items: center; gap: .5rem;
+  padding: .7rem .8rem; border-radius: var(--raio-s);
+  background: var(--card2); border: 1px solid var(--border);
+  font-size: .85rem; cursor: pointer;
+}
+.opcao:has(input:checked) {
+  border-color: var(--gold); background: var(--gold-dim); color: var(--gold-light);
+}
+.opcao input { accent-color: var(--gold); width: 16px; height: 16px; }
+
+/* ── Linhas editáveis (serviços, horário da semana) ───────── */
+
+.grade-edit { display: flex; flex-direction: column; gap: .5rem; }
+
+.linha-edit {
+  display: grid; gap: .45rem; align-items: center;
+  padding: .6rem; border-radius: var(--raio-s);
+  background: var(--card2); border: 1px solid var(--border);
+}
+.linha-edit .entrada { padding: .55rem .6rem; font-size: .85rem; }
+
+.linha-semana { grid-template-columns: 88px auto 1fr 1fr; }
+.linha-semana .dia-nome { font-size: .85rem; font-weight: 600; }
+.linha-semana.fechada .entrada[type="time"] { opacity: .35; pointer-events: none; }
+
+.linha-servico { grid-template-columns: 1fr 96px 84px 36px; }
+@media (max-width: 560px) {
+  .linha-servico { grid-template-columns: 1fr 1fr; }
+  .linha-servico .col-nome { grid-column: 1 / -1; }
+  .linha-semana { grid-template-columns: 74px auto; }
+  .linha-semana .entrada[type="time"] { grid-column: span 1; }
+}
+
+.interruptor { display: inline-flex; align-items: center; gap: .4rem; font-size: .78rem; color: var(--gray-mid); }
+.interruptor input { accent-color: var(--gold); width: 17px; height: 17px; }
+
+/* ── Fila de WhatsApp ─────────────────────────────────────── */
+
+.item.enviado { opacity: .5; }
+.item.enviado .item-titulo { text-decoration: line-through; }
+
+/* ── Histórico na ficha do cliente ────────────────────────── */
+
+.hist { max-height: 240px; overflow-y: auto; margin-bottom: 1rem; }
+.hist-linha {
+  display: flex; justify-content: space-between; gap: .8rem;
+  padding: .5rem 0; border-bottom: 1px solid var(--border);
+  font-size: .82rem;
+}
+.hist-linha:last-child { border-bottom: none; }
+.hist-data { color: var(--gray-mid); font-variant-numeric: tabular-nums; }
+
+/* ── Hover só onde existe mouse ───────────────────────────── */
+/*
+   Em tela de toque o :hover COLA depois do tap. Isso quebrava a
+   grade de horários: a regra de hover pintava o texto de dourado,
+   a de selecionado pintava o fundo de dourado, e o horário escolhido
+   virava um retângulo dourado sem número dentro.
+
+   Fechar tudo aqui resolve a classe inteira do problema, não só
+   aquele caso.
+*/
+@media (hover: hover) and (pointer: fine) {
+  .faixa.livre:hover { border-color: var(--gold); background: var(--gold-dim); }
+  .dia-card-topo:hover { background: var(--border); }
+}
+
+/* ── Resumo do mês ────────────────────────────────────────── */
+
+.cartoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: .7rem;
+  margin-bottom: 1rem;
+}
+.cartao {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--raio); padding: 1rem;
+}
+.cartao-rot {
+  font-size: .7rem; text-transform: uppercase; letter-spacing: .08em;
+  color: var(--gray-mid); font-weight: 600;
+}
+.cartao-num {
+  font-size: 1.9rem; font-weight: 700; line-height: 1.15; margin-top: .3rem;
+  font-variant-numeric: tabular-nums;
+}
+.cartao-num.ouro  { color: var(--gold); }
+.cartao-num.verde { color: var(--green); }
+.cartao-num.vermelho { color: var(--red); }
+.cartao-pe { font-size: .74rem; color: var(--gray-mid); margin-top: .3rem; }
+
+/* Variação contra o mês anterior */
+.variacao { font-size: .74rem; font-weight: 600; margin-top: .3rem; }
+.variacao.sobe  { color: var(--green); }
+.variacao.desce { color: var(--red); }
+.variacao.igual { color: var(--gray-mid); }
+
+.destaques { display: flex; flex-direction: column; gap: .5rem; }
+.destaque {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
+  padding: .8rem .9rem; border-radius: var(--raio-s);
+  background: var(--card2); border: 1px solid var(--border);
+}
+.destaque-rot { font-size: .8rem; color: var(--gray-light); }
+.destaque-val { font-size: .92rem; font-weight: 600; text-align: right; }
+
+/* ══════════════════════════════════════════════════════════════
+   BARRA DE DESTINOS
+   ══════════════════════════════════════════════════════════════
+
+   Antes eram sete abas numa tira rolável. No celular só cabiam
+   três: "Resumo" e "Ajustes" ficavam fora da tela, e recurso que
+   não aparece é recurso que ninguém lembra que existe.
+
+   Agora são cinco destinos fixos. No celular a barra vai para
+   baixo, onde o polegar alcança sem trocar a mão de posição —
+   é onde WhatsApp e Instagram põem a deles. No desktop sobe,
+   porque lá embaixo fica longe demais do conteúdo.
+   ────────────────────────────────────────────────────────────── */
+
+.navbar {
+  position: fixed; z-index: 45;
+  bottom: 0; left: 0; right: 0;
+  display: flex;
+  background: rgba(10, 10, 10, .96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  /* Barra de gestos do iPhone come o rodapé se não reservar */
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.nav-item {
+  position: relative;
+  flex: 1; min-width: 0;
+  display: flex; flex-direction: column; align-items: center; gap: .15rem;
+  padding: .55rem .2rem .5rem;
+  background: none; border: none;
+  color: var(--gray-mid); font-family: inherit;
+  font-size: .68rem; font-weight: 600; letter-spacing: .01em;
+  cursor: pointer;
+  /* Rótulo comprido não pode empurrar os vizinhos */
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.nav-ico { font-size: 1.15rem; line-height: 1; filter: grayscale(1) opacity(.65); }
+
+.nav-item.ativa { color: var(--gold); }
+.nav-item.ativa .nav-ico { filter: none; }
+
+/* Traço no topo do item ativo: no rodapé, sublinhar fica escondido
+   atrás do próprio dedo. */
+.nav-item.ativa::before {
+  content: ''; position: absolute; top: 0; left: 22%; right: 22%;
+  height: 2px; border-radius: 0 0 2px 2px; background: var(--gold);
+}
+
+/* Quantas mensagens estão esperando. É o que traz ele de volta a
+   uma tela que, sem número, ele abriria uma vez e esqueceria. */
+.nav-badge {
+  position: absolute; top: .3rem; left: 50%; margin-left: .35rem;
+  min-width: 17px; height: 17px; padding: 0 4px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 999px; background: var(--gold); color: var(--black);
+  font-size: .62rem; font-weight: 700; line-height: 1;
+}
+
+/* O conteúdo precisa poder rolar até o fim sem a barra cobrir */
+body { padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
+
+/* Com mouse e tela larga a barra volta ao topo do conteúdo — no rodapé
+   de um monitor ela fica longe demais do que se está lendo. Aqui ela
+   simplesmente deixa de ser fixa: é o primeiro elemento do <main>, e o
+   fluxo normal a coloca onde deve. */
+@media (min-width: 760px) {
+  .navbar {
+    position: static;
+    border-top: none; border-bottom: 1px solid var(--border);
+    margin-bottom: 1.4rem; padding: 0;
+    background: none; backdrop-filter: none;
+  }
+  .nav-item {
+    flex: 0 0 auto; flex-direction: row; gap: .45rem;
+    padding: .75rem 1.1rem; font-size: .85rem;
+  }
+  .nav-ico { font-size: 1rem; }
+  .nav-item.ativa::before { top: auto; bottom: -1px; left: 0; right: 0; border-radius: 2px 2px 0 0; }
+  .nav-badge { position: static; margin: 0; }
+  body { padding-bottom: 0; }
+}
+
+/* ── Segmentos (Dia / Semana / Mês) ───────────────────────── */
+/* Três destinos só da agenda. Não merecem lugar na barra de baixo:
+   são o mesmo assunto visto de longe ou de perto. */
+
+.segmentos {
+  display: flex; gap: .25rem; margin-bottom: 1.1rem;
+  padding: .25rem; border-radius: var(--raio-s);
+  background: var(--card2); border: 1px solid var(--border);
+}
+.segmento {
+  flex: 1; padding: .5rem .4rem;
+  background: none; border: none; border-radius: calc(var(--raio-s) - 3px);
+  color: var(--gray-mid); font-family: inherit;
+  font-size: .84rem; font-weight: 600; cursor: pointer;
+}
+.segmento.ativo { background: var(--gold-dim); color: var(--gold-light); }
+
+/* ── Título de grupo dentro de uma seção longa ────────────── */
+
+.secao-titulo {
+  margin: 2rem 0 .9rem;
+  font-size: .74rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .1em;
+  color: var(--gray-mid);
+}
+.secao-titulo:first-child { margin-top: 0; }
+
+/* ══════════════════════════════════════════════════════════════
+   CALENDÁRIO DO MÊS
+   ══════════════════════════════════════════════════════════════ */
+
+.mes-total {
+  margin-bottom: .9rem; font-size: .82rem; color: var(--gray-light);
+}
+.mes-total strong { color: var(--gold); }
+
+.mes-grade {
+  display: grid;
+  /* minmax(0,1fr), nunca 1fr: com aspect-ratio o mínimo automático
+     da faixa é derivado da ALTURA do conteúdo, e a grade estoura a
+     largura do celular. Foi exatamente o bug do calendário do
+     cliente. */
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: .3rem;
+}
+
+.mes-cab {
+  text-align: center; padding: .3rem 0;
+  font-size: .66rem; font-weight: 700; letter-spacing: .04em;
+  text-transform: uppercase; color: var(--gray-mid);
+}
+
+.mes-dia {
+  min-width: 0; aspect-ratio: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: .12rem; padding: .2rem;
+  border-radius: var(--raio-s);
+  background: var(--card2); border: 1px solid var(--border);
+  color: var(--lead); font-family: inherit;
+  cursor: pointer;
+}
+.mes-dia.vazio { background: none; border-color: transparent; cursor: default; }
+
+.mes-num { font-size: .88rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.mes-marca { font-size: .62rem; line-height: 1; color: var(--gray-mid); }
+
+.mes-dia.tem { border-color: var(--gold); background: var(--gold-dim); }
+.mes-dia.tem .mes-num   { color: var(--gold-light); }
+.mes-dia.tem .mes-marca { color: var(--gold); font-weight: 700; }
+
+.mes-dia.fechado { background: none; border-style: dashed; }
+.mes-dia.fechado .mes-num { color: var(--gray); }
+
+.mes-dia.alterado { border-color: var(--gold); border-style: dashed; }
+
+.mes-dia.passado { opacity: .45; }
+
+.mes-dia.hoje { box-shadow: 0 0 0 2px var(--gold); }
+
+.legenda-mes {
+  display: flex; flex-wrap: wrap; gap: .8rem;
+  margin-top: 1rem; font-size: .72rem; color: var(--gray-mid);
+}
+.legenda-mes span { display: inline-flex; align-items: center; gap: .35rem; }
+.legenda-mes .pt {
+  width: 11px; height: 11px; border-radius: 3px;
+  border: 1px solid var(--border); background: var(--card2);
+}
+.legenda-mes .pt.cheio    { border-color: var(--gold); background: var(--gold-dim); }
+.legenda-mes .pt.fechado  { border-style: dashed; background: none; }
+.legenda-mes .pt.alterado { border-color: var(--gold); border-style: dashed; background: none; }
+
+/* ── Fila de avisos depois de derrubar um dia ─────────────── */
+
+.avisos { display: flex; flex-direction: column; gap: .45rem; margin-bottom: 1rem; }
+.aviso-linha {
+  display: flex; align-items: center; gap: .6rem;
+  padding: .6rem .7rem; border-radius: var(--raio-s);
+  background: var(--card2); border: 1px solid var(--border);
+  font-size: .82rem;
+}
+.aviso-linha .corpo { flex: 1; min-width: 0; }
+.aviso-linha .quando { font-size: .72rem; color: var(--gray-mid); }
+.aviso-linha.enviado { opacity: .5; }
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-item:hover  { color: var(--gray-light); }
+  .segmento:hover  { color: var(--gray-light); }
+  .segmento.ativo:hover { color: var(--gold-light); }
+  .mes-dia:not(.vazio):hover { border-color: var(--gold); }
+}

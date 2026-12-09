@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agendar — GiLash</title>
+  <meta name="description" content="Escolha o serviço, o dia e o horário do seu corte na GiLash.">
+  <link rel="icon" href="/imagens/icons/logo.ico">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+  <header class="topo">
+    <a href="/agendar" class="topo-logo">Gi<span>Lash</span></a>
+    <nav class="topo-nav">
+      <a href="/agendar" class="ativo">Agendar</a>
+      <a href="/minha-conta">Minha conta</a>
+      <button type="button" id="btnSair">Sair</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <!-- ── JÁ TEM HORÁRIO MARCADO ── -->
+      <!-- A regra é um agendamento em aberto por conta. Barrar aqui, e
+           não no fim do fluxo, evita a pessoa escolher tudo para levar
+           um "não" na confirmação. -->
+      <div id="jaTemHorario" class="oculto">
+        <div class="painel centro" style="padding:2.5rem 1.5rem;">
+          <div style="font-size:2.5rem;line-height:1;margin-bottom:1rem;">📅</div>
+          <h1 class="titulo-pagina">Você já tem horário marcado</h1>
+          <p class="sub-pagina" id="jaTemDetalhe" style="margin-bottom:1.5rem;"></p>
+          <p class="dica" style="margin-bottom:1.5rem;">
+            Dá para ter um horário em aberto por vez. Se quiser trocar,
+            cancele o atual e marque outro.
+          </p>
+          <a class="btn btn-ouro btn-bloco" href="/minha-conta">Ver meu horário</a>
+        </div>
+      </div>
+
+      <!-- ── FLUXO DE AGENDAMENTO ── -->
+      <div id="fluxo">
+        <h1 class="titulo-pagina">Agendar horário</h1>
+        <p class="sub-pagina" id="saudacao">Escolha o serviço para começar.</p>
+
+        <div class="passos" aria-hidden="true">
+          <div class="passo feito" id="passo1"></div>
+          <div class="passo" id="passo2"></div>
+          <div class="passo" id="passo3"></div>
+        </div>
+
+        <!-- 1. Serviço -->
+        <section class="painel" id="painelServicos">
+          <h2 class="painel-titulo">1 · Serviço</h2>
+          <div class="servicos" id="listaServicos">
+            <div class="carregando">Carregando serviços</div>
+          </div>
+        </section>
+
+        <!-- 2. Data -->
+        <section class="painel oculto" id="painelData">
+          <h2 class="painel-titulo">2 · Dia</h2>
+
+          <div class="cal-topo">
+            <button class="cal-seta" type="button" id="mesAnterior" aria-label="Mês anterior">‹</button>
+            <div class="cal-mes" id="calMes"></div>
+            <button class="cal-seta" type="button" id="mesSeguinte" aria-label="Próximo mês">›</button>
+          </div>
+
+          <div class="cal-grade" id="calGrade"></div>
+
+          <div class="cal-legenda">
+            <span><i style="background:var(--green)"></i>Com vaga</span>
+            <span><i style="background:var(--red)"></i>Lotado</span>
+            <span><i style="background:var(--gray)"></i>Fechado</span>
+          </div>
+        </section>
+
+        <!-- 3. Horário -->
+        <section class="painel oculto" id="painelHorario">
+          <h2 class="painel-titulo">3 · Horário</h2>
+          <div id="rotuloDia" style="font-size:.88rem;color:var(--gray-light);margin-bottom:.9rem;"></div>
+          <div class="slots" id="listaSlots"></div>
+        </section>
+
+        <!-- 4. Confirmação -->
+        <section class="painel oculto" id="painelConfirmar">
+          <h2 class="painel-titulo">Confirme</h2>
+
+          <!-- Cada linha volta para a etapa dela: escolheu o serviço
+               errado, toca aqui em vez de rolar até o topo. -->
+          <button class="resumo-linha" type="button" data-voltar="painelServicos">
+            <span class="resumo-rot">Serviço</span>
+            <span>
+              <span class="resumo-val vazio-val" id="resServico">—</span>
+              <span class="resumo-editar">trocar</span>
+            </span>
+          </button>
+          <button class="resumo-linha" type="button" data-voltar="painelData">
+            <span class="resumo-rot">Dia</span>
+            <span>
+              <span class="resumo-val vazio-val" id="resData">—</span>
+              <span class="resumo-editar">trocar</span>
+            </span>
+          </button>
+          <button class="resumo-linha" type="button" data-voltar="painelHorario">
+            <span class="resumo-rot">Horário</span>
+            <span>
+              <span class="resumo-val vazio-val" id="resHorario">—</span>
+              <span class="resumo-editar">trocar</span>
+            </span>
+          </button>
+          <div class="resumo-linha">
+            <span class="resumo-rot">Valor</span>
+            <span class="resumo-val" id="resPreco">—</span>
+          </div>
+
+          <div id="avisoConfirmar" class="aviso oculto mt" role="alert"></div>
+
+          <button class="btn btn-ouro btn-bloco mt" type="button" id="btnConfirmar">
+            Confirmar agendamento
+          </button>
+        </section>
+      </div>
+
+      <!-- ── SUCESSO ── -->
+      <div id="sucesso" class="oculto">
+        <div class="painel centro" style="padding:2.5rem 1.5rem;">
+          <div style="font-size:3rem;line-height:1;margin-bottom:1rem;">✓</div>
+          <h1 class="titulo-pagina">Agendamento confirmado</h1>
+          <p class="sub-pagina" id="sucessoDetalhe" style="margin-bottom:1.5rem;"></p>
+
+          <!-- Some junto com o botão quando a barbearia não tem WhatsApp
+               configurado, senão fica legenda órfã explicando um botão
+               que não está na tela. -->
+          <div id="blocoWhatsapp">
+            <a class="btn btn-zap btn-bloco" id="btnWhatsapp" href="#" target="_blank" rel="noopener">
+              Avisar no WhatsApp
+            </a>
+            <p class="dica centro mt-p">
+              Manda a confirmação pro barbeiro — assim fica registrado na conversa de vocês.
+            </p>
+          </div>
+
+          <!-- Sem "Agendar outro": a regra é um horário em aberto por
+               conta, então o botão só levaria a pessoa a um "não". -->
+          <a class="btn btn-fantasma btn-bloco mt" href="/minha-conta">Meus horários</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <div class="container" data-rodape></div>
+  </footer>
+
+  <script type="module" src="/js/agendar.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!--
+  GiLash — email de confirmação de cadastro
+
+  ONDE COLAR: Supabase → Authentication → Email Templates → Confirm signup
+  Cole no campo "Message body". O "Subject heading" fica:
+
+      Confirme seu email — GiLash
+
+  Este é o email MAIS importante do sistema: é a primeira coisa que todo
+  cliente novo recebe, e sem confirmar ele não consegue agendar. Se
+  parecer spam, a pessoa não confirma e some.
+
+  (Sobre a estrutura em tabelas e o estilo inline, ver o comentário em
+  recuperar-senha.html.)
+-->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+       style="background-color:#0a0a0a;margin:0;padding:24px 12px;">
+  <tr>
+    <td align="center" style="background-color:#0a0a0a;">
+
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+             style="max-width:460px;background-color:#1c1c1e;border:1px solid #363638;border-radius:12px;">
+
+        <tr>
+          <td align="center" style="padding:28px 24px 4px;">
+            <span style="font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;
+                         letter-spacing:2px;color:#efefef;">STUDIO<span style="color:#c8a96e;">7</span></span>
+          </td>
+        </tr>
+
+        <tr>
+          <td align="center" style="padding:8px 28px 0;">
+            <div style="font-size:34px;line-height:44px;">✂️</div>
+          </td>
+        </tr>
+
+        <tr>
+          <td align="center" style="padding:6px 28px 0;">
+            <h1 style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:21px;
+                       font-weight:bold;color:#efefef;">Falta só confirmar</h1>
+          </td>
+        </tr>
+
+        <tr>
+          <td align="center" style="padding:12px 28px 0;">
+            <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:15px;
+                      line-height:22px;color:#aeaeb4;">
+              Bem-vindo à GiLash! Confirme seu email e já dá para escolher
+              seu horário pelo site.
+            </p>
+          </td>
+        </tr>
+
+        <tr>
+          <td align="center" style="padding:26px 28px 0;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td align="center" style="background-color:#c8a96e;border-radius:8px;">
+                  <a href="{{ .ConfirmationURL }}"
+                     style="display:inline-block;padding:14px 34px;font-family:Arial,Helvetica,sans-serif;
+                            font-size:15px;font-weight:bold;color:#0a0a0a;text-decoration:none;">
+                    Confirmar meu email
+                  </a>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- O que acontece depois: reduz a chance de o cadastro parar aqui -->
+        <tr>
+          <td style="padding:26px 28px 0;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+                   style="background-color:#252528;border-radius:8px;">
+              <tr>
+                <td style="padding:16px 18px;">
+                  <p style="margin:0 0 10px;font-family:Arial,Helvetica,sans-serif;font-size:12px;
+                            font-weight:bold;letter-spacing:1px;color:#8c8c91;text-transform:uppercase;">
+                    Depois de confirmar
+                  </p>
+                  <p style="margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:14px;
+                            line-height:21px;color:#c0c0c6;">
+                    1. Escolha o serviço e veja os horários livres
+                  </p>
+                  <p style="margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:14px;
+                            line-height:21px;color:#c0c0c6;">
+                    2. Marque o seu e avise o barbeiro pelo WhatsApp
+                  </p>
+                  <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:14px;
+                            line-height:21px;color:#c0c0c6;">
+                    3. Precisou mudar? Cancele ou remarque pelo próprio site
+                  </p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:22px 28px 0;">
+            <p style="margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#606065;">
+              Se o botão não funcionar, copie este endereço:
+            </p>
+            <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:11px;
+                      line-height:16px;color:#c8a96e;word-break:break-all;">
+              {{ .ConfirmationURL }}
+            </p>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:24px 28px 28px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr><td style="border-top:1px solid #363638;font-size:0;line-height:0;">&nbsp;</td></tr>
+            </table>
+            <p style="margin:16px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;
+                      line-height:18px;color:#606065;">
+              Não foi você que se cadastrou? Pode ignorar — sem confirmar, a conta não é criada.
+            </p>
+          </td>
+        </tr>
+
+      </table>
+
+      <p style="margin:18px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#606065;">
+        GiLash
+      </p>
+
+    </td>
+  </tr>
+</table>

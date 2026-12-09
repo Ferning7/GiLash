@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minha conta — GiLash</title>
+  <meta name="description" content="Seus horários marcados e seu histórico na GiLash.">
+  <link rel="icon" href="/imagens/icons/logo.ico">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+  <header class="topo">
+    <a href="/agendar" class="topo-logo">Gi<span>Lash</span></a>
+    <nav class="topo-nav">
+      <a href="/agendar">Agendar</a>
+      <a href="/minha-conta" class="ativo">Minha conta</a>
+      <button type="button" id="btnSair">Sair</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <h1 class="titulo-pagina" id="titulo">Minha conta</h1>
+      <p class="sub-pagina" id="sub">Seus horários e seu histórico.</p>
+
+      <section class="painel">
+        <h2 class="painel-titulo">Próximos horários</h2>
+        <div class="lista" id="listaFuturos">
+          <div class="carregando">Carregando</div>
+        </div>
+
+        <!-- Container fixo do aviso: reescrito a cada carregamento, para
+             que ele apareça e desapareça junto com o motivo. -->
+        <div id="avisoConta" class="oculto mt" role="status"></div>
+
+        <a class="btn btn-ouro btn-bloco mt" href="/agendar" id="btnNovo">Agendar novo horário</a>
+      </section>
+
+      <section class="painel">
+        <h2 class="painel-titulo">Histórico</h2>
+        <div class="lista" id="listaPassados">
+          <div class="carregando">Carregando</div>
+        </div>
+      </section>
+
+      <!-- ── Meus dados ──
+           Um dígito errado no cadastro acompanhava a pessoa para sempre,
+           e é justamente por esse número que o barbeiro ligaria para
+           confirmar. Aqui ela mesma corrige. -->
+      <section class="painel">
+        <h2 class="painel-titulo">Meus dados</h2>
+        <p class="dica" style="margin:-.4rem 0 1rem;">
+          É por aqui que o barbeiro te reconhece na agenda e fala com você.
+        </p>
+
+        <div class="campo">
+          <label class="rotulo" for="meuNome">Nome</label>
+          <input class="entrada" type="text" id="meuNome" maxlength="80" autocomplete="name">
+        </div>
+
+        <div class="campo">
+          <label class="rotulo" for="meuTelefone">WhatsApp</label>
+          <input class="entrada" type="tel" id="meuTelefone" inputmode="numeric"
+                 autocomplete="tel" placeholder="(31) 90000-0000">
+        </div>
+
+        <div class="aviso oculto" id="avisoDados" role="alert"></div>
+
+        <button class="btn btn-ouro btn-bloco" type="button" id="btnSalvarDados">
+          Salvar
+        </button>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <div class="container" data-rodape></div>
+  </footer>
+
+  <!-- ── Avisar o barbeiro depois de desmarcar ──
+       O horário volta para a grade na hora, mas o barbeiro só descobre
+       se alguém contar. Este passo é o que fecha o combinado. -->
+  <div class="modal-overlay" id="modalAvisar">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="avisarTitulo">
+      <div class="modal-title" id="avisarTitulo">Horário cancelado</div>
+      <div class="modal-sub" id="avisarTexto"></div>
+
+      <a class="btn btn-zap btn-bloco" id="avisarZap" href="#" target="_blank" rel="noopener">
+        Avisar no WhatsApp
+      </a>
+
+      <button class="btn btn-fantasma btn-bloco mt-p" type="button" id="avisarDepois">
+        Depois
+      </button>
+    </div>
+  </div>
+
+  <script type="module" src="/js/minha-conta.js"></script>
+</body>
+</html>

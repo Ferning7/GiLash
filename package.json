@@ -1,0 +1,25 @@
+{
+  "name": "gilash",
+  "version": "2.0.0",
+  "description": "GiLash — sistema de agenda (site + API no mesmo Cloudflare Worker)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node backend/tests/html.test.mjs && node backend/tests/instalacao.test.mjs && node backend/tests/agenda.test.mjs && node backend/tests/limpeza.test.mjs && node backend/tests/resumo.test.mjs && node backend/tests/conflitos.test.mjs && node backend/tests/privilegios.test.mjs && node backend/tests/correcoes.test.mjs",
+    "cron:test": "wrangler dev --test-scheduled",
+    "gen:test": "node scripts/gerar-schema-teste.mjs",
+    "segredos": "node scripts/enviar-segredos.mjs",
+    "test:seguranca": "node backend/tests/seguranca.test.mjs",
+    "audit": "bash scripts/audit-seguranca.sh ."
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.104.0",
+    "hono": "^4.6.14"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.5.7",
+    "wrangler": "^4.0.0"
+  }
+}

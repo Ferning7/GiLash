@@ -1,0 +1,49 @@
+# ── Dependências ──────────────────────────────────────────────────────────────
+node_modules/
+
+# ── Variáveis de ambiente ─────────────────────────────────────────────────────
+.env
+.env.local
+.env*.local
+backend/.env
+
+
+# ── Build outputs ─────────────────────────────────────────────────────────────
+build/
+dist/
+
+# ── Logs ─────────────────────────────────────────────────────────────────────
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ── OS ───────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Editor ───────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+
+# ── Claude Code interno ───────────────────────────────────────────────────────
+.claude/
+
+# ── Cloudflare Workers ──
+.dev.vars
+.wrangler/
+
+# ── Segredos e material sensível ──
+# Além do .env já listado acima: chaves, certificados e dumps de banco
+# nunca entram no repositório. Se um deles vazar, remover o commit não
+# basta — a chave tem que ser rotacionada.
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+credentials.json
+service-account*.json
+*.sqlite
+*.sqlite3
+dump*.sql
