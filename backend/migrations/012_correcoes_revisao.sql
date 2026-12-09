@@ -32,7 +32,7 @@
 -- Agendar segura esta trava em modo COMPARTILHADO (agendamentos não se
 -- bloqueiam entre si); mudar o horário a segura em modo EXCLUSIVO. Sem
 -- isso, um cliente podia gravar às 18h no exato instante em que o
--- barbeiro encurtava o dia para as 17h, e escapar do aviso.
+-- quem atende encurtava o dia para as 17h, e escapar do aviso.
 CREATE OR REPLACE FUNCTION public.chave_trava_agenda()
 RETURNS bigint LANGUAGE sql IMMUTABLE AS $$ SELECT 7700770077::bigint $$;
 
@@ -125,7 +125,7 @@ BEGIN
     RAISE EXCEPTION 'FORA_DO_HORARIO';
   END IF;
 
-  -- O cliente só agenda nos horários da grade. O barbeiro continua
+  -- O cliente só agenda nos horários da grade. Quem atende continua
   -- podendo encaixar em qualquer minuto.
   IF p_origem <> 'admin'
      AND (extract(epoch FROM (p_horario - v_abre))::bigint % (v_cfg.slot_min * 60) <> 0
@@ -161,8 +161,8 @@ END $$;
 -- F07 + F27 — remarcar_agendamento
 -- ════════════════════════════════════════════════════════════
 -- F07: criar recusava horário em cima de reserva fixa; remarcar não
---      olhava as reservas, e o barbeiro movia um cliente para o horário
---      do mensalista sem aviso — dois na mesma cadeira.
+--      olhava as reservas, e quem atende movia um cliente para o horário
+--      do mensalista sem aviso — dois na mesma maca.
 -- F27: corrigir só o telefone de um agendamento cujo serviço foi
 --      desativado (ou cujo horário não cabe mais no dia) falhava, porque
 --      toda edição revalidava tudo. Agora, sem mudança de data, hora ou
@@ -422,9 +422,9 @@ END $$;
 -- F28 + F29 — quem está em atendimento também conta
 -- ════════════════════════════════════════════════════════════
 -- Os dois filtravam pelo INÍCIO do atendimento: quem começou às 14h e
--- estava na cadeira às 14h05 não era avisado quando o barbeiro fechava
+-- estava na maca às 14h05 não era avisado quando quem atende fechava
 -- o dia. E a reserva fixa listava como "conflito" gente que já tinha
--- passado ou até sido atendida, ensinando o barbeiro a ignorar o aviso.
+-- passado ou até sido atendida, ensinando quem atende a ignorar o aviso.
 CREATE OR REPLACE FUNCTION public.conflitos_das_datas(
   p_datas date[],
   p_abre  time DEFAULT NULL,
@@ -505,7 +505,7 @@ END $$;
 -- F26: "Ainda por vir" contava todo "agendado" do mês, sem olhar a hora.
 --      Agendamento que já passou e ninguém marcou como atendido ou falta
 --      aparecia como futuro — inclusive em meses encerrados. Agora ele
---      vai para sem_baixa, para a tela pedir que o barbeiro dê baixa.
+--      vai para sem_baixa, para a tela pedir que quem atende dê baixa.
 DROP FUNCTION IF EXISTS public.resumo_mensal(int, int);
 
 CREATE OR REPLACE FUNCTION public.resumo_mensal(p_ano int, p_mes int)
@@ -515,7 +515,7 @@ RETURNS TABLE (
   sem_baixa     int,      -- já passou e segue "agendado"
   cancelados    int,
   clientes      int,      -- pessoas distintas
-  novos         int,      -- primeira vez na barbearia
+  novos         int,      -- primeira vez na GiLash
   servico_top   text,
   servico_top_n int,
   hora_top      text,
@@ -581,11 +581,11 @@ END $$;
 
 
 -- ════════════════════════════════════════════════════════════
--- F26 — mes_do_barbeiro
+-- F26 — mes_do_profissional
 -- ════════════════════════════════════════════════════════════
-DROP FUNCTION IF EXISTS public.mes_do_barbeiro(int, int);
+DROP FUNCTION IF EXISTS public.mes_do_profissional(int, int);
 
-CREATE OR REPLACE FUNCTION public.mes_do_barbeiro(p_ano int, p_mes int)
+CREATE OR REPLACE FUNCTION public.mes_do_profissional(p_ano int, p_mes int)
 RETURNS TABLE (
   data       date,
   aberto     boolean,

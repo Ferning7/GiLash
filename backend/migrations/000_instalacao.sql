@@ -87,7 +87,7 @@ CREATE TRIGGER on_auth_user_created
 -- O gatilho acima só dispara em cadastro NOVO. Contas que já existiam
 -- em auth.users — por exemplo depois de restaurar um projeto pausado,
 -- em que o Auth volta mas o schema public não — ficariam sem perfil.
--- E sem perfil não dá nem para promover alguém a barbeiro.
+-- E sem perfil não dá nem para promover alguém a profissional.
 
 INSERT INTO public.profiles (id, nome, telefone)
 SELECT
@@ -106,7 +106,7 @@ ON CONFLICT (id) DO NOTHING;
 -- Forma base. A migration 003 acrescenta duracao_min, o intervalo
 -- calculado e a trava que impede horário duplicado.
 --
--- user_id é nullable de propósito: agendamento que o barbeiro encaixa
+-- user_id é nullable de propósito: agendamento que quem atende encaixa
 -- manualmente (cliente que ligou) não tem conta vinculada.
 
 CREATE TABLE IF NOT EXISTS public.agendamentos (
@@ -126,7 +126,7 @@ CREATE INDEX IF NOT EXISTS idx_agendamentos_user_id ON public.agendamentos(user_
 CREATE INDEX IF NOT EXISTS idx_agendamentos_data    ON public.agendamentos(data);
 
 -- Mesmo reparo aqui, com regra diferente: apagar a conta do cliente
--- NÃO deve apagar o histórico do barbeiro. O agendamento fica, só
+-- NÃO deve apagar o histórico de quem atende. O agendamento fica, só
 -- perde o vínculo com a conta — o nome continua na linha.
 DO $$
 DECLARE

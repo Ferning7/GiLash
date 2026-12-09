@@ -8,7 +8,7 @@
 // que fazer a seguir, não só sobre o que deu errado.
 
 const MENSAGENS = {
-  DIA_FECHADO:       [409, 'A barbearia não atende nesse dia.'],
+  DIA_FECHADO:       [409, 'A GiLash não atende nesse dia.'],
   FORA_DO_HORARIO:   [409, 'Esse horário está fora do funcionamento do dia.'],
   HORARIO_BLOQUEADO: [409, 'Esse horário já está reservado. Escolha outro.'],
   SLOT_OCUPADO:      [409, 'Esse horário acabou de ser preenchido. Escolha outro.'],
@@ -16,7 +16,7 @@ const MENSAGENS = {
   NOME_OBRIGATORIO:  [400, 'Informe seu nome.'],
   LOGIN_OBRIGATORIO: [401, 'Faça login para agendar.'],
   LIMITE_ATINGIDO:   [409, 'Você já tem agendamentos em aberto. Cancele um para marcar outro.'],
-  CLIENTE_BLOQUEADO: [403, 'Sua conta está impedida de agendar. Fale com a barbearia.'],
+  CLIENTE_BLOQUEADO: [403, 'Sua conta está impedida de agendar. Fale com a GiLash.'],
   MUITO_EM_CIMA:     [409, 'Esse horário está muito em cima. Escolha um mais adiante.'],
   MUITO_LONGE:       [409, 'Ainda não é possível agendar tão longe. Tente uma data mais próxima.'],
   NAO_ENCONTRADO:    [404, 'Agendamento não encontrado.'],

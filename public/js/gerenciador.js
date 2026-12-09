@@ -1,4 +1,4 @@
-// ── Gerenciador do barbeiro ──
+// ── Gerenciador da GiLash ──
 //
 // Cinco destinos, na barra de baixo: Agenda (dia, semana, mês),
 // Clientes, Mensagens, Resumo e Ajustes — onde moram as reservas
@@ -287,7 +287,7 @@ function pintarSemana(dias) {
       <div class="dia-card ${d.aberto ? '' : 'fechado'}">
         <div class="dia-card-topo" data-ir-dia="${d.data}">
           <span class="dia-card-nome">${DIAS_LONGOS[diaDaSemana(d.data)]}</span>
-          <span style="color:var(--gray-mid);font-size:.78rem;">${d.data.slice(8)}/${d.data.slice(5, 7)}</span>
+          <span style="color:var(--texto-apagado);font-size:.78rem;">${d.data.slice(8)}/${d.data.slice(5, 7)}</span>
           <span class="dia-card-info">
             ${d.aberto ? `${d.agendamentos.length} agendado(s) · ${livres} livre(s)` : 'Fechado'}
           </span>
@@ -341,7 +341,7 @@ function pintarMes(dias) {
     ${fechados} dia(s) sem abrir`);
 
   // Casas vazias até o primeiro dia cair no lugar certo da semana.
-  // A grade começa na segunda, como a vida da barbearia.
+  // A grade começa na segunda, como a vida do studio.
   const dowPrimeiro = diaDaSemana(dias[0].data);
   const vazias = (dowPrimeiro === 0 ? 6 : dowPrimeiro - 1);
 
@@ -507,7 +507,7 @@ async function salvarDia(e) {
     // Fechar o dia não desmarca ninguém sozinho. Sem esta pergunta, o
     // dia sumia do calendário do cliente e os agendamentos daquele dia
     // continuavam "agendado": a pessoa via confirmado na conta dela e
-    // batia numa porta fechada, sem o barbeiro sequer saber que ela viria.
+    // batia numa porta fechada, sem quem atende sequer saber que ela viria.
     const { conflitos } = await api('/gerenciador/excecoes/conflitos', { corpo });
 
     if (conflitos.length) {
@@ -555,7 +555,7 @@ async function salvarDia(e) {
 
 // ── Fila de avisos ──
 // Cancelar sem avisar é o mesmo problema com outra roupa. As mensagens
-// já vêm escritas; o barbeiro só toca em enviar, uma por uma.
+// já vêm escritas; quem atende só toca em enviar, uma por uma.
 
 function abrirModalAvisos(avisos) {
   const semZap = avisos.filter(a => !a.whatsapp).length;
@@ -631,12 +631,12 @@ function pintarBloqueios(bloqueios, pulos) {
     return html`
       <div class="item bloqueio">
         <div class="item-hora" style="width:88px;font-size:.8rem;">
-          ${hhmm(b.hora_inicio)}<br><span style="color:var(--gray-mid)">${hhmm(b.hora_fim)}</span>
+          ${hhmm(b.hora_inicio)}<br><span style="color:var(--texto-apagado)">${hhmm(b.hora_fim)}</span>
         </div>
         <div class="item-corpo">
           <div class="item-titulo">${b.titulo}</div>
           <div class="item-sub">${quando}${vigencia ? ` · ${vigencia}` : ''}</div>
-          ${saltos.length > 0 && html`<div class="item-sub" style="color:var(--gold)">
+          ${saltos.length > 0 && html`<div class="item-sub" style="color:var(--destaque)">
             liberado em ${saltos.map(dataCurta).join(', ')}</div>`}
         </div>
         <div class="item-acoes">
@@ -774,7 +774,7 @@ async function abrirCliente(id) {
             <span>${h.servico}</span>
             <span class="hist-data">${dataCurta(h.data)} ${hhmm(h.horario)}</span>
           </div>`)}</div>`
-      : html`<div class="vazio" style="padding:1.2rem"><span>💈</span>Sem histórico.</div>`);
+      : html`<div class="vazio" style="padding:1.2rem"><span>✨</span>Sem histórico.</div>`);
 
     const btn = $('btnBloquearCliente');
     btn.textContent = cliente.bloqueado ? 'Desbloquear' : 'Bloquear';
@@ -973,7 +973,7 @@ async function carregarAjustes() {
     $('cfgAntecedencia').value = cfg?.antecedencia_min ?? 60;
     $('cfgDias').value         = cfg?.dias_futuros_max ?? 60;
     $('cfgMaxAtivos').value    = cfg?.max_ativos ?? 1;
-    $('cfgWhatsapp').value     = cfg?.whatsapp_barbeiro ?? '';
+    $('cfgWhatsapp').value     = cfg?.whatsapp_profissional ?? '';
     $('cfgEndereco').value     = cfg?.endereco ?? '';
     $('cfgInstagram').value    = cfg?.instagram ?? '';
     $('cfgMaps').value         = cfg?.maps_url ?? '';
@@ -1079,7 +1079,7 @@ async function salvarConfig() {
     antecedencia_min:  Number($('cfgAntecedencia').value),
     dias_futuros_max:  Number($('cfgDias').value),
     max_ativos:        Number($('cfgMaxAtivos').value),
-    whatsapp_barbeiro: $('cfgWhatsapp').value.trim(),
+    whatsapp_profissional: $('cfgWhatsapp').value.trim(),
   };
 
   try {
@@ -1087,9 +1087,9 @@ async function salvarConfig() {
     toast('Regras salvas.', 'sucesso');
 
     // Some o aviso na hora, sem esperar recarregar a página
-    if (corpo.whatsapp_barbeiro) {
+    if (corpo.whatsapp_profissional) {
       $('avisoSemZap').classList.add('oculto');
-      if (estado.cfg) estado.cfg.whatsappBarbeiro = corpo.whatsapp_barbeiro;
+      if (estado.cfg) estado.cfg.whatsappProfissional = corpo.whatsapp_profissional;
     }
   } catch (err) {
     toast(err.message, 'erro');
@@ -1415,7 +1415,7 @@ document.addEventListener('keydown', (e) => {
 // ════════════════════════════════════════════════════════════
 
 (async function iniciar() {
-  estado.eu = await exigirLogin({ barbeiro: true });
+  estado.eu = await exigirLogin({ profissional: true });
   if (!estado.eu) return;
 
   try {
@@ -1424,12 +1424,12 @@ document.addEventListener('keydown', (e) => {
   } catch { /* segue: os ajustes recarregam a lista */ }
 
   // O aviso fica visível em todas as abas até o número ser preenchido
-  $('avisoSemZap').classList.toggle('oculto', !!estado.cfg?.whatsappBarbeiro);
+  $('avisoSemZap').classList.toggle('oculto', !!estado.cfg?.whatsappProfissional);
 
   abrirAba('agenda');
 
   // O número no ícone de Mensagens carrega em segundo plano: é ele que
-  // traz o barbeiro de volta a uma tela que, sem contador, se abre uma
+  // traz quem atende de volta a uma tela que, sem contador, se abre uma
   // vez e some da cabeça. Se falhar, o resto do gerenciador não sente.
   api('/gerenciador/filas')
     .then(({ lembretes, sumidos }) => atualizarBadge(lembretes, sumidos))

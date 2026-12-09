@@ -12,7 +12,7 @@
 --
 -- WITH CHECK valida a linha NOVA. Ou seja, gravar `bloqueado = false`
 -- SATISFAZIA a condição — era exatamente a permissão que se queria
--- negar. Um cliente bloqueado pelo barbeiro conseguia se desbloquear
+-- negar. Um cliente bloqueado por quem atende conseguia se desbloquear
 -- com uma chamada PATCH direta ao Supabase usando a anon key, que é
 -- pública, e voltava a agendar.
 --
@@ -20,7 +20,7 @@
 -- correção: bloqueado=true → PATCH do próprio cliente → bloqueado=false
 -- → agendamento aceito.
 --
--- A parte de `papel` funcionava: autopromoção a barbeiro era barrada,
+-- A parte de `papel` funcionava: autopromoção a profissional era barrada,
 -- porque exigia que o valor NOVO fosse 'cliente'.
 --
 -- O CONSERTO

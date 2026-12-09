@@ -3,13 +3,13 @@
 -- Executar no SQL Editor do Supabase Dashboard
 -- ============================================================
 --
--- Números do mês numa chamada só, para o barbeiro ter noção de
+-- Números do mês numa chamada só, para quem atende ter noção de
 -- movimento sem abrir planilha nenhuma.
 --
 -- DUAS RESSALVAS QUE O NÚMERO SOZINHO ESCONDE
 --
 -- 1. FATURAMENTO É ESTIMADO. O agendamento não guarda o preço da época,
---    então o cálculo usa o preço de HOJE. Se o barbeiro reajustar, meses
+--    então o cálculo usa o preço de HOJE. Se quem atende reajustar, meses
 --    passados mudam de valor retroativamente. Guardar o preço no
 --    agendamento resolveria — é mudança de schema, fica para quando o
 --    número precisar valer para contabilidade.
@@ -25,7 +25,7 @@ RETURNS TABLE (
   agendados     int,      -- ainda por vir
   cancelados    int,
   clientes      int,      -- pessoas distintas
-  novos         int,      -- primeira vez na barbearia
+  novos         int,      -- primeira vez na GiLash
   servico_top   text,
   servico_top_n int,
   hora_top      text,
@@ -38,7 +38,7 @@ DECLARE
   v_fim    date := (make_date(p_ano, p_mes, 1) + interval '1 month' - interval '1 day')::date;
 BEGIN
   -- Chave de identidade: conta quando existe; senão telefone; senão nome.
-  -- Encaixe manual do barbeiro não tem user_id, e ignorá-lo faria o
+  -- Encaixe manual de quem atende não tem user_id, e ignorá-lo faria o
   -- número de clientes ficar menor que a realidade.
   WITH doMes AS (
     SELECT a.*,

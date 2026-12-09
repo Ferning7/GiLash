@@ -2,7 +2,7 @@
 
 Os emails que o Supabase manda sozinho — confirmação de cadastro e
 recuperação de senha — vêm com um texto padrão bem cru. Estes arquivos
-substituem o HTML deles pela identidade da barbearia.
+substituem o HTML deles pela identidade da GiLash.
 
 ## Como aplicar
 
@@ -27,7 +27,7 @@ para spam com frequência.
 
 Para valer em produção, configure SMTP próprio em
 **Project Settings → Auth → SMTP Settings**. A mesma conta Brevo que o
-Worker usa para os avisos ao barbeiro serve aqui — um cadastro resolve
+Worker usa para os avisos a quem atende serve aqui — um cadastro resolve
 os dois.
 
 Um email de confirmação que cai no spam é um cliente que não se

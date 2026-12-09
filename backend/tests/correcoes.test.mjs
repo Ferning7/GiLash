@@ -185,7 +185,7 @@ console.log('\n▶ F25 — cliente só agenda nos horários da grade');
   const e2 = await erro(CRIAR, [U, 'Grade', '31900000002', 'Corte Masculino', TER, '10:30', 'site']);
   ok(e2 === null, '10:30 passa', e2 ?? '');
   const e3 = await erro(CRIAR, [null, 'Encaixe', '31900000003', 'Barba', TER, '13:15', 'admin']);
-  ok(e3 === null, 'o barbeiro continua encaixando em qualquer minuto', e3 ?? '');
+  ok(e3 === null, 'quem atende continua encaixando em qualquer minuto', e3 ?? '');
 }
 
 console.log('\n▶ F29 — reserva fixa não lista quem já passou ou já foi atendido');
@@ -198,7 +198,7 @@ console.log('\n▶ F29 — reserva fixa não lista quem já passou ou já foi at
   ok(!r.some(x => x.nome === 'Já Passou' || x.nome === 'Atendido'), 'nenhum dos dois aparece', r.map(x => x.nome).join(','));
 }
 
-console.log('\n▶ F47 — colar 006 e 008 de novo não desfaz ajuste do barbeiro');
+console.log('\n▶ F47 — colar 006 e 008 de novo não desfaz ajuste de quem atende');
 {
   await q(`UPDATE public.agenda_config SET max_ativos = 3, instagram = NULL WHERE id = 1`);
   await db.exec(sql('006_calendario_e_limite.sql'));

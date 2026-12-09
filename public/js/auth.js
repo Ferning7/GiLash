@@ -151,7 +151,7 @@ export function sair() {
  * Protege uma página. Sem sessão válida, manda para o login guardando
  * para onde a pessoa queria ir.
  */
-export async function exigirLogin({ barbeiro = false } = {}) {
+export async function exigirLogin({ profissional = false } = {}) {
   const t = await token();
   if (!t) {
     location.href = `/entrar?voltar=${encodeURIComponent(location.pathname)}`;
@@ -166,7 +166,7 @@ export async function exigirLogin({ barbeiro = false } = {}) {
   }
 
   const eu = await r.json();
-  if (barbeiro && eu.papel !== 'barbeiro') {
+  if (profissional && eu.papel !== 'profissional') {
     location.href = '/';
     return null;
   }

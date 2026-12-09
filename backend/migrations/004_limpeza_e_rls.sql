@@ -63,7 +63,7 @@ END $$;
 -- PARTE 2 — Remove o que não é mais usado
 -- ============================================================
 -- Só apaga tabela vazia. Se alguma tiver dado, o bloco avisa e deixa
--- quieto — apagar dado do barbeiro por engano não é reversível.
+-- quieto — apagar dado de quem atende por engano não é reversível.
 
 -- View do sistema antigo: expunha data/horário sem passar por RLS.
 -- Quem informa disponibilidade hoje é slots_do_dia().

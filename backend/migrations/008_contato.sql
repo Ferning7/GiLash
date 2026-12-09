@@ -1,18 +1,18 @@
 -- ============================================================
--- Migration 008 — Dados de contato da barbearia
+-- Migration 008 — Dados de contato da GiLash
 -- Executar no SQL Editor do Supabase Dashboard
 -- ============================================================
 --
 -- Endereço e Instagram para o rodapé das telas do cliente.
 --
 -- Vão para agenda_config, editáveis em Ajustes, e não cravados no HTML:
--- se a barbearia mudar de sala ou trocar o @, o barbeiro resolve sozinho
+-- se a GiLash mudar de sala ou trocar o @, quem atende resolve sozinho
 -- — mesmo princípio dos serviços e do horário.
 -- ============================================================
 
 -- Semente com o que já está publicado na vitrine — só quando as colunas
 -- acabam de nascer. "Preencher se estiver vazio" não bastava: se o
--- barbeiro apagou o Instagram de propósito, colar este arquivo de novo
+-- quem atende apagou o Instagram de propósito, colar este arquivo de novo
 -- trazia o @ de volta para o rodapé.
 DO $$
 DECLARE

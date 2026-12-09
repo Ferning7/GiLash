@@ -3,7 +3,7 @@
 //
 //   node backend/tests/resumo.test.mjs
 //
-// Número errado num painel é pior que número nenhum: o barbeiro decide
+// Número errado num painel é pior que número nenhum: quem atende decide
 // horário e preço olhando para ele. Por isso cada contagem é conferida
 // contra um cenário montado à mão, com o resultado esperado calculado
 // fora da função.
@@ -82,7 +82,7 @@ ok(r.novos === 2, 'novos = 2 (quem veio antes não é novo)', String(r.novos));
 console.log('\n▶ Encaixe manual entra na conta');
 {
   // Zé não tem user_id: se a função só olhasse user_id, sumiria da
-  // contagem e o barbeiro veria menos clientes do que atendeu.
+  // contagem e quem atende veria menos clientes do que atendeu.
   const semConta = await q(`SELECT count(*)::int n FROM public.agendamentos
                              WHERE data BETWEEN '2031-09-01' AND '2031-09-30' AND user_id IS NULL
                                AND status <> 'cancelado'`);
@@ -105,7 +105,7 @@ ok(!String(r.faturamento).includes('60'),
 
 console.log('\n▶ Preço escrito do jeito brasileiro (F10)');
 {
-  // O barbeiro edita o preço em Ajustes como escreveria num cartaz.
+  // Quem atende edita o preço em Ajustes como escreveria num cartaz.
   // Antes, tirar tudo que não fosse dígito fazia "R$ 45,00" valer 4500.
   await db.query(`UPDATE public.servicos SET preco_str = 'R$ 45,00' WHERE nome = 'Corte Masculino'`);
   await db.query(`UPDATE public.servicos SET preco_str = 'R$ 30,00' WHERE nome = 'Barba'`);
@@ -118,7 +118,7 @@ console.log('\n▶ Preço escrito do jeito brasileiro (F10)');
 console.log('\n▶ Já passou e ninguém deu baixa (F26)');
 {
   // Agendamento de um mês encerrado que segue "agendado" porque o
-  // barbeiro não marcou nem atendido nem falta. Antes ele aparecia como
+  // profissional não marcou nem atendido nem falta. Antes ele aparecia como
   // "Ainda por vir" num mês que já acabou.
   await ins('Esquecido', '31955555555', 'Corte Masculino', '2020-03-10', '10:00', 'agendado');
   const [m] = await q('SELECT * FROM public.resumo_mensal(2020, 3)');  // audit:ignore — SELECT * de função que retorna TABLE, não de tabela

@@ -16,7 +16,7 @@
 --
 -- 2. O limite de agendamentos em aberto por conta era 2. A regra do
 --    negócio é UM: mensalista tem horário fixo cadastrado pelo
---    barbeiro, não agenda pelo site.
+--    quem atende, não agenda pelo site.
 -- ============================================================
 
 
@@ -24,7 +24,7 @@
 -- PARTE 1 — Um agendamento em aberto por conta
 -- ============================================================
 
--- Só na PRIMEIRA vez: depois disso o limite é do barbeiro, que pode ter
+-- Só na PRIMEIRA vez: depois disso o limite é de quem atende, que pode ter
 -- subido para 3 em Ajustes. Colar este arquivo de novo não pode voltar
 -- o valor para 1 por baixo dele. O sinal de "primeira vez" é o padrão
 -- da coluna, que esta mesma migration troca logo em seguida.
@@ -39,7 +39,7 @@ END $$;
 
 ALTER TABLE public.agenda_config ALTER COLUMN max_ativos SET DEFAULT 1;
 
--- O barbeiro pode mudar isso em Ajustes se algum dia quiser afrouxar.
+-- Quem atende pode mudar isso em Ajustes se algum dia quiser afrouxar.
 
 
 -- ============================================================

@@ -4,11 +4,11 @@
 //
 // As filas de WhatsApp NÃO são materializadas aqui: o gerenciador as
 // calcula na hora, em /api/gerenciador/filas. Fila gravada envelhece —
-// o cliente cancela às 22h e o barbeiro manda lembrete às 8h.
+// o cliente cancela às 22h e quem atende manda lembrete às 8h.
 // O cron cuida do que precisa ser empurrado: o email da agenda.
 
 import { db } from './lib/db.js';
-import { enviarEmail, emailAgendaDoDia } from './lib/email.js';
+import { enviarEmail, emailAgendaDoDia, TEMA } from './lib/email.js';
 import { amanhaBrasilia } from './lib/dates.js';
 
 export async function rodarCron(env) {
@@ -33,12 +33,12 @@ export async function rodarCron(env) {
 
   const msg = emailAgendaDoDia(amanha, lista);
 
-  // Empurra o barbeiro para as filas, que é onde ele age
+  // Empurra quem atende para as filas, que é onde a ação acontece
   const rodape = `
-    <p style="margin:24px 0 0;padding-top:16px;border-top:1px solid #333;color:#888;font-size:13px;">
+    <p style="margin:24px 0 0;padding-top:16px;border-top:1px solid ${TEMA.borda};color:${TEMA.apagado};font-size:13px;">
       ${lista.length} lembrete(s) para enviar${(sumidos?.length ?? 0) > 0
         ? ` &nbsp;·&nbsp; ${sumidos.length} cliente(s) sem aparecer há mais de 30 dias` : ''}.<br>
-      <a href="${env.SITE_URL ?? ''}/gerenciador" style="color:#c9a84c;">Abrir o gerenciador</a>
+      <a href="${env.SITE_URL ?? ''}/gerenciador" style="color:${TEMA.destaque};">Abrir o gerenciador</a>
     </p>`;
 
   await enviarEmail(env, {

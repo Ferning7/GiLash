@@ -1,6 +1,6 @@
 import { Hono } from 'hono';
 import { db } from '../lib/db.js';
-import { exigeBarbeiro } from '../lib/auth.js';
+import { exigeProfissional } from '../lib/auth.js';
 import { responderErro } from '../lib/erros.js';
 import { enviarEmail, emailCancelamento } from '../lib/email.js';
 import { linkWhatsApp, textoLembrete, textoRetorno, textoCancelamento,
@@ -8,7 +8,7 @@ import { linkWhatsApp, textoLembrete, textoRetorno, textoCancelamento,
 import { hojeBrasilia, amanhaBrasilia, somarDias } from '../lib/dates.js';
 
 const app = new Hono();
-app.use('*', exigeBarbeiro);
+app.use('*', exigeProfissional);
 
 const DATA_ISO = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -118,7 +118,7 @@ app.put('/agendamentos/:id', async (c) => {
   const sb = db(c.env);
 
   // remarcar_agendamento revalida janela e sobreposição na mesma
-  // transação — a edição pelo barbeiro não escapa das regras.
+  // transação — a edição por quem atende não escapa das regras.
   const { error } = await sb.rpc('remarcar_agendamento', {
     p_id: id, p_data: data, p_horario: horario, p_servico: servico.trim(),
   });
@@ -156,7 +156,7 @@ app.put('/agendamentos/:id/status', async (c) => {
   if (!ag) return c.json({ erro: 'Agendamento não encontrado.' }, 404);
 
   // "falta" não é um status da tabela: é um cancelamento que também
-  // incrementa o contador do cliente, para o barbeiro ter histórico.
+  // incrementa o contador do cliente, para quem atende ter histórico.
   const novoStatus = status === 'falta' ? 'cancelado' : status;
 
   const { error } = await sb.from('agendamentos').update({ status: novoStatus }).eq('id', id);
@@ -168,7 +168,7 @@ app.put('/agendamentos/:id/status', async (c) => {
   }
 
   if (novoStatus === 'cancelado' && ag.status !== 'cancelado') {
-    c.executionCtx.waitUntil(enviarEmail(c.env, emailCancelamento(ag, 'barbeiro')));
+    c.executionCtx.waitUntil(enviarEmail(c.env, emailCancelamento(ag, 'profissional')));
   }
 
   // Link pronto para avisar o cliente pelo WhatsApp.
@@ -176,7 +176,7 @@ app.put('/agendamentos/:id/status', async (c) => {
   // Falta não entra: por baixo ela também é um cancelamento, mas o
   // texto pede desculpas por desmarcar — mandado para quem não
   // apareceu, diria exatamente o contrário do que aconteceu. Cobrar
-  // quem faltou é decisão do barbeiro, não mensagem automática.
+  // quem faltou é decisão de quem atende, não mensagem automática.
   const avisavel = novoStatus === 'cancelado' && status !== 'falta';
 
   return c.json({
@@ -247,7 +247,7 @@ async function conflitosDaAlteracao(sb, { lista, fechado, abre, fecha }) {
 // ── POST /api/gerenciador/excecoes/conflitos ──
 // Prévia: "se eu fechar esse dia, quem eu quebro?". O gerenciador
 // pergunta ANTES de gravar, porque fechar um dia sem olhar deixa o
-// cliente com "confirmado" na tela e a barbearia de porta fechada.
+// cliente com "confirmado" na tela e a GiLash de porta fechada.
 app.post('/excecoes/conflitos', async (c) => {
   const pedido = await lerAlteracaoDeDia(c);
   if (pedido.erro) return c.json({ erro: pedido.erro }, pedido.status);
@@ -264,7 +264,7 @@ app.post('/excecoes/conflitos', async (c) => {
 // período, o gerenciador manda `datas: [...]`.
 //
 // Com `cancelar: true`, também desmarca quem ficou de fora e devolve
-// os links de WhatsApp prontos — o barbeiro fecha o dia e avisa todo
+// os links de WhatsApp prontos — quem atende fecha o dia e avisa todo
 // mundo sem sair da tela.
 app.put('/excecoes', async (c) => {
   const pedido = await lerAlteracaoDeDia(c);
@@ -333,7 +333,7 @@ app.get('/mes', async (c) => {
     return c.json({ erro: 'Mês inválido.' }, 400);
   }
 
-  const { data, error } = await db(c.env).rpc('mes_do_barbeiro', { p_ano: ano, p_mes: mes });
+  const { data, error } = await db(c.env).rpc('mes_do_profissional', { p_ano: ano, p_mes: mes });
   if (error) return responderErro(c, error, 'carregar o mês');
 
   return c.json({ dias: data ?? [] });
@@ -526,7 +526,7 @@ app.put('/clientes/:id', async (c) => {
 // ════════════════════════════════════════════════════════════
 
 // ── GET /api/gerenciador/filas ──
-// Duas listas com o link já montado: o barbeiro toca e envia.
+// Duas listas com o link já montado: quem atende toca e envia.
 app.get('/filas', async (c) => {
   const sb = db(c.env);
   const amanha = amanhaBrasilia();
@@ -689,8 +689,8 @@ app.put('/config', async (c) => {
     if (!inteiro(b.max_ativos, 1, 20)) return c.json({ erro: 'Limite de agendamentos inválido.' }, 400);
     campos.max_ativos = b.max_ativos;
   }
-  if (b.whatsapp_barbeiro !== undefined) {
-    campos.whatsapp_barbeiro = String(b.whatsapp_barbeiro).replace(/\D/g, '') || null;
+  if (b.whatsapp_profissional !== undefined) {
+    campos.whatsapp_profissional = String(b.whatsapp_profissional).replace(/\D/g, '') || null;
   }
   if (b.endereco !== undefined) {
     campos.endereco = String(b.endereco).trim().slice(0, 200) || null;

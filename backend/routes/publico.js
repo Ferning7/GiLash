@@ -7,7 +7,7 @@ const app = new Hono();
 const DATA_ISO = /^\d{4}-\d{2}-\d{2}$/;
 
 // ── GET /api/config ──
-// Serviços, horário padrão e o WhatsApp da barbearia. O site carrega
+// Serviços, horário padrão e o WhatsApp da GiLash. O site carrega
 // isto uma vez; nenhuma dessas informações fica escrita no frontend.
 app.get('/config', async (c) => {
   const sb = db(c.env);
@@ -18,7 +18,7 @@ app.get('/config', async (c) => {
       .eq('ativo', true)
       .order('ordem'),
     sb.from('horario_semana').select('dow, aberto, abre, fecha').order('dow'),
-    sb.from('agenda_config').select('slot_min, dias_futuros_max, max_ativos, whatsapp_barbeiro')
+    sb.from('agenda_config').select('slot_min, dias_futuros_max, max_ativos, whatsapp_profissional')
       .eq('id', 1).maybeSingle(),
 
     // Contato numa consulta SEPARADA de propósito.
@@ -26,7 +26,7 @@ app.get('/config', async (c) => {
     // Pedindo tudo junto, uma coluna ainda inexistente derruba o select
     // inteiro e a configuração toda cai para os padrões — foi o que
     // aconteceu ao publicar este trecho antes de rodar a migration 008:
-    // whatsapp_barbeiro virou null e o botão de confirmação sumiu da
+    // whatsapp_profissional virou null e o botão de confirmação sumiu da
     // tela do cliente, sem erro nenhum aparente.
     //
     // Separado, o pior caso é o rodapé ficar sem endereço.
@@ -42,7 +42,7 @@ app.get('/config', async (c) => {
     slotMin:          config.data?.slot_min ?? 30,
     diasFuturosMax:   config.data?.dias_futuros_max ?? 60,
     maxAtivos:        config.data?.max_ativos ?? 1,
-    whatsappBarbeiro: config.data?.whatsapp_barbeiro ?? null,
+    whatsappProfissional: config.data?.whatsapp_profissional ?? null,
 
     // Rodapé das telas do cliente
     contato: {

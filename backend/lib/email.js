@@ -1,8 +1,8 @@
-// ── Email para o barbeiro, via API HTTP da Brevo ──
+// ── Email para a GiLash, via API HTTP da Brevo ──
 //
 // O nodemailer saiu junto com o Node: Worker não abre conexão SMTP.
 // A Brevo entrega 300 emails/dia no plano gratuito, o que sobra para
-// uma barbearia (um email por agendamento + um resumo diário).
+// um studio (um email por agendamento + um resumo diário).
 
 import { formatarData, hhmm } from './dates.js';
 
@@ -13,7 +13,7 @@ const ENDPOINT = 'https://api.brevo.com/v3/smtp/email';
  * agendamento que já foi gravado.
  */
 export async function enviarEmail(env, { assunto, html }) {
-  if (!env.BREVO_API_KEY || !env.BARBER_EMAIL) return false;
+  if (!env.BREVO_API_KEY || !env.PROFISSIONAL_EMAIL) return false;
 
   try {
     const res = await fetch(ENDPOINT, {
@@ -24,8 +24,8 @@ export async function enviarEmail(env, { assunto, html }) {
         'accept':       'application/json',
       },
       body: JSON.stringify({
-        sender:      { name: 'GiLash', email: env.BREVO_SENDER || env.BARBER_EMAIL },
-        to:          [{ email: env.BARBER_EMAIL }],
+        sender:      { name: 'GiLash', email: env.BREVO_SENDER || env.PROFISSIONAL_EMAIL },
+        to:          [{ email: env.PROFISSIONAL_EMAIL }],
         subject:     assunto,
         htmlContent: html,
       }),
@@ -43,18 +43,27 @@ export async function enviarEmail(env, { assunto, html }) {
 }
 
 // ── Templates ──
-// Mesma identidade visual dos emails antigos (fundo escuro, dourado).
+// Email não lê o CSS do site: as cores vão inline, e saem todas daqui.
+// Acompanha o bloco TEMA de public/css/app.css — mudou lá, muda aqui.
+export const TEMA = {
+  fundo:    '#0d0d0d',
+  texto:    '#f5f0e8',
+  apagado:  '#888888',
+  borda:    '#333333',
+  destaque: '#c9a84c',
+  erro:     '#e05555',
+};
 
 const moldura = (titulo, cor, corpo) => `
-  <div style="font-family:system-ui,sans-serif;background:#0d0d0d;color:#f5f0e8;padding:32px;max-width:480px;margin:0 auto;border-radius:12px;">
+  <div style="font-family:system-ui,sans-serif;background:${TEMA.fundo};color:${TEMA.texto};padding:32px;max-width:480px;margin:0 auto;border-radius:12px;">
     <h2 style="color:${cor};margin:0 0 20px;">${titulo}</h2>
     ${corpo}
   </div>`;
 
 const linha = (rotulo, valor) => `
   <tr>
-    <td style="padding:8px 0;color:#888;font-size:13px;width:90px;">${rotulo}</td>
-    <td style="padding:8px 0;color:#f5f0e8;font-size:14px;font-weight:600;">${escapar(valor)}</td>
+    <td style="padding:8px 0;color:${TEMA.apagado};font-size:13px;width:90px;">${rotulo}</td>
+    <td style="padding:8px 0;color:${TEMA.texto};font-size:14px;font-weight:600;">${escapar(valor)}</td>
   </tr>`;
 
 const tabela = ({ nome, telefone, servico, data, horario }) => `
@@ -76,17 +85,17 @@ function escapar(s) {
 
 export function emailNovoAgendamento(ag) {
   return {
-    assunto: `✂️ Novo agendamento — ${ag.nome} | ${formatarData(ag.data)} às ${hhmm(ag.horario)}`,
-    html: moldura('✂️ Novo Agendamento', '#c9a84c', tabela(ag)),
+    assunto: `✨ Novo agendamento — ${ag.nome} | ${formatarData(ag.data)} às ${hhmm(ag.horario)}`,
+    html: moldura('✨ Novo Agendamento', TEMA.destaque, tabela(ag)),
   };
 }
 
 export function emailCancelamento(ag, porQuem = 'cliente') {
-  const quem = porQuem === 'barbeiro' ? 'por você' : 'pelo cliente';
+  const quem = porQuem === 'profissional' ? 'por você' : 'pelo cliente';
   return {
     assunto: `❌ Agendamento cancelado ${quem} — ${ag.nome} | ${formatarData(ag.data)}`,
-    html: moldura('❌ Agendamento Cancelado', '#e05555',
-      `<p style="color:#888;margin:0 0 16px;">Cancelado ${quem}.</p>${tabela(ag)}`),
+    html: moldura('❌ Agendamento Cancelado', TEMA.erro,
+      `<p style="color:${TEMA.apagado};margin:0 0 16px;">Cancelado ${quem}.</p>${tabela(ag)}`),
   };
 }
 
@@ -95,12 +104,12 @@ export function emailAgendaDoDia(dataISO, agendamentos) {
     ? agendamentos.map(a =>
         `<li style="margin-bottom:6px;">${hhmm(a.horario)} — <strong>${escapar(a.nome)}</strong> (${escapar(a.servico)})</li>`
       ).join('')
-    : '<li style="color:#888;">Nenhum agendamento.</li>';
+    : `<li style="color:${TEMA.apagado};">Nenhum agendamento.</li>`;
 
   return {
     assunto: `📅 Agenda de amanhã — ${formatarData(dataISO)} (${agendamentos.length})`,
-    html: moldura('📅 Agenda de amanhã', '#c9a84c',
-      `<p style="color:#888;margin:0 0 16px;">${formatarData(dataISO)}</p>
+    html: moldura('📅 Agenda de amanhã', TEMA.destaque,
+      `<p style="color:${TEMA.apagado};margin:0 0 16px;">${formatarData(dataISO)}</p>
        <ul style="padding-left:20px;line-height:1.8;margin:0;">${itens}</ul>`),
   };
 }

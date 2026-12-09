@@ -155,7 +155,7 @@ console.log('\n▶ O Worker (service_role) segue funcionando');
     out.leituras = [
       await erroDe(`SELECT * FROM public.bloqueios_do_dia($1::date)`, [terca]),  // audit:ignore
       await erroDe(`SELECT * FROM public.resumo_do_mes($1, $2, NULL)`, [ano, mes]),  // audit:ignore
-      await erroDe(`SELECT * FROM public.mes_do_barbeiro($1, $2)`, [ano, mes]),  // audit:ignore
+      await erroDe(`SELECT * FROM public.mes_do_profissional($1, $2)`, [ano, mes]),  // audit:ignore
       await erroDe(`SELECT * FROM public.resumo_mensal($1, $2)`, [ano, mes]),  // audit:ignore
       await erroDe(`SELECT * FROM public.conflitos_das_datas(ARRAY[$1::date])`, [terca]),  // audit:ignore
       await erroDe(`SELECT * FROM public.clientes_sumidos(30)`),  // audit:ignore
@@ -168,8 +168,8 @@ console.log('\n▶ O Worker (service_role) segue funcionando');
   ok(r.criar === null, 'cliente agenda pelo site', r.criar ?? '');
   ok(/LIMITE_ATINGIDO/.test(r.limite ?? ''),
      'e as travas do cliente seguem valendo (limite de 1 em aberto)', r.limite ?? 'PASSOU');
-  ok(r.encaixe === null, 'barbeiro encaixa manualmente', r.encaixe ?? '');
-  ok(r.remarcar === null, 'barbeiro remarca', r.remarcar ?? '');
+  ok(r.encaixe === null, 'profissional encaixa manualmente', r.encaixe ?? '');
+  ok(r.remarcar === null, 'profissional remarca', r.remarcar ?? '');
   ok(r.leituras.length === 0, 'todas as leituras do gerenciador e do cron respondem', r.leituras.join(' | '));
 }
 

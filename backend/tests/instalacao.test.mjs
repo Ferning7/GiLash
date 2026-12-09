@@ -104,11 +104,11 @@ console.log('\n▶ Contas que já existiam ganham perfil');
   ok(b[0]?.telefone === null, 'e telefone fica nulo, não string vazia', JSON.stringify(b[0]?.telefone));
 
   // agora essa conta pode ser promovida — era o que ficava impossível
-  await db.query(`UPDATE public.profiles SET papel='barbeiro'
+  await db.query(`UPDATE public.profiles SET papel='profissional'
                    WHERE id='cccccccc-0000-0000-0000-000000000001'`);
   const p = await q(`SELECT papel FROM public.profiles
                       WHERE id='cccccccc-0000-0000-0000-000000000001'`);
-  ok(p[0]?.papel === 'barbeiro', 'e dá para promovê-la a barbeiro', p[0]?.papel);
+  ok(p[0]?.papel === 'profissional', 'e dá para promovê-la a profissional', p[0]?.papel);
 }
 
 console.log('\n▶ O cadastro cria o perfil sozinho');
@@ -138,7 +138,7 @@ console.log('\n▶ O cadastro cria o perfil sozinho');
 console.log('\n▶ Apagar um cliente não trava no banco');
 {
   // Sem ON DELETE CASCADE em profiles, apagar a conta falha com
-  // "violates foreign key constraint" — e o barbeiro fica sem
+  // "violates foreign key constraint" — e quem atende fica sem
   // conseguir remover ninguém pelo painel do Supabase.
   const regras = await q(`
     SELECT c.conrelid::regclass::text AS tabela, c.confdeltype

@@ -79,7 +79,7 @@ const TER2 = iso(mais(ancora, 7));   // terça seguinte
 const QUA2 = iso(mais(ancora, 8));   // quarta seguinte
 
 // Além do teto de dias_futuros_max. Precisa cair num dia ABERTO, senão
-// o teste de "barbeiro marca longe" recebe DIA_FECHADO em vez do erro
+// o teste de "profissional marca longe" recebe DIA_FECHADO em vez do erro
 // que está testando — e passa ou falha conforme o dia em que roda.
 let longe = mais(hoje, 200);
 while (longe.getUTCDay() !== 2) longe = mais(longe, 1);
@@ -223,7 +223,7 @@ console.log('\n▶ 5. Cancelar libera o horário');
 }
 
 // ════════════════════════════════════════════════════════════
-console.log('\n▶ 6. Barbeiro fecha o dia');
+console.log('\n▶ 6. Profissional fecha o dia');
 {
   await limparAgenda();
   await db.query(`INSERT INTO public.agenda_excecoes (data, fechado, motivo)
@@ -235,7 +235,7 @@ console.log('\n▶ 6. Barbeiro fecha o dia');
 }
 
 // ════════════════════════════════════════════════════════════
-console.log('\n▶ 7. Barbeiro muda o horário de UM dia ("hoje saio mais cedo")');
+console.log('\n▶ 7. Profissional muda o horário de UM dia ("hoje saio mais cedo")');
 {
   await db.query(`UPDATE public.agenda_excecoes
                      SET fechado=false, abre='11:00', fecha='17:00', motivo='Saio mais cedo'
@@ -318,8 +318,8 @@ console.log('\n▶ 11. Anti-trote');
   await limparAgenda();
 
   // O limite padrão é 1 (regra do negócio: mensalista é encaixe manual
-  // do barbeiro, não agenda pelo site). O teste segue valendo se o
-  // barbeiro afrouxar o limite em Ajustes, por isso lê da config.
+  // de quem atende, não agenda pelo site). O teste segue valendo se o
+  // profissional afrouxar o limite em Ajustes, por isso lê da config.
   const { max_ativos: teto } = (await q('SELECT max_ativos FROM public.agenda_config WHERE id=1'))[0];
 
   const aceitos = [];
@@ -349,7 +349,7 @@ console.log('\n▶ 11. Anti-trote');
   const svc = await criar({ data: QUI, hora: '13:00', servico: 'Massagem' });
   ok(svc.erro === 'SERVICO_INVALIDO', 'serviço inexistente é recusado', svc.erro ?? 'passou!');
 
-  // serviço desativado pelo barbeiro some da grade e para de aceitar agendamento
+  // serviço desativado por quem atende some da grade e para de aceitar agendamento
   await db.query(`UPDATE public.servicos SET ativo=false WHERE nome='Tintura'`);
   const off = await criar({ data: QUI, hora: '13:00', servico: 'Tintura' });
   ok(off.erro === 'SERVICO_INVALIDO', 'serviço desativado é recusado', off.erro ?? 'passou!');
@@ -357,29 +357,29 @@ console.log('\n▶ 11. Anti-trote');
 }
 
 // ════════════════════════════════════════════════════════════
-console.log('\n▶ 12. O barbeiro tem mais liberdade que o cliente');
+console.log('\n▶ 12. Quem atende tem mais liberdade que o cliente');
 {
   await limparAgenda();
   // Antecedência de 30 dias: QUI está a menos de 10 dias, então o
-  // cliente é barrado e o barbeiro não. Isola exatamente o bypass.
+  // cliente é barrado e quem atende não. Isola exatamente o bypass.
   await db.query(`UPDATE public.agenda_config SET antecedencia_min = 43200`);
 
   const cli = await criar({ data: QUI, hora: '10:00' });
   ok(cli.erro === 'MUITO_EM_CIMA', 'cliente barrado pela antecedência mínima', cli.erro ?? 'passou!');
 
   const adm = await criar({ user: null, nome: 'Encaixe', data: QUI, hora: '10:00', origem: 'admin' });
-  ok(!!adm.row, 'barbeiro encaixa no mesmo horário, sem conta vinculada', adm.erro);
+  ok(!!adm.row, 'profissional encaixa no mesmo horário, sem conta vinculada', adm.erro);
 
   await db.query(`UPDATE public.agenda_config SET antecedencia_min = 60`);
 
   const longe = await criar({ user: null, nome: 'Reserva', data: LONGE, hora: '10:00', origem: 'admin' });
-  ok(!!longe.row, 'barbeiro marca além do teto de 60 dias', longe.erro);
+  ok(!!longe.row, 'profissional marca além do teto de 60 dias', longe.erro);
 
   const dup = await criar({ user: null, nome: 'Dup', data: QUI, hora: '10:00', origem: 'admin' });
-  ok(dup.erro === 'SLOT_OCUPADO', 'nem o barbeiro consegue marcar dois no mesmo horário', dup.erro ?? 'passou!');
+  ok(dup.erro === 'SLOT_OCUPADO', 'nem quem atende consegue marcar dois no mesmo horário', dup.erro ?? 'passou!');
 
   const fechado = await criar({ user: null, nome: 'X', data: SEG, hora: '10:00', origem: 'admin' });
-  ok(fechado.erro === 'DIA_FECHADO', 'barbeiro também é barrado em dia fechado', fechado.erro ?? 'passou!');
+  ok(fechado.erro === 'DIA_FECHADO', 'profissional também é barrado em dia fechado', fechado.erro ?? 'passou!');
 }
 
 // ════════════════════════════════════════════════════════════
@@ -500,9 +500,9 @@ console.log('\n▶ 15c. Um agendamento em aberto por conta');
   const c = await criar({ data: QUI, hora: '11:00' });
   ok(!!c.row, 'cancelando, dá para marcar outro', c.erro);
 
-  // o barbeiro não é afetado pelo limite — mensalista é encaixe manual
+  // quem atende não é afetado pelo limite — mensalista é encaixe manual
   const adm = await criar({ user: null, nome: 'Mensalista', data: QUI, hora: '13:00', origem: 'admin' });
-  ok(!!adm.row, 'e o barbeiro segue encaixando quantos precisar', adm.erro);
+  ok(!!adm.row, 'e quem atende segue encaixando quantos precisar', adm.erro);
 }
 
 // ════════════════════════════════════════════════════════════

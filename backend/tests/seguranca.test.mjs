@@ -85,11 +85,11 @@ try {
   const promo = await fetch(`${SB}/rest/v1/profiles?id=eq.${A.id}`, { method: 'PATCH',
     headers: { apikey: ANON, authorization: `Bearer ${A.token}`, 'content-type': 'application/json',
                Prefer: 'return=representation' },
-    body: JSON.stringify({ papel: 'barbeiro' }) });
+    body: JSON.stringify({ papel: 'profissional' }) });
   const corpoPromo = await promo.text();
   const perfil = await (await admin(`/rest/v1/profiles?id=eq.${A.id}&select=papel`)).json();
   ok(perfil[0]?.papel === 'cliente',
-     'cliente NÃO consegue se promover a barbeiro (a policy barra)',
+     'cliente NÃO consegue se promover a profissional (a policy barra)',
      `papel=${perfil[0]?.papel} http=${promo.status} ${corpoPromo.slice(0, 60)}`);
 
   // tenta se desbloquear
@@ -162,7 +162,7 @@ try {
   // O payload NÃO vai no cadastro: o WAF do Supabase devolve página de
   // bloqueio (403 HTML) ao ver <img onerror> no corpo, e o teste morria
   // ali sem chegar ao que interessa. Grava direto na tabela com a
-  // service_key — é o mesmo dado que o barbeiro digitaria — e verifica
+  // service_key — é o mesmo dado que quem atende digitaria — e verifica
   // como ele volta pela API.
   for (const p of payloads) {
     const C = await criarConta(`Payload ${p.rot}`);

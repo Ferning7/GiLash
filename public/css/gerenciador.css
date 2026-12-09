@@ -11,7 +11,7 @@
 .nav-dia-data { flex: 1; min-width: 140px; max-width: 220px; }
 .nav-dia-rotulo {
   flex: 1; text-align: center; font-size: .9rem; font-weight: 600;
-  color: var(--lead);
+  color: var(--texto-2);
 }
 
 /* ── Resumo do dia ────────────────────────────────────────── */
@@ -22,12 +22,12 @@
 }
 .pilula {
   padding: .35rem .7rem; border-radius: 999px;
-  background: var(--card2); border: 1px solid var(--border);
-  color: var(--gray-light);
+  background: var(--superficie-2); border: 1px solid var(--borda);
+  color: var(--texto-suave);
 }
-.pilula strong { color: var(--white); }
-.pilula.fechado { background: var(--red-dim); border-color: var(--red); color: var(--red); }
-.pilula.alterado { background: var(--gold-dim); border-color: var(--gold); color: var(--gold); }
+.pilula strong { color: var(--texto); }
+.pilula.fechado { background: var(--erro-suave); border-color: var(--erro); color: var(--erro); }
+.pilula.alterado { background: var(--destaque-suave); border-color: var(--destaque); color: var(--destaque); }
 
 .acoes-dia {
   display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1rem;
@@ -41,11 +41,11 @@
 .faixa {
   display: flex; align-items: center; gap: .8rem;
   padding: .7rem .85rem; border-radius: var(--raio-s);
-  border: 1px solid var(--border); background: var(--card2);
+  border: 1px solid var(--borda); background: var(--superficie-2);
 }
 .faixa-hora {
   flex-shrink: 0; width: 48px;
-  font-size: .85rem; font-weight: 700; color: var(--gold);
+  font-size: .85rem; font-weight: 700; color: var(--destaque);
   font-variant-numeric: tabular-nums;
 }
 .faixa-corpo { flex: 1; min-width: 0; }
@@ -56,18 +56,18 @@
 /* Só o nome corta; o selo nunca é comido pelas reticências */
 .faixa-nome { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .faixa-titulo > .selo { flex-shrink: 0; }
-.faixa-sub { font-size: .76rem; color: var(--gray-mid); margin-top: .1rem; }
+.faixa-sub { font-size: .76rem; color: var(--texto-apagado); margin-top: .1rem; }
 .faixa-acoes { display: flex; gap: .3rem; flex-shrink: 0; }
 
 /* Atendido: verde na lateral e na hora, para bater o olho e saber
-   quem já passou pela cadeira sem precisar abrir nada. */
+   quem já passou pela maca sem precisar abrir nada. */
 .faixa.atendida {
-  border-color: var(--green);
-  border-left: 3px solid var(--green);
-  background: var(--green-dim);
+  border-color: var(--sucesso);
+  border-left: 3px solid var(--sucesso);
+  background: var(--sucesso-suave);
 }
-.faixa.atendida .faixa-hora { color: var(--green); }
-.faixa.atendida .faixa-nome { color: var(--gray-light); }
+.faixa.atendida .faixa-hora { color: var(--sucesso); }
+.faixa.atendida .faixa-nome { color: var(--texto-suave); }
 
 /* No celular os 4 botões comiam a largura e o nome virava "Mathe…".
    Descem para uma linha própria, e o texto fica com a linha inteira. */
@@ -78,14 +78,14 @@
 }
 
 .faixa.livre {
-  background: none; border-style: dashed; border-color: var(--border);
+  background: none; border-style: dashed; border-color: var(--borda);
   cursor: pointer;
 }
-.faixa.livre .faixa-titulo { color: var(--gray); font-weight: 400; font-size: .82rem; }
-.faixa.livre .faixa-hora { color: var(--gray-mid); }
+.faixa.livre .faixa-titulo { color: var(--texto-mudo); font-weight: 400; font-size: .82rem; }
+.faixa.livre .faixa-hora { color: var(--texto-apagado); }
 
-.faixa.reservada { border-left: 3px solid var(--gold); }
-.faixa.reservada .faixa-hora { color: var(--gold-light); }
+.faixa.reservada { border-left: 3px solid var(--destaque); }
+.faixa.reservada .faixa-hora { color: var(--destaque-claro); }
 .faixa.passada { opacity: .5; }
 
 /* ── Semana ───────────────────────────────────────────────── */
@@ -93,28 +93,28 @@
 .semana { display: flex; flex-direction: column; gap: .6rem; }
 
 .dia-card {
-  background: var(--card); border: 1px solid var(--border);
+  background: var(--superficie); border: 1px solid var(--borda);
   border-radius: var(--raio); overflow: hidden;
 }
 .dia-card-topo {
   display: flex; align-items: center; gap: .6rem;
-  padding: .7rem .9rem; background: var(--card2);
-  border-bottom: 1px solid var(--border);
+  padding: .7rem .9rem; background: var(--superficie-2);
+  border-bottom: 1px solid var(--borda);
   cursor: pointer;
 }
 .dia-card-nome { font-size: .88rem; font-weight: 600; text-transform: capitalize; }
-.dia-card-info { margin-left: auto; font-size: .76rem; color: var(--gray-mid); }
+.dia-card-info { margin-left: auto; font-size: .76rem; color: var(--texto-apagado); }
 .dia-card-corpo { padding: .7rem .9rem; }
-.dia-card.fechado .dia-card-nome { color: var(--gray); }
+.dia-card.fechado .dia-card-nome { color: var(--texto-mudo); }
 
 .mini-lista { display: flex; flex-wrap: wrap; gap: .35rem; }
 .mini {
   padding: .25rem .55rem; border-radius: var(--raio-s);
-  background: var(--card2); border: 1px solid var(--border);
-  font-size: .74rem; color: var(--lead);
+  background: var(--superficie-2); border: 1px solid var(--borda);
+  font-size: .74rem; color: var(--texto-2);
   font-variant-numeric: tabular-nums;
 }
-.mini.reservada { border-color: var(--gold); color: var(--gold); }
+.mini.reservada { border-color: var(--destaque); color: var(--destaque); }
 
 /* ── Opções (radio estilizado) ────────────────────────────── */
 
@@ -123,13 +123,13 @@
   flex: 1; min-width: 140px;
   display: flex; align-items: center; gap: .5rem;
   padding: .7rem .8rem; border-radius: var(--raio-s);
-  background: var(--card2); border: 1px solid var(--border);
+  background: var(--superficie-2); border: 1px solid var(--borda);
   font-size: .85rem; cursor: pointer;
 }
 .opcao:has(input:checked) {
-  border-color: var(--gold); background: var(--gold-dim); color: var(--gold-light);
+  border-color: var(--destaque); background: var(--destaque-suave); color: var(--destaque-claro);
 }
-.opcao input { accent-color: var(--gold); width: 16px; height: 16px; }
+.opcao input { accent-color: var(--destaque); width: 16px; height: 16px; }
 
 /* ── Linhas editáveis (serviços, horário da semana) ───────── */
 
@@ -138,7 +138,7 @@
 .linha-edit {
   display: grid; gap: .45rem; align-items: center;
   padding: .6rem; border-radius: var(--raio-s);
-  background: var(--card2); border: 1px solid var(--border);
+  background: var(--superficie-2); border: 1px solid var(--borda);
 }
 .linha-edit .entrada { padding: .55rem .6rem; font-size: .85rem; }
 
@@ -154,8 +154,8 @@
   .linha-semana .entrada[type="time"] { grid-column: span 1; }
 }
 
-.interruptor { display: inline-flex; align-items: center; gap: .4rem; font-size: .78rem; color: var(--gray-mid); }
-.interruptor input { accent-color: var(--gold); width: 17px; height: 17px; }
+.interruptor { display: inline-flex; align-items: center; gap: .4rem; font-size: .78rem; color: var(--texto-apagado); }
+.interruptor input { accent-color: var(--destaque); width: 17px; height: 17px; }
 
 /* ── Fila de WhatsApp ─────────────────────────────────────── */
 
@@ -167,11 +167,11 @@
 .hist { max-height: 240px; overflow-y: auto; margin-bottom: 1rem; }
 .hist-linha {
   display: flex; justify-content: space-between; gap: .8rem;
-  padding: .5rem 0; border-bottom: 1px solid var(--border);
+  padding: .5rem 0; border-bottom: 1px solid var(--borda);
   font-size: .82rem;
 }
 .hist-linha:last-child { border-bottom: none; }
-.hist-data { color: var(--gray-mid); font-variant-numeric: tabular-nums; }
+.hist-data { color: var(--texto-apagado); font-variant-numeric: tabular-nums; }
 
 /* ── Hover só onde existe mouse ───────────────────────────── */
 /*
@@ -184,8 +184,8 @@
    aquele caso.
 */
 @media (hover: hover) and (pointer: fine) {
-  .faixa.livre:hover { border-color: var(--gold); background: var(--gold-dim); }
-  .dia-card-topo:hover { background: var(--border); }
+  .faixa.livre:hover { border-color: var(--destaque); background: var(--destaque-suave); }
+  .dia-card-topo:hover { background: var(--borda); }
 }
 
 /* ── Resumo do mês ────────────────────────────────────────── */
@@ -197,35 +197,35 @@
   margin-bottom: 1rem;
 }
 .cartao {
-  background: var(--card); border: 1px solid var(--border);
+  background: var(--superficie); border: 1px solid var(--borda);
   border-radius: var(--raio); padding: 1rem;
 }
 .cartao-rot {
   font-size: .7rem; text-transform: uppercase; letter-spacing: .08em;
-  color: var(--gray-mid); font-weight: 600;
+  color: var(--texto-apagado); font-weight: 600;
 }
 .cartao-num {
   font-size: 1.9rem; font-weight: 700; line-height: 1.15; margin-top: .3rem;
   font-variant-numeric: tabular-nums;
 }
-.cartao-num.ouro  { color: var(--gold); }
-.cartao-num.verde { color: var(--green); }
-.cartao-num.vermelho { color: var(--red); }
-.cartao-pe { font-size: .74rem; color: var(--gray-mid); margin-top: .3rem; }
+.cartao-num.ouro  { color: var(--destaque); }
+.cartao-num.verde { color: var(--sucesso); }
+.cartao-num.vermelho { color: var(--erro); }
+.cartao-pe { font-size: .74rem; color: var(--texto-apagado); margin-top: .3rem; }
 
 /* Variação contra o mês anterior */
 .variacao { font-size: .74rem; font-weight: 600; margin-top: .3rem; }
-.variacao.sobe  { color: var(--green); }
-.variacao.desce { color: var(--red); }
-.variacao.igual { color: var(--gray-mid); }
+.variacao.sobe  { color: var(--sucesso); }
+.variacao.desce { color: var(--erro); }
+.variacao.igual { color: var(--texto-apagado); }
 
 .destaques { display: flex; flex-direction: column; gap: .5rem; }
 .destaque {
   display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
   padding: .8rem .9rem; border-radius: var(--raio-s);
-  background: var(--card2); border: 1px solid var(--border);
+  background: var(--superficie-2); border: 1px solid var(--borda);
 }
-.destaque-rot { font-size: .8rem; color: var(--gray-light); }
+.destaque-rot { font-size: .8rem; color: var(--texto-suave); }
 .destaque-val { font-size: .92rem; font-weight: 600; text-align: right; }
 
 /* ══════════════════════════════════════════════════════════════
@@ -246,9 +246,9 @@
   position: fixed; z-index: 45;
   bottom: 0; left: 0; right: 0;
   display: flex;
-  background: rgba(10, 10, 10, .96);
+  background: color-mix(in srgb, var(--fundo) 96%, transparent);
   backdrop-filter: blur(12px);
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--borda);
   /* Barra de gestos do iPhone come o rodapé se não reservar */
   padding-bottom: env(safe-area-inset-bottom, 0);
 }
@@ -259,7 +259,7 @@
   display: flex; flex-direction: column; align-items: center; gap: .15rem;
   padding: .55rem .2rem .5rem;
   background: none; border: none;
-  color: var(--gray-mid); font-family: inherit;
+  color: var(--texto-apagado); font-family: inherit;
   font-size: .68rem; font-weight: 600; letter-spacing: .01em;
   cursor: pointer;
   /* Rótulo comprido não pode empurrar os vizinhos */
@@ -267,14 +267,14 @@
 }
 .nav-ico { font-size: 1.15rem; line-height: 1; filter: grayscale(1) opacity(.65); }
 
-.nav-item.ativa { color: var(--gold); }
+.nav-item.ativa { color: var(--destaque); }
 .nav-item.ativa .nav-ico { filter: none; }
 
 /* Traço no topo do item ativo: no rodapé, sublinhar fica escondido
    atrás do próprio dedo. */
 .nav-item.ativa::before {
   content: ''; position: absolute; top: 0; left: 22%; right: 22%;
-  height: 2px; border-radius: 0 0 2px 2px; background: var(--gold);
+  height: 2px; border-radius: 0 0 2px 2px; background: var(--destaque);
 }
 
 /* Quantas mensagens estão esperando. É o que traz ele de volta a
@@ -283,7 +283,7 @@
   position: absolute; top: .3rem; left: 50%; margin-left: .35rem;
   min-width: 17px; height: 17px; padding: 0 4px;
   display: flex; align-items: center; justify-content: center;
-  border-radius: 999px; background: var(--gold); color: var(--black);
+  border-radius: 999px; background: var(--destaque); color: var(--sobre-cor);
   font-size: .62rem; font-weight: 700; line-height: 1;
 }
 
@@ -297,7 +297,7 @@ body { padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
 @media (min-width: 760px) {
   .navbar {
     position: static;
-    border-top: none; border-bottom: 1px solid var(--border);
+    border-top: none; border-bottom: 1px solid var(--borda);
     margin-bottom: 1.4rem; padding: 0;
     background: none; backdrop-filter: none;
   }
@@ -318,15 +318,15 @@ body { padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
 .segmentos {
   display: flex; gap: .25rem; margin-bottom: 1.1rem;
   padding: .25rem; border-radius: var(--raio-s);
-  background: var(--card2); border: 1px solid var(--border);
+  background: var(--superficie-2); border: 1px solid var(--borda);
 }
 .segmento {
   flex: 1; padding: .5rem .4rem;
   background: none; border: none; border-radius: calc(var(--raio-s) - 3px);
-  color: var(--gray-mid); font-family: inherit;
+  color: var(--texto-apagado); font-family: inherit;
   font-size: .84rem; font-weight: 600; cursor: pointer;
 }
-.segmento.ativo { background: var(--gold-dim); color: var(--gold-light); }
+.segmento.ativo { background: var(--destaque-suave); color: var(--destaque-claro); }
 
 /* ── Título de grupo dentro de uma seção longa ────────────── */
 
@@ -334,7 +334,7 @@ body { padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
   margin: 2rem 0 .9rem;
   font-size: .74rem; font-weight: 700;
   text-transform: uppercase; letter-spacing: .1em;
-  color: var(--gray-mid);
+  color: var(--texto-apagado);
 }
 .secao-titulo:first-child { margin-top: 0; }
 
@@ -343,9 +343,9 @@ body { padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
    ══════════════════════════════════════════════════════════════ */
 
 .mes-total {
-  margin-bottom: .9rem; font-size: .82rem; color: var(--gray-light);
+  margin-bottom: .9rem; font-size: .82rem; color: var(--texto-suave);
 }
-.mes-total strong { color: var(--gold); }
+.mes-total strong { color: var(--destaque); }
 
 .mes-grade {
   display: grid;
@@ -360,7 +360,7 @@ body { padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
 .mes-cab {
   text-align: center; padding: .3rem 0;
   font-size: .66rem; font-weight: 700; letter-spacing: .04em;
-  text-transform: uppercase; color: var(--gray-mid);
+  text-transform: uppercase; color: var(--texto-apagado);
 }
 
 .mes-dia {
@@ -368,40 +368,40 @@ body { padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: .12rem; padding: .2rem;
   border-radius: var(--raio-s);
-  background: var(--card2); border: 1px solid var(--border);
-  color: var(--lead); font-family: inherit;
+  background: var(--superficie-2); border: 1px solid var(--borda);
+  color: var(--texto-2); font-family: inherit;
   cursor: pointer;
 }
 .mes-dia.vazio { background: none; border-color: transparent; cursor: default; }
 
 .mes-num { font-size: .88rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-.mes-marca { font-size: .62rem; line-height: 1; color: var(--gray-mid); }
+.mes-marca { font-size: .62rem; line-height: 1; color: var(--texto-apagado); }
 
-.mes-dia.tem { border-color: var(--gold); background: var(--gold-dim); }
-.mes-dia.tem .mes-num   { color: var(--gold-light); }
-.mes-dia.tem .mes-marca { color: var(--gold); font-weight: 700; }
+.mes-dia.tem { border-color: var(--destaque); background: var(--destaque-suave); }
+.mes-dia.tem .mes-num   { color: var(--destaque-claro); }
+.mes-dia.tem .mes-marca { color: var(--destaque); font-weight: 700; }
 
 .mes-dia.fechado { background: none; border-style: dashed; }
-.mes-dia.fechado .mes-num { color: var(--gray); }
+.mes-dia.fechado .mes-num { color: var(--texto-mudo); }
 
-.mes-dia.alterado { border-color: var(--gold); border-style: dashed; }
+.mes-dia.alterado { border-color: var(--destaque); border-style: dashed; }
 
 .mes-dia.passado { opacity: .45; }
 
-.mes-dia.hoje { box-shadow: 0 0 0 2px var(--gold); }
+.mes-dia.hoje { box-shadow: 0 0 0 2px var(--destaque); }
 
 .legenda-mes {
   display: flex; flex-wrap: wrap; gap: .8rem;
-  margin-top: 1rem; font-size: .72rem; color: var(--gray-mid);
+  margin-top: 1rem; font-size: .72rem; color: var(--texto-apagado);
 }
 .legenda-mes span { display: inline-flex; align-items: center; gap: .35rem; }
 .legenda-mes .pt {
   width: 11px; height: 11px; border-radius: 3px;
-  border: 1px solid var(--border); background: var(--card2);
+  border: 1px solid var(--borda); background: var(--superficie-2);
 }
-.legenda-mes .pt.cheio    { border-color: var(--gold); background: var(--gold-dim); }
+.legenda-mes .pt.cheio    { border-color: var(--destaque); background: var(--destaque-suave); }
 .legenda-mes .pt.fechado  { border-style: dashed; background: none; }
-.legenda-mes .pt.alterado { border-color: var(--gold); border-style: dashed; background: none; }
+.legenda-mes .pt.alterado { border-color: var(--destaque); border-style: dashed; background: none; }
 
 /* ── Fila de avisos depois de derrubar um dia ─────────────── */
 
@@ -409,16 +409,16 @@ body { padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
 .aviso-linha {
   display: flex; align-items: center; gap: .6rem;
   padding: .6rem .7rem; border-radius: var(--raio-s);
-  background: var(--card2); border: 1px solid var(--border);
+  background: var(--superficie-2); border: 1px solid var(--borda);
   font-size: .82rem;
 }
 .aviso-linha .corpo { flex: 1; min-width: 0; }
-.aviso-linha .quando { font-size: .72rem; color: var(--gray-mid); }
+.aviso-linha .quando { font-size: .72rem; color: var(--texto-apagado); }
 .aviso-linha.enviado { opacity: .5; }
 
 @media (hover: hover) and (pointer: fine) {
-  .nav-item:hover  { color: var(--gray-light); }
-  .segmento:hover  { color: var(--gray-light); }
-  .segmento.ativo:hover { color: var(--gold-light); }
-  .mes-dia:not(.vazio):hover { border-color: var(--gold); }
+  .nav-item:hover  { color: var(--texto-suave); }
+  .segmento:hover  { color: var(--texto-suave); }
+  .segmento.ativo:hover { color: var(--destaque-claro); }
+  .mes-dia:not(.vazio):hover { border-color: var(--destaque); }
 }

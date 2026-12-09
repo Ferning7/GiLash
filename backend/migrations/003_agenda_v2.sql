@@ -14,7 +14,7 @@
 --    aplicação, mas por constraint EXCLUDE. Dois pedidos simultâneos
 --    para o mesmo horário: o Postgres rejeita o segundo, sempre.
 --
--- 3. Dá ao barbeiro controle fino: fechar um dia, mudar o horário de
+-- 3. Dá a quem atende controle fino: fechar um dia, mudar o horário de
 --    UMA data ("hoje saio 17h"), bloquear horário avulso e criar
 --    reserva recorrente para mensalista ("toda terça 15h — João").
 --
@@ -66,7 +66,7 @@ END $$;
 -- ============================================================
 -- PARTE 1 — Configuração geral da agenda
 -- ============================================================
--- Tabela de uma linha só. São os botões de ajuste do barbeiro que
+-- Tabela de uma linha só. São os botões de ajuste de quem atende que
 -- não cabem em nenhuma outra tabela.
 
 CREATE TABLE IF NOT EXISTS public.agenda_config (
@@ -79,7 +79,7 @@ CREATE TABLE IF NOT EXISTS public.agenda_config (
   -- quantos agendamentos futuros uma conta pode ter em aberto (anti-trote)
   max_ativos        int NOT NULL DEFAULT 1   CHECK (max_ativos BETWEEN 1 AND 20),
   -- usado nos links wa.me montados pelo gerenciador
-  whatsapp_barbeiro text
+  whatsapp_profissional text
 );
 
 INSERT INTO public.agenda_config (id) VALUES (1) ON CONFLICT (id) DO NOTHING;
@@ -89,7 +89,7 @@ INSERT INTO public.agenda_config (id) VALUES (1) ON CONFLICT (id) DO NOTHING;
 -- PARTE 2 — Serviços (saem do código, viram dado)
 -- ============================================================
 -- Antes ficavam cravados em backend/routes/planos.js — mudar um preço
--- exigia deploy. Agora o barbeiro edita pelo gerenciador.
+-- exigia deploy. Agora quem atende edita pelo gerenciador.
 
 CREATE TABLE IF NOT EXISTS public.servicos (
   id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -145,7 +145,7 @@ ON CONFLICT (dow) DO NOTHING;
 -- ============================================================
 -- PARTE 4 — Exceções por data
 -- ============================================================
--- Cobre os dois casos que o barbeiro pediu:
+-- Cobre os dois casos que quem atende pediu:
 --   fechado = true            → "dia 12 não abro"
 --   abre/fecha preenchidos    → "dia 15 abro 11h e saio 17h"
 -- Uma exceção também pode ABRIR um dia normalmente fechado.
@@ -182,7 +182,7 @@ END $$;
 -- ============================================================
 -- PARTE 5 — Bloqueios de horário (avulsos e recorrentes)
 -- ============================================================
--- É aqui que moram os mensalistas de horário fixo. Antes o barbeiro
+-- É aqui que moram os mensalistas de horário fixo. Antes quem atende
 -- precisava criar um agendamento falso para segurar o horário.
 
 CREATE TABLE IF NOT EXISTS public.bloqueios (
@@ -291,7 +291,7 @@ ALTER TABLE public.agendamentos
 -- disparados no mesmo milissegundo — é o banco que decide, não o código.
 --
 -- gist sobre tsrange é nativo do Postgres, sem extensão. (Se um dia
--- entrar um segundo barbeiro, aí sim: EXCLUDE (barbeiro_id WITH =,
+-- entrar mais alguém atendendo, aí sim: EXCLUDE (profissional_id WITH =,
 -- periodo WITH &&) passa a exigir CREATE EXTENSION btree_gist.)
 ALTER TABLE public.agendamentos
   DROP CONSTRAINT IF EXISTS ag_sem_sobreposicao;
@@ -306,7 +306,7 @@ CREATE INDEX IF NOT EXISTS idx_agendamentos_data_status
 -- ============================================================
 -- PARTE 7 — Perfis: papel, bloqueio de cliente, faltas
 -- ============================================================
--- Aposenta o ADMIN_PASSWORD compartilhado do .env. O barbeiro passa a
+-- Aposenta o ADMIN_PASSWORD compartilhado do .env. Quem atende passa a
 -- ter conta de verdade, com papel.
 
 ALTER TABLE public.profiles
@@ -316,7 +316,7 @@ ALTER TABLE public.profiles
 
 ALTER TABLE public.profiles DROP CONSTRAINT IF EXISTS profiles_papel_check;
 ALTER TABLE public.profiles
-  ADD CONSTRAINT profiles_papel_check CHECK (papel IN ('cliente', 'barbeiro'));
+  ADD CONSTRAINT profiles_papel_check CHECK (papel IN ('cliente', 'profissional'));
 
 CREATE INDEX IF NOT EXISTS idx_profiles_papel ON public.profiles(papel)
   WHERE papel <> 'cliente';
@@ -508,7 +508,7 @@ BEGIN
 
   IF coalesce(btrim(p_nome), '') = '' THEN RAISE EXCEPTION 'NOME_OBRIGATORIO'; END IF;
 
-  -- Cliente que o barbeiro bloqueou não agenda mais
+  -- Cliente que quem atende bloqueou não agenda mais
   IF p_user_id IS NOT NULL
      AND EXISTS (SELECT 1 FROM public.profiles WHERE id = p_user_id AND bloqueado)
   THEN
@@ -522,7 +522,7 @@ BEGIN
   v_inicio := p_data + p_horario;
   v_fim    := v_inicio + make_interval(mins => v_dur);
 
-  -- Limites que valem para o cliente, mas não para o barbeiro:
+  -- Limites que valem para o cliente, mas não para quem atende:
   -- ele precisa poder encaixar em cima da hora e remarcar o que quiser.
   IF p_origem <> 'admin' THEN
     IF v_inicio < v_agora + make_interval(mins => v_cfg.antecedencia_min) THEN
@@ -581,7 +581,7 @@ EXCEPTION
 END $$;
 
 
--- ── remarcar_agendamento: mesma validação, para o barbeiro editar ──
+-- ── remarcar_agendamento: mesma validação, para quem atende editar ──
 CREATE OR REPLACE FUNCTION public.remarcar_agendamento(
   p_id      uuid,
   p_data    date,
@@ -631,7 +631,7 @@ END $$;
 
 -- ── conflitos_do_bloqueio: avisa antes de criar reserva por cima ──
 -- Usado pelo gerenciador para listar agendamentos que colidem com um
--- bloqueio recorrente que o barbeiro está prestes a criar.
+-- bloqueio recorrente que quem atende está prestes a criar.
 CREATE OR REPLACE FUNCTION public.conflitos_do_bloqueio(
   p_hora_inicio     time,
   p_hora_fim        time,
@@ -743,15 +743,15 @@ DROP POLICY IF EXISTS "profiles_update_own" ON public.profiles;
 
 
 -- ============================================================
--- DEPOIS DE RODAR — promova sua conta a barbeiro
+-- DEPOIS DE RODAR — promova sua conta a profissional
 -- ============================================================
--- 1. Cadastre-se pelo site com o email do barbeiro
+-- 1. Cadastre-se pelo site com o email da GiLash
 -- 2. Rode:
 --
---   UPDATE public.profiles SET papel = 'barbeiro'
---    WHERE id = (SELECT id FROM auth.users WHERE email = 'EMAIL_DO_BARBEIRO');
+--   UPDATE public.profiles SET papel = 'profissional'
+--    WHERE id = (SELECT id FROM auth.users WHERE email = 'SEU_EMAIL');
 --
 -- 3. Configure o WhatsApp que recebe os agendamentos:
 --
---   UPDATE public.agenda_config SET whatsapp_barbeiro = '5531999999999';
+--   UPDATE public.agenda_config SET whatsapp_profissional = '5531999999999';
 -- ============================================================

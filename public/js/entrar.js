@@ -160,12 +160,12 @@ async function irParaOndeDeve() {
   const destino = paraOndeVoltar();
   if (destino) { location.href = destino; return; }
 
-  // barbeiro cai no gerenciador, cliente vai agendar
+  // profissional cai no gerenciador, cliente vai agendar
   try {
     const t = await token();
     const r = await fetch('/api/agendamentos/eu', { headers: { authorization: `Bearer ${t}` } });
     const eu = await r.json();
-    location.href = eu.papel === 'barbeiro' ? '/gerenciador' : '/agendar';
+    location.href = eu.papel === 'profissional' ? '/gerenciador' : '/agendar';
   } catch {
     location.href = '/agendar';
   }

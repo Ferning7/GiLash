@@ -31,7 +31,7 @@ function pintarServicos() {
   const lista = estado.cfg.servicos ?? [];
 
   if (!lista.length) {
-    pintar(wrap, html`<div class="vazio"><span>✂️</span>Nenhum serviço disponível no momento.</div>`);
+    pintar(wrap, html`<div class="vazio"><span>✨</span>Nenhum serviço disponível no momento.</div>`);
     return;
   }
 
@@ -210,7 +210,7 @@ function pintarSlots({ slots, aberto }) {
 
 const rotuloMotivo = (m) => ({
   ocupado:   'Já reservado',
-  bloqueado: 'Reservado pela barbearia',
+  bloqueado: 'Reservado pela GiLash',
   passado:   'Horário já passou',
 }[m] ?? 'Indisponível');
 
@@ -262,7 +262,7 @@ async function confirmar() {
   try {
     // Nome e telefone vêm do perfil, no servidor. O cliente não escolhe
     // em nome de quem agenda: com o limite de um horário por conta, nome
-    // livre viraria brecha e o barbeiro não poderia confiar no cadastro.
+    // livre viraria brecha e quem atende não poderia confiar no cadastro.
     const r = await api('/agendamentos', {
       corpo: {
         servico: estado.servico.nome,
@@ -337,7 +337,7 @@ $('btnSair').addEventListener('click', sair);
   estado.eu = await exigirLogin();
   if (!estado.eu) return;                 // exigirLogin já redirecionou
 
-  if (estado.eu.papel === 'barbeiro') { location.href = '/gerenciador'; return; }
+  if (estado.eu.papel === 'profissional') { location.href = '/gerenciador'; return; }
 
   try {
     estado.cfg = await config();

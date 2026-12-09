@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Agendar — GiLash</title>
-  <meta name="description" content="Escolha o serviço, o dia e o horário do seu corte na GiLash.">
+  <meta name="description" content="Escolha o serviço, o dia e o horário do seu atendimento na GiLash.">
   <link rel="icon" href="/imagens/icons/logo.ico">
   <link rel="stylesheet" href="/css/app.css">
 </head>
@@ -35,7 +35,7 @@
             Dá para ter um horário em aberto por vez. Se quiser trocar,
             cancele o atual e marque outro.
           </p>
-          <a class="btn btn-ouro btn-bloco" href="/minha-conta">Ver meu horário</a>
+          <a class="btn btn-destaque btn-bloco" href="/minha-conta">Ver meu horário</a>
         </div>
       </div>
 
@@ -71,16 +71,16 @@
           <div class="cal-grade" id="calGrade"></div>
 
           <div class="cal-legenda">
-            <span><i style="background:var(--green)"></i>Com vaga</span>
-            <span><i style="background:var(--red)"></i>Lotado</span>
-            <span><i style="background:var(--gray)"></i>Fechado</span>
+            <span><i style="background:var(--sucesso)"></i>Com vaga</span>
+            <span><i style="background:var(--erro)"></i>Lotado</span>
+            <span><i style="background:var(--texto-mudo)"></i>Fechado</span>
           </div>
         </section>
 
         <!-- 3. Horário -->
         <section class="painel oculto" id="painelHorario">
           <h2 class="painel-titulo">3 · Horário</h2>
-          <div id="rotuloDia" style="font-size:.88rem;color:var(--gray-light);margin-bottom:.9rem;"></div>
+          <div id="rotuloDia" style="font-size:.88rem;color:var(--texto-suave);margin-bottom:.9rem;"></div>
           <div class="slots" id="listaSlots"></div>
         </section>
 
@@ -118,7 +118,7 @@
 
           <div id="avisoConfirmar" class="aviso oculto mt" role="alert"></div>
 
-          <button class="btn btn-ouro btn-bloco mt" type="button" id="btnConfirmar">
+          <button class="btn btn-destaque btn-bloco mt" type="button" id="btnConfirmar">
             Confirmar agendamento
           </button>
         </section>
@@ -131,7 +131,7 @@
           <h1 class="titulo-pagina">Agendamento confirmado</h1>
           <p class="sub-pagina" id="sucessoDetalhe" style="margin-bottom:1.5rem;"></p>
 
-          <!-- Some junto com o botão quando a barbearia não tem WhatsApp
+          <!-- Some junto com o botão quando a GiLash não tem WhatsApp
                configurado, senão fica legenda órfã explicando um botão
                que não está na tela. -->
           <div id="blocoWhatsapp">
@@ -139,7 +139,7 @@
               Avisar no WhatsApp
             </a>
             <p class="dica centro mt-p">
-              Manda a confirmação pro barbeiro — assim fica registrado na conversa de vocês.
+              Manda a confirmação pra GiLash — assim fica registrado na conversa de vocês.
             </p>
           </div>
 

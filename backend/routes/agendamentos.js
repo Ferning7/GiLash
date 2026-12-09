@@ -30,10 +30,10 @@ app.post('/', async (c) => {
 
   // Nome e telefone vêm SEMPRE do perfil — nome enviado no corpo é
   // ignorado de propósito. Com o limite de um horário por conta, aceitar
-  // nome livre seria brecha, e o barbeiro não poderia confiar que o
+  // nome livre seria brecha, e quem atende não poderia confiar que o
   // nome na agenda corresponde a quem cadastrou.
   //
-  // Encaixe em nome de outra pessoa é do barbeiro, em
+  // Encaixe em nome de outra pessoa é de quem atende, em
   // POST /api/gerenciador/agendamentos.
   if (!u.nome?.trim()) {
     return c.json({ erro: 'Seu perfil está sem nome. Atualize seus dados e tente de novo.' }, 400);
@@ -54,18 +54,18 @@ app.post('/', async (c) => {
 
   const ag = Array.isArray(criado) ? criado[0] : criado;
 
-  // Email para o barbeiro — não bloqueia a resposta ao cliente.
+  // Email para a GiLash — não bloqueia a resposta ao cliente.
   const msg = emailNovoAgendamento(ag);
   c.executionCtx.waitUntil(enviarEmail(c.env, msg));
 
   // Link para o cliente registrar o agendamento na conversa do WhatsApp
   const { data: cfg } = await sb.from('agenda_config')
-    .select('whatsapp_barbeiro').eq('id', 1).maybeSingle();
+    .select('whatsapp_profissional').eq('id', 1).maybeSingle();
 
   return c.json({
     agendamento: ag,
-    whatsapp: cfg?.whatsapp_barbeiro
-      ? linkWhatsApp(cfg.whatsapp_barbeiro, textoConfirmacao(ag))
+    whatsapp: cfg?.whatsapp_profissional
+      ? linkWhatsApp(cfg.whatsapp_profissional, textoConfirmacao(ag))
       : null,
   }, 201);
 });
@@ -96,7 +96,7 @@ app.get('/meus', async (c) => {
 
 // ── POST /api/agendamentos/:id/cancelar ──
 // Aceita { remarcar: true } para o caso em que a pessoa desmarca já
-// indo escolher outro horário — muda só o texto que vai pro barbeiro.
+// indo escolher outro horário — muda só o texto que vai pra quem atende.
 app.post('/:id/cancelar', async (c) => {
   const u  = c.get('usuario');
   const id = c.req.param('id');
@@ -126,17 +126,17 @@ app.post('/:id/cancelar', async (c) => {
 
   c.executionCtx.waitUntil(enviarEmail(c.env, emailCancelamento(ag, 'cliente')));
 
-  // O barbeiro precisa saber que o horário abriu. O email depende da
+  // Quem atende precisa saber que o horário abriu. O email depende da
   // Brevo estar configurada; o link de WhatsApp funciona sempre, e é
   // o cliente quem aperta enviar.
   const { data: cfg } = await sb.from('agenda_config')
-    .select('whatsapp_barbeiro').eq('id', 1).maybeSingle();
+    .select('whatsapp_profissional').eq('id', 1).maybeSingle();
 
   const texto = remarcar ? textoClienteVaiRemarcar(ag) : textoClienteCancelou(ag);
 
   return c.json({
     mensagem: 'Agendamento cancelado.',
-    whatsapp: cfg?.whatsapp_barbeiro ? linkWhatsApp(cfg.whatsapp_barbeiro, texto) : null,
+    whatsapp: cfg?.whatsapp_profissional ? linkWhatsApp(cfg.whatsapp_profissional, texto) : null,
   });
 });
 
@@ -160,7 +160,7 @@ app.get('/eu', (c) => {
 // dois campos — `papel`, `bloqueado` e `faltas` ficam fora de alcance.
 //
 // Sem isso, um dígito errado no cadastro acompanhava a pessoa para
-// sempre, e era justamente por esse número que o barbeiro ligaria.
+// sempre, e era justamente por esse número que quem atende ligaria.
 app.put('/eu', async (c) => {
   const u = c.get('usuario');
   const { nome, telefone } = await c.req.json().catch(() => ({}));
@@ -191,7 +191,7 @@ app.put('/eu', async (c) => {
   if (error) return responderErro(c, error, 'salvar seus dados');
 
   // Agendamentos futuros carregam uma cópia do nome e do telefone —
-  // é o que o barbeiro lê na agenda do dia. Sem atualizar também aqui,
+  // é o que quem atende lê na agenda do dia. Sem atualizar também aqui,
   // a correção não chegaria onde ela importa.
   const { error: errAg } = await sb.from('agendamentos')
     .update(campos)

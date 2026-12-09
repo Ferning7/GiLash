@@ -15,7 +15,7 @@
 -- do RLS. Passando p_origem = 'admin', caíam todas as travas do
 -- cliente: login, antecedência mínima, limite de 60 dias e limite de
 -- 1 agendamento. Umas mil requisições lotavam dois meses de agenda com
--- nomes falsos, sem o barbeiro receber aviso nenhum.
+-- nomes falsos, sem quem atende receber aviso nenhum.
 --
 -- remarcar_agendamento, também DEFINER, movia o agendamento de
 -- qualquer pessoa cujo id fosse conhecido.

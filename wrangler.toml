@@ -1,7 +1,7 @@
 # ── Sistema de agenda ──
 #
 # Login, agendamento, minha conta, gerenciador e a API, tudo no mesmo
-# Worker. A vitrine da barbearia é OUTRO projeto (site/wrangler.toml),
+# Worker. A vitrine da GiLash é OUTRO projeto (site/wrangler.toml),
 # de propósito: quem vai marcar horário abre este domínio e já cai na
 # tela de agendar, sem atravessar a landing.
 #
@@ -43,7 +43,7 @@ enabled = true
 #   SUPABASE_SERVICE_KEY
 #   SUPABASE_ANON_KEY
 #   BREVO_API_KEY
-#   BARBER_EMAIL
+#   PROFISSIONAL_EMAIL
 #
 # Para desenvolvimento local, crie um .dev.vars na raiz (já ignorado
 # pelo git) com as mesmas chaves no formato NOME=valor.
@@ -53,7 +53,7 @@ enabled = true
 SITE_URL = "https://gilash-agenda.barbearia.workers.dev"
 
 # Endereço da vitrine (site/wrangler.toml). Alimenta o link
-# "A barbearia" na tela de login. Deixe vazio para escondê-lo.
+# "A GiLash" na tela de login. Deixe vazio para escondê-lo.
 VITRINE_URL = ""
 
 # Schema do Postgres: "public" em produção, "test" para o ambiente

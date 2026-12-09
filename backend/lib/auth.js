@@ -47,14 +47,14 @@ export async function exigeLogin(c, next) {
 }
 
 /**
- * Exige papel de barbeiro.
+ * Exige papel de profissional.
  *
- * Devolve 404 em vez de 403 para quem não é barbeiro: quem sonda a
+ * Devolve 404 em vez de 403 para quem não é profissional: quem sonda a
  * URL do gerenciador não descobre que ela existe.
  */
-export async function exigeBarbeiro(c, next) {
+export async function exigeProfissional(c, next) {
   const u = await usuarioAtual(c);
-  if (!u || u.papel !== 'barbeiro') {
+  if (!u || u.papel !== 'profissional') {
     return c.json({ erro: 'Rota não encontrada.' }, 404);
   }
   c.set('usuario', u);

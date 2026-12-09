@@ -21,7 +21,7 @@ const OBRIGATORIOS = {
 
 const OPCIONAIS = {
   BREVO_API_KEY: { tipo: 'texto' },
-  BARBER_EMAIL:  { tipo: 'texto' },
+  PROFISSIONAL_EMAIL:  { tipo: 'texto' },
 };
 
 // ── Lê o .dev.vars ──

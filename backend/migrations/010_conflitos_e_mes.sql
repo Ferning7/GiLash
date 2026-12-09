@@ -64,15 +64,15 @@ LANGUAGE sql STABLE AS $$
 $$;
 
 
--- ── mes_do_barbeiro: o mês inteiro numa chamada ──────────────
+-- ── mes_do_profissional: o mês inteiro numa chamada ──────────────
 -- resumo_do_mes() existe, mas responde a pergunta do CLIENTE
--- ("dá para agendar nesse dia?"). O barbeiro precisa de outra:
+-- ("dá para agendar nesse dia?"). Quem atende precisa de outra:
 -- "como está cada dia do meu mês?" — quantos marcados, quantos
 -- atendidos, o que fechei e por quê.
 
-DROP FUNCTION IF EXISTS public.mes_do_barbeiro(int, int);
+DROP FUNCTION IF EXISTS public.mes_do_profissional(int, int);
 
-CREATE OR REPLACE FUNCTION public.mes_do_barbeiro(p_ano int, p_mes int)
+CREATE OR REPLACE FUNCTION public.mes_do_profissional(p_ano int, p_mes int)
 RETURNS TABLE (
   data       date,
   aberto     boolean,
@@ -119,5 +119,5 @@ END $$;
 
 DO $$
 BEGIN
-  RAISE NOTICE 'conflitos_das_datas() e mes_do_barbeiro() criadas.';
+  RAISE NOTICE 'conflitos_das_datas() e mes_do_profissional() criadas.';
 END $$;

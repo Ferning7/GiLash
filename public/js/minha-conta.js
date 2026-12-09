@@ -47,7 +47,7 @@ async function carregar() {
 
     pintar($('listaPassados'), passados.length
       ? html`${passados.map(a => cartao(a, { podeCancelar: false }))}`
-      : html`<div class="vazio"><span>💈</span>Seu histórico aparece aqui depois do primeiro corte.</div>`);
+      : html`<div class="vazio"><span>✨</span>Seu histórico aparece aqui depois do primeiro atendimento.</div>`);
 
     // O teto de agendamentos em aberto é do servidor — refletir aqui
     // evita mandar a pessoa até o fim do fluxo para levar um "não".
@@ -65,7 +65,7 @@ async function carregar() {
       // dizer por que o botão de agendar sumiu.
       aviso.className = 'aviso mt';
       aviso.textContent = 'Sua conta está impedida de marcar novos horários. '
-        + 'Fale com a barbearia. Os horários já marcados continuam valendo, '
+        + 'Fale com a GiLash. Os horários já marcados continuam valendo, '
         + 'e você pode cancelá-los por aqui.';
     } else if (noLimite) {
       const um = futuros.length === 1;
@@ -84,16 +84,16 @@ async function carregar() {
 }
 
 /**
- * Desmarca o horário e oferece avisar o barbeiro.
+ * Desmarca o horário e oferece avisar quem atende.
  *
- * `remarcar` muda duas coisas: o texto que vai pro barbeiro e o destino
+ * `remarcar` muda duas coisas: o texto que vai pra quem atende e o destino
  * depois — quem está remarcando segue direto para escolher outro.
  */
 async function desmarcar(id, { remarcar }) {
   const ok = await confirmar({
     titulo: remarcar ? 'Remarcar horário' : 'Cancelar horário',
     texto: remarcar
-      ? 'Vamos liberar este horário e você escolhe outro em seguida. O barbeiro precisa ser avisado.'
+      ? 'Vamos liberar este horário e você escolhe outro em seguida. A GiLash precisa ser avisada.'
       : 'O horário volta a ficar disponível para outras pessoas. Tem certeza?',
     confirmar: remarcar ? 'Remarcar' : 'Cancelar horário',
     perigo: !remarcar,
@@ -119,10 +119,10 @@ async function desmarcar(id, { remarcar }) {
     return;
   }
 
-  $('avisarTitulo').textContent = remarcar ? 'Agora avise o barbeiro' : 'Horário cancelado';
+  $('avisarTitulo').textContent = remarcar ? 'Agora avise a GiLash' : 'Horário cancelado';
   $('avisarTexto').textContent = remarcar
-    ? 'Manda a mensagem para ele saber que você vai marcar outro horário. Depois disso você já escolhe o novo.'
-    : 'Avise o barbeiro para ele poder oferecer esse horário a outra pessoa.';
+    ? 'Manda a mensagem para a GiLash saber que você vai marcar outro horário. Depois disso você já escolhe o novo.'
+    : 'Avise a GiLash para que esse horário possa ser oferecido a outra pessoa.';
   $('avisarZap').href = link;
   $('avisarDepois').textContent = remarcar ? 'Escolher horário sem avisar' : 'Depois';
 
@@ -201,7 +201,7 @@ $('btnSair').addEventListener('click', sair);
   eu = await exigirLogin();
   if (!eu) return;
 
-  if (eu.papel === 'barbeiro') { location.href = '/gerenciador'; return; }
+  if (eu.papel === 'profissional') { location.href = '/gerenciador'; return; }
 
   const primeiro = eu.nome?.trim().split(/\s+/)[0];
   if (primeiro) $('titulo').textContent = `Oi, ${primeiro}`;

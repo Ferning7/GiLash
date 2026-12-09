@@ -1,5 +1,5 @@
 // ════════════════════════════════════════════════════════════════════
-// Testa conflitos_das_datas() e mes_do_barbeiro() — migration 010.
+// Testa conflitos_das_datas() e mes_do_profissional() — migration 010.
 //
 //   node backend/tests/conflitos.test.mjs
 //
@@ -34,7 +34,7 @@ for (const m of ['000_instalacao.sql', '003_agenda_v2.sql', '006_calendario_e_li
 const q = async (s, p) => (await db.query(s, p)).rows;
 const iso = (d) => (d instanceof Date ? d.toISOString().slice(0, 10) : String(d).slice(0, 10));
 
-// Uma data futura garantida e que a barbearia abre (terça).
+// Uma data futura garantida e que a GiLash abre (terça).
 const [{ alvo }] = await q(`
   SELECT (SELECT gs::date FROM generate_series(
             (now() AT TIME ZONE 'America/Sao_Paulo')::date + 7,
@@ -107,20 +107,20 @@ console.log('\n▶ Passado não conta');
   ok(r.length === 0, 'não adianta avisar quem já era', `veio ${r.length}`);
 }
 
-console.log('\n▶ Quem já está na cadeira também conta (F28)');
+console.log('\n▶ Quem já está na maca também conta (F28)');
 {
   // Começou há 10 minutos, termina daqui a 20. Antes o filtro olhava o
   // INÍCIO: fechar o dia agora deixava essa pessoa fora do aviso.
   await db.query(`
     INSERT INTO public.agendamentos (nome,telefone,servico,data,horario,duracao_min,status,origem)
-    SELECT 'Na Cadeira','31977777777','Corte Masculino',
+    SELECT 'Na Maca','31977777777','Corte Masculino',
            ((now() AT TIME ZONE 'America/Sao_Paulo') - interval '10 minutes')::date,
            ((now() AT TIME ZONE 'America/Sao_Paulo') - interval '10 minutes')::time,
            30, 'agendado', 'site'`);
   const [{ d }] = await q(`SELECT ((now() AT TIME ZONE 'America/Sao_Paulo') - interval '10 minutes')::date::text d`);
   const r = await q('SELECT * FROM public.conflitos_das_datas($1)', [[d]]);  // audit:ignore — função que retorna TABLE
-  ok(r.some(x => x.nome === 'Na Cadeira'), 'atendimento em andamento entra na lista', r.map(x => x.nome).join(','));
-  await db.query(`DELETE FROM public.agendamentos WHERE nome = 'Na Cadeira'`);
+  ok(r.some(x => x.nome === 'Na Maca'), 'atendimento em andamento entra na lista', r.map(x => x.nome).join(','));
+  await db.query(`DELETE FROM public.agendamentos WHERE nome = 'Na Maca'`);
 }
 
 console.log('\n▶ Várias datas de uma vez (o "repetir até")');
@@ -139,10 +139,10 @@ console.log('\n▶ Nenhum conflito');
   ok(r.length === 0, 'dia sem ninguém devolve lista vazia');
 }
 
-console.log('\n▶ mes_do_barbeiro');
+console.log('\n▶ mes_do_profissional');
 {
   const ano = +ALVO.slice(0, 4), mes = +ALVO.slice(5, 7);
-  const r = await q('SELECT * FROM public.mes_do_barbeiro($1,$2)', [ano, mes]);  // audit:ignore — função que retorna TABLE
+  const r = await q('SELECT * FROM public.mes_do_profissional($1,$2)', [ano, mes]);  // audit:ignore — função que retorna TABLE
   ok(r.length >= 28 && r.length <= 31, 'devolve o mês inteiro', `${r.length} dias`);
 
   const dia = r.find(x => iso(x.data) === ALVO);
@@ -157,18 +157,18 @@ console.log('\n▶ mes_do_barbeiro');
   ok(r.every(x => typeof x.livres === 'number'), 'toda linha traz livres');
 }
 
-console.log('\n▶ mes_do_barbeiro marca dia alterado');
+console.log('\n▶ mes_do_profissional marca dia alterado');
 {
   const ano = +ALVO.slice(0, 4), mes = +ALVO.slice(5, 7);
   await db.query(`INSERT INTO public.agenda_excecoes (data, fechado, abre, fecha, motivo)
                   VALUES ($1, false, '11:00', '16:00', 'Médico')`, [ALVO]);
-  const r = await q('SELECT * FROM public.mes_do_barbeiro($1,$2)', [ano, mes]);  // audit:ignore
+  const r = await q('SELECT * FROM public.mes_do_profissional($1,$2)', [ano, mes]);  // audit:ignore
   const dia = r.find(x => iso(x.data) === ALVO);
   ok(dia?.alterado === true, 'sinaliza horário alterado');
   ok(dia?.motivo === 'Médico', 'e mostra o motivo', String(dia?.motivo));
 
   await db.query(`UPDATE public.agenda_excecoes SET fechado = true WHERE data = $1`, [ALVO]);
-  const r2 = await q('SELECT * FROM public.mes_do_barbeiro($1,$2)', [ano, mes]);  // audit:ignore
+  const r2 = await q('SELECT * FROM public.mes_do_profissional($1,$2)', [ano, mes]);  // audit:ignore
   const dia2 = r2.find(x => iso(x.data) === ALVO);
   ok(dia2?.aberto === false, 'dia fechado deixa de estar aberto');
   ok(dia2?.alterado === false, 'fechado não é "alterado" — é fechado');

@@ -3,7 +3,7 @@
 Sistema de agendamento da GiLash, em **Cloudflare Workers** com
 **Supabase** como banco.
 
-O foco é um só: **a agenda**. O barbeiro controla horário de funcionamento,
+O foco é um só: **a agenda**. Quem atende controla horário de funcionamento,
 fecha dias, muda o horário de uma data específica e reserva horários fixos
 de mensalistas. O cliente só agenda logado.
 
@@ -58,6 +58,8 @@ No **SQL Editor**, cole e rode nesta ordem:
 | 8 | `009_resumo_mensal.sql` | números do mês no gerenciador |
 | 9 | `010_conflitos_e_mes.sql` | aviso ao fechar dia com gente marcada; calendário do mês |
 | 10 | `011_fecha_funcoes.sql` | **segurança:** só o Worker executa as funções do banco |
+| 11 | `012_correcoes_revisao.sql` | correções da revisão de outubro/2026 |
+| 12 | `013_vocabulario_gilash.sql` | troca os nomes da época da barbearia (`papel = 'profissional'`); em banco novo não muda nada |
 
 Todos ficam em `backend/migrations/`. Pular um número quebra o seguinte:
 o gerenciador chama funções que só existem a partir da `009` e da `010`,
@@ -73,7 +75,7 @@ agendamentos direto no banco, sem login.
 > O `000` também **cria perfil para contas que já existem em `auth.users`**.
 > Isso importa ao restaurar um projeto pausado: o Auth volta com os
 > usuários, mas o schema `public` pode voltar vazio — e sem perfil não dá
-> nem para promover alguém a barbeiro.
+> nem para promover alguém a profissional.
 >
 > `001_user_accounts.sql` fica só como registro histórico: ele faz `ALTER`
 > em tabelas que só existiam no projeto antigo, e não roda em banco novo.
@@ -99,7 +101,7 @@ Repita para cada um:
 | `SUPABASE_ANON_KEY` | idem (pública, usada no login) |
 | `SUPABASE_SERVICE_KEY` | idem (**secreta** — nunca no frontend) |
 | `BREVO_API_KEY` | [brevo.com](https://brevo.com) → SMTP & API (300 emails/dia grátis) |
-| `BARBER_EMAIL` | email que recebe os avisos |
+| `PROFISSIONAL_EMAIL` | email que recebe os avisos |
 
 `SITE_URL` (endereço da agenda) e `VITRINE_URL` (endereço de uma landing, se houver — vazio esconde o link) não são
 segredos — ficam em `[vars]` no `wrangler.toml`. Ajuste os dois ao publicar.
@@ -111,18 +113,18 @@ npm install
 npm run deploy
 ```
 
-### 4. Virar barbeiro
+### 4. Virar profissional
 
-Cadastre-se pelo site com o email do barbeiro, confirme o email, e rode no
+Cadastre-se pelo site com o email da GiLash, confirme o email, e rode no
 SQL Editor:
 
 ```sql
-UPDATE public.profiles SET papel = 'barbeiro'
- WHERE id = (SELECT id FROM auth.users WHERE email = 'EMAIL_DO_BARBEIRO');
+UPDATE public.profiles SET papel = 'profissional'
+ WHERE id = (SELECT id FROM auth.users WHERE email = 'SEU_EMAIL');
 ```
 
 Depois entre em `/gerenciador` → **Ajustes** e preencha o WhatsApp da
-barbearia. Sem ele, o botão de confirmação do cliente não aparece.
+GiLash. Sem ele, o botão de confirmação do cliente não aparece.
 
 ---
 
@@ -191,7 +193,7 @@ backend/
   routes/
     publico.js        /api/config, /api/agenda/*   (sem login)
     agendamentos.js   /api/agendamentos/*          (cliente logado)
-    gerenciador.js    /api/gerenciador/*           (papel = barbeiro)
+    gerenciador.js    /api/gerenciador/*           (papel = profissional)
   migrations/         SQL — 003 é a agenda inteira
   tests/              suíte com PGlite
 
@@ -199,7 +201,7 @@ public/               páginas da agenda
   entrar.html         login, cadastro, recuperação
   agendar.html        fluxo de agendamento
   minha-conta.html    histórico do cliente
-  gerenciador.html    painel do barbeiro
+  gerenciador.html    painel da GiLash
   _headers            CSP fechado (nada externo)
 
 ```
@@ -211,8 +213,8 @@ public/               páginas da agenda
 O envio é **assistido**: o sistema monta a mensagem e um link `wa.me`,
 e a pessoa toca para enviar. Custo zero e sem cadastro na Meta.
 
-- **Cliente**, ao confirmar: botão que manda a confirmação para o barbeiro
-- **Barbeiro**, na aba WhatsApp: fila de lembretes de amanhã e fila de
+- **Cliente**, ao confirmar: botão que manda a confirmação para quem atende
+- **GiLash**, na aba WhatsApp: fila de lembretes de amanhã e fila de
   clientes sem aparecer há mais de 30 dias, cada um com a mensagem pronta
 
 Automatizar o envio exige a Cloud API oficial da Meta, que cobra por mensagem
