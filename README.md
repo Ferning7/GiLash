@@ -17,9 +17,9 @@ gilash-agenda
   /api/*              ── Worker (Hono)
      │
      ▼
-                    Supabase (Postgres)
-                      └─ slots_do_dia()  ← a regra de horário mora aqui
-                    Cron 08:00 BRT → email da agenda de amanhã (Brevo)
+  Supabase (Postgres)
+    └─ slots_do_dia()  ← a regra de horário mora aqui
+  Cron 08:00 BRT → email da agenda de amanhã (Brevo)
 ```
 
 **A regra de horário existe em um lugar só.** A função Postgres
