@@ -324,6 +324,9 @@ function mostrarSucesso({ whatsapp }) {
   if (whatsapp) $('btnWhatsapp').href = whatsapp;
   else $('blocoWhatsapp').classList.add('oculto');
 
+  // Com o horário marcado, o rodapé já pode mostrar o endereço exato
+  montarRodape(estado.cfg);
+
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 

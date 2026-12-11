@@ -141,10 +141,28 @@ app.post('/:id/cancelar', async (c) => {
 });
 
 // ── GET /api/agendamentos/contato ──
-// Endereço exato e link do mapa. Fica atrás do login de propósito: a
-// tela pública mostra só a região.
+// Endereço exato e link do mapa. Só sai para quem vai ser atendida:
+// conta não bloqueada e com horário marcado de hoje em diante. Como o
+// cadastro é aberto, exigir só login deixaria o endereço a um cadastro
+// de distância de qualquer pessoa. Os demais recebem nulo e o rodapé
+// mostra a região.
 app.get('/contato', async (c) => {
-  const { data, error } = await db(c.env).from('agenda_config')
+  const u = c.get('usuario');
+  const sb = db(c.env);
+
+  if (u.papel !== 'profissional') {
+    if (u.bloqueado) return c.json({ endereco: null, mapsUrl: null });
+
+    const { count, error: e } = await sb.from('agendamentos')
+      .select('id', { count: 'exact', head: true })
+      .eq('user_id', u.id)
+      .eq('status', 'agendado')
+      .gte('data', hojeBrasilia());
+    if (e) return responderErro(c, e, 'carregar o endereço');
+    if (!count) return c.json({ endereco: null, mapsUrl: null });
+  }
+
+  const { data, error } = await sb.from('agenda_config')
     .select('endereco, maps_url').eq('id', 1).maybeSingle();
   if (error) return responderErro(c, error, 'carregar o endereço');
   return c.json({ endereco: data?.endereco ?? null, mapsUrl: data?.maps_url ?? null });
