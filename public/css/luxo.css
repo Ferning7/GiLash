@@ -1,6 +1,8 @@
 /* ════════════════════════════════════════════════════════════
-   Visual "luxo" das telas do cliente: fundo com brilho vinho,
-   arcos finos, cartões translúcidos e controles em pílula.
+   Visual das telas do cliente: fundo preto liso, cartões grafite,
+   controles em pílula. O vinho fica só no que é ação ou escolha
+   (botão, dia e horário escolhidos, títulos de seção), sem brilhos
+   nem degradês.
    Carregado depois de app.css nas telas com <body class="tela-luxo">.
    ════════════════════════════════════════════════════════════ */
 
@@ -8,27 +10,14 @@
   position: relative;
   min-height: 100vh;
   overflow-x: hidden;
-  background:
-    radial-gradient(120% 60% at 85% -10%, color-mix(in srgb, var(--destaque) 38%, transparent), transparent 60%),
-    radial-gradient(90% 50% at 0% 110%, color-mix(in srgb, var(--destaque) 22%, transparent), transparent 60%),
-    var(--fundo);
-  background-attachment: fixed;
+  background: var(--fundo);
 }
 .tela-luxo main, .tela-luxo .rodape { position: relative; z-index: 1; }
 
-/* ── Arcos finos de fundo ── */
-.luxo-arcos { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
-.luxo-arcos svg { position: absolute; left: 0; width: 100%; fill: none; }
-.luxo-arcos path { stroke: var(--destaque-texto); stroke-width: 1; opacity: .35; vector-effect: non-scaling-stroke; }
-.luxo-arcos path + path { opacity: .18; }
-.arco-topo { top: 0; height: 300px; }
-.arco-base { bottom: 0; height: 120px; }
-@media (min-width: 768px) { .arco-topo { height: 380px; } }
-
-/* ── Topo transparente ── */
+/* ── Topo ── */
 .tela-luxo .topo {
-  background: color-mix(in srgb, var(--fundo) 55%, transparent);
-  border-bottom-color: color-mix(in srgb, var(--destaque-texto) 18%, transparent);
+  background: var(--fundo-vidro);
+  border-bottom-color: rgb(255 255 255 / .07);
 }
 .tela-luxo .topo-nav a, .tela-luxo .topo-nav button { border-radius: 999px; padding: .5rem .9rem; }
 
@@ -53,15 +42,14 @@
   background: var(--borda); transition: background .25s;
 }
 .tela-luxo .passo.feito { color: var(--destaque-texto); }
-.tela-luxo .passo.feito::before { background: linear-gradient(90deg, var(--destaque), var(--destaque-texto)); }
+.tela-luxo .passo.feito::before { background: var(--destaque-texto); }
 
 /* ── Cartões ── */
 .tela-luxo .painel {
-  background: color-mix(in srgb, var(--superficie) 72%, transparent);
-  border: 1px solid color-mix(in srgb, var(--destaque-texto) 22%, transparent);
-  border-radius: 22px;
+  background: #141415;
+  border: 1px solid rgb(255 255 255 / .08);
+  border-radius: 18px;
   padding: 1.4rem 1.25rem;
-  backdrop-filter: blur(6px);
 }
 .tela-luxo .painel-titulo {
   display: flex; align-items: center; gap: .7rem;
@@ -71,50 +59,42 @@
 }
 .tela-luxo .painel-titulo::after {
   content: ""; flex: 1; height: 1px;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--destaque-texto) 40%, transparent), transparent);
+  background: rgb(255 255 255 / .08);
 }
 
 /* ── Serviços ── */
 .tela-luxo .servico {
   border-radius: 16px; padding: 1rem 1.1rem;
-  background: color-mix(in srgb, var(--fundo) 60%, transparent);
-  border-color: color-mix(in srgb, var(--destaque-texto) 18%, transparent);
+  background: var(--fundo);
+  border-color: rgb(255 255 255 / .09);
 }
 .tela-luxo .servico[aria-pressed="true"] {
   border-color: var(--destaque-texto);
-  background: color-mix(in srgb, var(--destaque) 26%, transparent);
-  box-shadow: 0 8px 24px -14px var(--destaque);
+  background: color-mix(in srgb, var(--destaque) 14%, var(--fundo));
 }
 .tela-luxo .servico-preco { font-family: var(--fonte-titulo); font-size: 1.05rem; font-weight: 500; }
 
 /* ── Calendário e horários ── */
 .tela-luxo .cal-seta { border-radius: 999px; }
 .tela-luxo .cal-mes { font-family: var(--fonte-titulo); font-size: 1.15rem; font-weight: 500; }
-.tela-luxo .cal-dia { border-radius: 999px; background: color-mix(in srgb, var(--fundo) 55%, transparent); }
+.tela-luxo .cal-dia { border-radius: 999px; background: var(--fundo); }
 .tela-luxo .cal-dia:disabled, .tela-luxo .cal-dia.vazio { background: none; }
-.tela-luxo .cal-dia[aria-pressed="true"] {
-  background: linear-gradient(180deg, var(--destaque-claro), var(--destaque));
-  box-shadow: 0 6px 18px -8px var(--destaque);
-}
+.tela-luxo .cal-dia[aria-pressed="true"] { background: var(--destaque); }
 .tela-luxo .slot {
   border-radius: 999px;
-  background: color-mix(in srgb, var(--fundo) 55%, transparent);
-  border-color: color-mix(in srgb, var(--destaque-texto) 22%, transparent);
+  background: var(--fundo);
+  border-color: rgb(255 255 255 / .1);
   font-weight: 500;
 }
-.tela-luxo .slot[aria-pressed="true"] {
-  background: linear-gradient(180deg, var(--destaque-claro), var(--destaque));
-  border-color: var(--destaque);
-}
+.tela-luxo .slot[aria-pressed="true"] { background: var(--destaque); border-color: var(--destaque); }
 
 /* ── Resumo e botões ── */
-.tela-luxo .resumo-linha { border-bottom-color: color-mix(in srgb, var(--destaque-texto) 14%, transparent); }
+.tela-luxo .resumo-linha { border-bottom-color: rgb(255 255 255 / .07); }
 .tela-luxo .resumo-rot { font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; align-self: center; }
 .tela-luxo .btn-destaque {
   min-height: 3.4rem; border-radius: 999px;
   font-size: 1.02rem; letter-spacing: .02em;
-  background: linear-gradient(180deg, var(--destaque-claro), var(--destaque));
-  box-shadow: 0 10px 30px -12px color-mix(in srgb, var(--destaque) 80%, transparent);
+  background: var(--destaque);
 }
 .tela-luxo .btn-destaque .seta { display: inline-block; margin-left: .5rem; transition: transform .2s; }
 .tela-luxo .btn-fantasma, .tela-luxo .btn-zap { border-radius: 999px; min-height: 3.2rem; }
@@ -122,8 +102,7 @@
 .luxo-selo {
   width: 64px; height: 64px; margin: 0 auto 1.1rem; border-radius: 999px;
   display: grid; place-items: center; font-size: 1.6rem; color: var(--sobre-destaque);
-  background: linear-gradient(180deg, var(--destaque-claro), var(--destaque));
-  box-shadow: 0 12px 30px -12px var(--destaque);
+  background: var(--destaque);
 }
 
 @media (hover: hover) {
@@ -250,3 +229,7 @@
   color: var(--destaque-texto, #d45a5a); font: inherit; font-size: .9rem;
   text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: .4rem;
 }
+
+/* Ficha: texto da declaração de responsabilidade */
+.declaracao-texto { font-size: .88rem; line-height: 1.55; color: var(--texto-suave); }
+.declaracao-texto p { margin: 0 0 .7rem; }

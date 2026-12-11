@@ -41,6 +41,44 @@ function pintarPix() {
   });
 }
 
+// Ficha da Giovanna Torres (Cílios & Sobrancelhas). "qual" abre um campo
+// quando a resposta é Sim.
+const PERGUNTAS = [
+  { id: 'alergia',     texto: 'Possui alguma alergia?', qual: 'Qual?' },
+  { id: 'reacao',      texto: 'Já apresentou alguma reação a cosméticos, colas, henna, tinturas ou produtos utilizados na região dos olhos e sobrancelhas?', qual: 'Qual?' },
+  { id: 'doenca',      texto: 'Possui alguma doença ou condição de saúde?', qual: 'Qual?' },
+  { id: 'medicamento', texto: 'Faz uso de medicamentos contínuos ou está realizando algum tratamento médico?', qual: 'Quais?' },
+  { id: 'gestante',    texto: 'Está gestante ou amamentando?' },
+  { id: 'pele',        texto: 'Possui alguma condição de pele ou ocular, como dermatite, blefarite ou conjuntivite?' },
+  { id: 'irritacao',   texto: 'Está com alguma irritação, ferida, inflamação, infecção ou sensibilidade na região dos olhos ou sobrancelhas?' },
+  { id: 'acidos',      texto: 'Utiliza ácidos, retinoides ou outros produtos dermatológicos no rosto?', qual: 'Quais?' },
+  { id: 'intercorrencia', texto: 'Já apresentou alguma reação ou intercorrência durante ou após procedimentos estéticos?', qual: 'Qual?' },
+  { id: 'restricao',   texto: 'Possui alguma restrição médica para realizar procedimentos estéticos?', qual: 'Qual?' },
+];
+
+function pintarPerguntas() {
+  pintar($('perguntas'), html`${PERGUNTAS.map((p, i) => html`
+    <fieldset class="pergunta">
+      <legend>${i + 1}. ${p.texto}</legend>
+      <label class="escolha"><input type="radio" name="${p.id}" value="Sim" required><span>Sim</span></label>
+      <label class="escolha"><input type="radio" name="${p.id}" value="Não"><span>Não</span></label>
+      ${p.qual && html`
+        <div class="campo oculto mt-p" data-qual="${p.id}">
+          <label class="rotulo" for="qual-${p.id}">${p.qual}</label>
+          <input class="entrada" type="text" id="qual-${p.id}" maxlength="160">
+        </div>`}
+    </fieldset>`)}`);
+
+  $('perguntas').addEventListener('change', (e) => {
+    const r = e.target;
+    if (r.type !== 'radio') return;
+    document.querySelector(`[data-qual="${r.name}"]`)?.classList.toggle('oculto', r.value !== 'Sim');
+  });
+}
+
+/** Resposta pronta para mostrar: "Não", "Sim" ou "Sim: detalhe". */
+const resposta = (r) => r.valor === 'Sim' && r.qual ? `Sim: ${r.qual}` : r.valor;
+
 function mensagem(f) {
   const primeiro = (eu.nome ?? '').trim();
   const linhas = [
@@ -51,9 +89,11 @@ function mensagem(f) {
     `Em nome de ${primeiro}`,
     '',
     '*Ficha de anamnese*',
-    `Já fez extensão de cílios antes? ${f.jaFez}`,
-    `Tem alergia a cola, esmalte ou maquiagem dos olhos? ${f.alergia}${f.qual ? ` (${f.qual})` : ''}`,
-    'Declaro que as informações são verdadeiras.',
+    ...f.respostas.map((r, i) => `${i + 1}. ${r.texto} *${resposta(r)}*`),
+    '',
+    'Declaro que as informações são verdadeiras e completas, e concordo com a declaração de responsabilidade.',
+    `Assinatura: ${f.assinatura}`,
+    `Data: ${new Date().toLocaleDateString('pt-BR')}`,
     '',
     '*Sinal*',
     contato.sinalValor != null
@@ -63,20 +103,23 @@ function mensagem(f) {
   return linhas.join('\n');
 }
 
-document.querySelectorAll('input[name="alergia"]').forEach(r =>
-  r.addEventListener('change', () =>
-    $('campoAlergia').classList.toggle('oculto', r.value !== 'Sim' || !r.checked)));
-
 function lerFicha() {
-  const valor = (n) => document.querySelector(`input[name="${n}"]:checked`)?.value;
-  const f = {
-    jaFez:   valor('jaFez'),
-    alergia: valor('alergia'),
-    qual:    valor('alergia') === 'Sim' ? $('qualAlergia').value.trim() : '',
-  };
-  const ok = f.jaFez && f.alergia && $('declaro').checked;
+  const respostas = PERGUNTAS.map(p => {
+    const valor = document.querySelector(`input[name="${p.id}"]:checked`)?.value;
+    const qual  = p.qual && valor === 'Sim' ? $(`qual-${p.id}`).value.trim() : '';
+    return { texto: p.texto, valor, qual, faltaQual: Boolean(p.qual && valor === 'Sim' && !qual) };
+  });
+  const assinatura = $('assinatura').value.trim().replace(/\s+/g, ' ');
+  const ok = respostas.every(r => r.valor && !r.faltaQual)
+          && $('declaro').checked
+          && assinatura.split(' ').length >= 2;
   $('erroFicha').classList.toggle('visivel', !ok);
-  return ok ? f : null;
+  if (!ok) {
+    // Leva até a primeira pergunta sem resposta
+    const i = respostas.findIndex(r => !r.valor || r.faltaQual);
+    (i >= 0 ? $('perguntas').children[i] : $('declaro')).scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  return ok ? { respostas, assinatura } : null;
 }
 
 const abrirZap = (texto) => window.open(
@@ -90,9 +133,8 @@ function imagemDaFicha(f) {
     nome:    (eu.nome ?? '').trim(),
     servico: ag.servico,
     quando:  `${dataLonga(ag.data)} às ${hhmm(ag.horario)}`,
-    jaFez:   f.jaFez,
-    alergia: f.alergia,
-    qual:    f.qual,
+    respostas: f.respostas.map(r => ({ texto: r.texto, resposta: resposta(r), sim: r.valor === 'Sim' })),
+    assinatura: f.assinatura,
     sinal:   contato.sinalValor != null ? `Sinal de ${reais(contato.sinalValor)} por Pix` : 'Sinal por Pix',
     hoje,
   });
@@ -163,6 +205,7 @@ $('btnTexto').addEventListener('click', () => {
   $('fichaResumo').textContent = `${ag.servico} · ${dataLonga(ag.data)} às ${hhmm(ag.horario)}`;
   contato = await api('/agendamentos/contato').catch(() => ({}));
   pintarPix();
+  pintarPerguntas();
   carregarFontes();
   $('fichaForm').classList.remove('oculto');
 })();

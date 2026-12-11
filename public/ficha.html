@@ -42,29 +42,26 @@
         </div>
 
         <section class="painel">
-          <h2 class="painel-titulo">Ficha de anamnese</h2>
+          <h2 class="painel-titulo">Histórico de saúde</h2>
+          <div id="perguntas"></div>
+        </section>
 
-          <fieldset class="pergunta">
-            <legend>Já fez extensão de cílios antes?</legend>
-            <label class="escolha"><input type="radio" name="jaFez" value="Sim" required><span>Sim</span></label>
-            <label class="escolha"><input type="radio" name="jaFez" value="Não"><span>Não</span></label>
-          </fieldset>
-
-          <fieldset class="pergunta">
-            <legend>Tem alergia a cola, esmalte ou maquiagem dos olhos?</legend>
-            <label class="escolha"><input type="radio" name="alergia" value="Sim" required><span>Sim</span></label>
-            <label class="escolha"><input type="radio" name="alergia" value="Não"><span>Não</span></label>
-            <div class="campo oculto mt-p" id="campoAlergia">
-              <label class="rotulo" for="qualAlergia">Qual?</label>
-              <input class="entrada" type="text" id="qualAlergia" maxlength="120">
-            </div>
-          </fieldset>
-
-          <label class="declaro">
+        <section class="painel">
+          <h2 class="painel-titulo">Declaração de responsabilidade</h2>
+          <div class="declaracao-texto">
+            <p>Declaro que todas as informações fornecidas nesta ficha são verdadeiras e completas. Estou ciente de que devo informar qualquer alteração no meu estado de saúde antes da realização do procedimento.</p>
+            <p>Confirmo que estou ciente dos possíveis riscos e que, caso seja identificada alguma contraindicação, o procedimento poderá ser adiado ou não realizado, priorizando minha segurança.</p>
+            <p>Autorizo o uso das informações fornecidas exclusivamente para avaliação e segurança do atendimento, respeitando a legislação de proteção de dados pessoais.</p>
+          </div>
+          <label class="declaro mt-p">
             <input type="checkbox" id="declaro" required>
-            <span>Declaro que as informações acima são verdadeiras.</span>
+            <span>Li e concordo com a declaração acima.</span>
           </label>
-          <div class="erro-campo" id="erroFicha">Responda as duas perguntas e marque a declaração.</div>
+          <div class="campo mt-p">
+            <label class="rotulo" for="assinatura">Assinatura: digite seu nome completo</label>
+            <input class="entrada" type="text" id="assinatura" maxlength="100" autocomplete="name" required>
+          </div>
+          <div class="erro-campo" id="erroFicha">Responda todas as perguntas (e o "qual" quando for Sim), marque a declaração e digite seu nome completo.</div>
         </section>
 
         <section class="painel">

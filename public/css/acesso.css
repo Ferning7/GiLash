@@ -146,11 +146,7 @@
           mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
   filter: contrast(1.05);
 }
-.acesso-foto::after {                   /* leve tom vinho por cima da foto P&B */
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--destaque) 14%, transparent), transparent 70%);
-  mix-blend-mode: soft-light;
-}
+
 .acesso-foto-curva {
   position: absolute; left: 0; right: 0; bottom: 18%; width: 100%; height: 70px;
   fill: none; pointer-events: none;
@@ -199,18 +195,16 @@ body.tela-acesso { background: #000; }
 }
 .tela-acesso .campo { margin-bottom: .8rem; }
 
-/* 4. Botão: degradê discreto vinho → vermelho escuro, sem reflexo */
+/* 4. Botão: vinho liso, sem degradê, sombra ou reflexo */
 .tela-acesso .btn-destaque {
   height: 3.3rem; margin-top: 1rem;
-  background: linear-gradient(180deg, #9e0f0f 0%, #7a0000 100%);
-  border: 1px solid #a51a1a;
-  box-shadow: 0 8px 20px -12px rgb(139 0 0 / .7);
+  background: var(--destaque);
+  border: 1px solid var(--destaque);
+  box-shadow: none;
 }
 .tela-acesso .btn-destaque::after { display: none; }
 @media (hover: hover) {
-  .tela-acesso .btn-destaque:hover:not(:disabled) {
-    background: linear-gradient(180deg, #a81414 0%, #850000 100%);
-  }
+  .tela-acesso .btn-destaque:hover:not(:disabled) { background: var(--destaque-claro); }
 }
 
 /* 5. Tipografia e espaçamento */
@@ -241,4 +235,21 @@ body.tela-acesso { background: #000; }
 }
 @media (min-width: 768px) {
   .tela-acesso .acesso-foto { max-width: 40rem; height: 28rem; }
+}
+
+/* 5. Foto em preto e branco: tira as faixas de luz vermelha da arte */
+.tela-acesso .acesso-foto img { filter: grayscale(1) contrast(1.05); }
+
+/* 6. Celular: a foto encolhe para o formulário caber sem rolar.
+   svh = a altura que sobra com as barras do navegador à mostra. A
+   foto fica com o que restar depois de ~25rem de título e campos. */
+@media (max-width: 767px) {
+  .tela-acesso .acesso-foto {
+    height: clamp(12rem, calc(100vh - 25rem), 30rem);
+    height: clamp(12rem, calc(100svh - 25rem), 30rem);
+  }
+  .tela-acesso .acesso-foto img { object-position: 50% 22%; }
+  .tela-acesso .acesso-marca { margin-top: -5rem; }
+  .tela-acesso .titulo-pagina { font-size: 2.1rem; margin-top: 1rem; }
+  .tela-acesso .sub-pagina { margin-bottom: 1.3rem; }
 }
