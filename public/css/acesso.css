@@ -167,3 +167,19 @@
   .tela-acesso .acesso-marca { margin-top: -4.5rem; padding-top: 0; }
 }
 .tela-acesso .acesso-marca + main .titulo-pagina { margin-top: .4rem; }
+
+.acesso-foto-faixas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; mix-blend-mode: screen;
+}
+.acesso-foto-faixas .faixa-brilho {
+  fill: none; stroke: #ff8a8a; stroke-width: 1.2; stroke-linecap: round;
+  opacity: .55; vector-effect: non-scaling-stroke;
+}
+.acesso-foto-faixas .faixa-brilho.fraco { opacity: .25; }
+@media (min-width: 768px) {
+  .acesso-foto-faixas {
+    -webkit-mask-image: radial-gradient(closest-side at 50% 42%, #000 70%, transparent 100%);
+            mask-image: radial-gradient(closest-side at 50% 42%, #000 70%, transparent 100%);
+  }
+}
