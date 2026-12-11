@@ -50,7 +50,7 @@ export const TEMA = {
   texto:    '#f5f0e8',
   apagado:  '#888888',
   borda:    '#333333',
-  destaque: '#d48aa8',
+  destaque: '#c46a8e',
   erro:     '#e05555',
 };
 

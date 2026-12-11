@@ -1,3 +1,11 @@
+/* Fonte caligráfica do logo. Pinyon Script, SIL Open Font License,
+   servida daqui mesmo porque a CSP não deixa buscar fora. */
+@font-face {
+  font-family: 'Pinyon Script';
+  src: url('/fonts/PinyonScript-Regular.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+
 /* ══════════════════════════════════════════════════════════════
    Giovanna Lash — base das telas de sistema
    (login, agendamento, minha conta, gerenciador)
@@ -26,8 +34,8 @@
   /* Cor da marca: botões principais, links, dia escolhido */
   --destaque:       #873A58;                 /* vinho da Giovanna: fundo de botão e seleção */
   --destaque-claro: #9c4867;                 /* hover do fundo */
-  --destaque-texto: #d48aa8;                 /* o vinho clareado, para texto sobre o fundo escuro */
-  --destaque-texto-claro: #e3a9c0;           /* hover de link */
+  --destaque-texto: #c46a8e;                 /* o vinho clareado, para texto sobre o fundo escuro */
+  --destaque-texto-claro: #d48aa8;           /* hover de link */
   --destaque-suave: color-mix(in srgb, var(--destaque) 22%, transparent);
   --sobre-destaque: #ffffff;                 /* texto em cima do vinho */
   --sobre-cor:      #0a0a0a;                 /* texto em cima das cores de estado */
@@ -92,11 +100,11 @@ a { color: var(--destaque-texto); text-decoration: none; }
   border-bottom: 1px solid var(--borda);
 }
 .topo-logo {
-  font-family: var(--fonte-titulo); font-style: italic;
-  font-weight: 500; letter-spacing: .02em; font-size: 1.35rem;
+  font-family: 'Pinyon Script', var(--fonte-titulo); font-style: normal;
+  font-weight: 400; letter-spacing: 0; font-size: 2.3rem; line-height: 1;
   color: var(--texto);
 }
-.topo-logo span { color: var(--destaque-texto); }
+.topo-logo span { color: #a8466c; }   /* vinho mais fechado; texto grande, contraste 3.5 */
 .topo-nav { margin-left: auto; display: flex; align-items: center; gap: .35rem; }
 .topo-nav a, .topo-nav button {
   padding: .5rem .7rem; border-radius: var(--raio-s);
