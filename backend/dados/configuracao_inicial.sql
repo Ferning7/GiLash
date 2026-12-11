@@ -59,7 +59,7 @@ UPDATE public.agenda_config SET
   slot_min              = 30,      -- horários de 30 em 30 min
   antecedencia_min      = 0,       -- sem antecedência mínima
   dias_futuros_max      = 365,     -- agenda aberta (1 ano à frente)
-  max_ativos            = 2,       -- dá para marcar cílios + sobrancelha
+  max_ativos            = 1,       -- um horário por cliente, contra spam
   intervalo_min         = 30,      -- 30 min livres entre clientes
   whatsapp_profissional = '5531971329209',
   endereco              = 'Rua Jassol, 36 – Itaipu',
