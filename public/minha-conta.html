@@ -7,8 +7,14 @@
   <meta name="description" content="Seus horários marcados e seu histórico na Giovanna Lash.">
   <link rel="icon" href="/imagens/icons/logo.ico">
   <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/luxo.css">
 </head>
-<body>
+<body class="tela-luxo">
+
+  <div class="luxo-arcos" aria-hidden="true">
+    <svg class="arco-topo" viewBox="0 0 400 300" preserveAspectRatio="none"><path d="M-20 40 C 120 60, 260 140, 430 300"/><path d="M-20 10 C 140 30, 300 120, 430 250"/></svg>
+    <svg class="arco-base" viewBox="0 0 400 120" preserveAspectRatio="none"><path d="M-10 30 C 120 110, 280 110, 410 10"/></svg>
+  </div>
 
   <header class="topo">
     <a href="/agendar" class="topo-logo">Giovanna <span>Lash</span></a>
@@ -22,8 +28,16 @@
   <main>
     <div class="container">
 
-      <h1 class="titulo-pagina" id="titulo">Minha conta</h1>
-      <p class="sub-pagina" id="sub">Seus horários e seu histórico.</p>
+      <div class="luxo-cabeca">
+          <svg class="luxo-olho" viewBox="0 0 120 60" aria-hidden="true">
+            <path class="sobrancelha" d="M22 18 C 45 2, 80 2, 104 16"/>
+            <path d="M28 34 C 45 44, 75 44, 94 34"/>
+            <path d="M36 39 l-4 9 M46 42 l-2 10 M56 43 l0 10 M66 43 l2 10 M76 42 l4 9 M86 39 l5 8"/>
+            <path class="brilho" d="M10 30 l0 8 M6 34 l8 0 M16 42 l0 5 M13.5 44.5 l5 0"/>
+          </svg>
+        <h1 class="titulo-pagina" id="titulo">Minha conta</h1>
+        <p class="sub-pagina" id="sub">Seus horários e seu histórico.</p>
+      </div>
 
       <section class="painel">
         <h2 class="painel-titulo">Próximos horários</h2>

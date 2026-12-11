@@ -71,9 +71,9 @@ async function carregar() {
       const um = futuros.length === 1;
       aviso.className = 'aviso aviso-info mt';
       aviso.textContent = um
-        ? 'Você já tem um horário marcado — o limite. Cancele se quiser remarcar.'
-        : `Você já tem ${futuros.length} horários marcados — o limite. `
-          + 'Cancele um se quiser remarcar.';
+        ? 'Você já tem um horário marcado. Para remarcar, cancele o atual.'
+        : `Você já tem ${futuros.length} horários marcados, o limite. `
+          + 'Para remarcar, cancele um deles.';
     } else {
       aviso.className = 'oculto';
       aviso.textContent = '';

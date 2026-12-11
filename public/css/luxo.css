@@ -132,3 +132,29 @@
   .tela-luxo .slot:hover:not(:disabled) { color: var(--texto); border-color: var(--destaque-texto); }
 }
 
+
+/* ── Campos, listas e abas (minha conta e gerenciador) ── */
+.tela-luxo .entrada {
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--fundo) 60%, transparent);
+  border-color: color-mix(in srgb, var(--destaque-texto) 22%, transparent);
+}
+.tela-luxo .entrada:focus {
+  border-color: var(--destaque-texto);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--destaque) 30%, transparent);
+}
+.tela-luxo .rotulo { letter-spacing: .04em; }
+.tela-luxo .item {
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--fundo) 55%, transparent);
+  border-color: color-mix(in srgb, var(--destaque-texto) 16%, transparent);
+}
+.tela-luxo .btn { border-radius: 999px; }
+.tela-luxo .modal, .tela-luxo .modal-btn-cancel, .tela-luxo .modal-btn-confirm {
+  border-radius: 22px;
+  border-color: color-mix(in srgb, var(--destaque-texto) 25%, transparent);
+}
+.tela-luxo .aviso { border-radius: 14px; }
+@media (max-width: 480px) {
+  .tela-luxo .topo-nav a, .tela-luxo .topo-nav button { padding: .45rem .55rem; }
+}

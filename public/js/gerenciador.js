@@ -189,7 +189,7 @@ function pintarLinhaTempo() {
       const acoes = atendido
         ? html`${zap}
            <button class="icone-btn" data-reabrir="${a.id}"
-                   title="Desfazer — voltar para agendado">↺</button>`
+                   title="Desfazer e voltar para agendado">↺</button>`
         : html`${zap}
            <button class="icone-btn ok" data-concluir="${a.id}" title="Marcar como atendido">✓</button>
            ${falta}
@@ -239,7 +239,7 @@ function pintarLinhaTempo() {
     return html`
       <div class="faixa livre ${passada ? 'passada' : ''}" data-encaixar="${e.hora}">
         <div class="faixa-hora">${e.hora}</div>
-        <div class="faixa-corpo"><div class="faixa-titulo">livre — toque para encaixar</div></div>
+        <div class="faixa-corpo"><div class="faixa-titulo">livre · toque para encaixar</div></div>
       </div>`;
   })}</div>`);
 }
@@ -575,8 +575,8 @@ function abrirModalAvisos(avisos) {
         </div>`)}
     </div>
     ${semZap > 0 && html`<p class="dica">
-      ${semZap === 1 ? '1 pessoa não tem' : `${semZap} pessoas não têm`} telefone cadastrado —
-      ${semZap === 1 ? 'essa você' : 'essas você'} precisa avisar por fora.
+      ${semZap === 1 ? '1 pessoa não tem' : `${semZap} pessoas não têm`} telefone cadastrado.
+      ${semZap === 1 ? 'Essa você' : 'Essas você'} precisa avisar por fora.
     </p>`}`);
 
   abrir('modalAvisos');
@@ -707,7 +707,7 @@ async function salvarBloqueio(e) {
 
       const ok = await confirmar({
         titulo: `${conflitos.length} agendamento(s) nesse horário`,
-        texto:  `A reserva não cancela ninguém — esses horários seguem marcados e você `
+        texto:  `A reserva não cancela ninguém. Esses horários seguem marcados e você `
               + `precisa resolver com cada um:\n\n${lista}${resto}`,
         confirmar: 'Criar mesmo assim',
       });
@@ -941,7 +941,7 @@ async function carregarResumo() {
       </div>
 
       <p class="dica mt">
-        O faturamento usa os preços de hoje — reajuste muda o valor de meses
+        O faturamento usa os preços de hoje, então um reajuste muda o valor de meses
         passados. Serviço "a partir de" fica fora da soma.
       </p>`);
   } catch (err) {
@@ -1207,8 +1207,8 @@ async function marcarFalta(id) {
   const ok = await confirmar({
     titulo: 'Marcar falta',
     texto:  `${ag?.nome ?? 'Essa pessoa'} não apareceu. O horário é liberado e a falta `
-          + `fica registrada na ficha dela — é esse histórico que justifica bloquear `
-          + `alguém que some sempre.`,
+          + `fica registrada na ficha dela. Com esse histórico dá para bloquear `
+          + `quem falta sempre.`,
     confirmar: 'Não veio',
     perigo: true,
   });
