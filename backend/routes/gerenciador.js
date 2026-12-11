@@ -247,7 +247,7 @@ async function conflitosDaAlteracao(sb, { lista, fechado, abre, fecha }) {
 // ── POST /api/gerenciador/excecoes/conflitos ──
 // Prévia: "se eu fechar esse dia, quem eu quebro?". O gerenciador
 // pergunta ANTES de gravar, porque fechar um dia sem olhar deixa o
-// cliente com "confirmado" na tela e a GiLash de porta fechada.
+// cliente com "confirmado" na tela e a Giovanna Lash de porta fechada.
 app.post('/excecoes/conflitos', async (c) => {
   const pedido = await lerAlteracaoDeDia(c);
   if (pedido.erro) return c.json({ erro: pedido.erro }, pedido.status);
@@ -684,6 +684,10 @@ app.put('/config', async (c) => {
   if (b.dias_futuros_max !== undefined) {
     if (!inteiro(b.dias_futuros_max, 1, 365)) return c.json({ erro: 'Limite de dias inválido.' }, 400);
     campos.dias_futuros_max = b.dias_futuros_max;
+  }
+  if (b.intervalo_min !== undefined) {
+    if (!inteiro(b.intervalo_min, 0, 120)) return c.json({ erro: 'Intervalo entre clientes inválido.' }, 400);
+    campos.intervalo_min = b.intervalo_min;
   }
   if (b.max_ativos !== undefined) {
     if (!inteiro(b.max_ativos, 1, 20)) return c.json({ erro: 'Limite de agendamentos inválido.' }, 400);

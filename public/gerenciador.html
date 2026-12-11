@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gerenciador — GiLash</title>
+  <title>Gerenciador — Giovanna Lash</title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="/imagens/icons/logo.ico">
   <link rel="stylesheet" href="/css/app.css">
@@ -12,7 +12,7 @@
 <body>
 
   <header class="topo">
-    <a href="/agendar" class="topo-logo">Gi<span>Lash</span></a>
+    <a href="/agendar" class="topo-logo">Giovanna <span>Lash</span></a>
     <span class="selo selo-ouro" style="margin-left:.5rem;">Gerenciador</span>
     <nav class="topo-nav">
       <button type="button" id="btnSair">Sair</button>
@@ -44,7 +44,7 @@
         </button>
       </nav>
 
-      <!-- Sem o WhatsApp da GiLash, três coisas não funcionam: o
+      <!-- Sem o WhatsApp da Giovanna Lash, três coisas não funcionam: o
            cliente não confirma o agendamento, não avisa cancelamento e
            não avisa remarcação. Vale gritar. -->
       <div id="avisoSemZap" class="aviso oculto" role="alert">
@@ -309,7 +309,7 @@
                 <option value="15">15 dias à frente</option>
                 <option value="30">30 dias à frente</option>
                 <option value="60">60 dias à frente</option>
-                <option value="90">90 dias à frente</option>
+                <option value="90">90 dias à frente</option>`n                <option value="365">1 ano à frente</option>
               </select>
             </div>
             <div class="campo">
@@ -324,6 +324,17 @@
             </div>
           </div>
           <div class="campo">
+            <label class="rotulo" for="cfgIntervalo">Intervalo entre clientes</label>
+            <select class="entrada" id="cfgIntervalo">
+              <option value="0">Sem intervalo</option>
+              <option value="15">15 minutos</option>
+              <option value="30">30 minutos</option>
+              <option value="45">45 minutos</option>
+              <option value="60">1 hora</option>
+            </select>
+            <div class="dica">Tempo livre depois de cada atendimento, para arrumar a maca. Vale para quem agenda pelo site; você ainda pode encaixar.</div>
+          </div>
+          <div class="campo">
             <label class="rotulo" for="cfgWhatsapp">Seu WhatsApp</label>
             <input class="entrada" type="tel" id="cfgWhatsapp" inputmode="numeric"
                    placeholder="(31) 90000-0000">
@@ -335,7 +346,7 @@
         </section>
 
         <section class="painel">
-          <h2 class="painel-titulo">Contato da GiLash</h2>
+          <h2 class="painel-titulo">Contato da Giovanna Lash</h2>
           <p class="dica" style="margin:-.4rem 0 1rem;">
             Aparece no rodapé das telas do cliente. Deixe em branco o que não quiser mostrar.
           </p>

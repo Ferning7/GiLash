@@ -745,7 +745,7 @@ DROP POLICY IF EXISTS "profiles_update_own" ON public.profiles;
 -- ============================================================
 -- DEPOIS DE RODAR — promova sua conta a profissional
 -- ============================================================
--- 1. Cadastre-se pelo site com o email da GiLash
+-- 1. Cadastre-se pelo site com o email da Giovanna Lash
 -- 2. Rode:
 --
 --   UPDATE public.profiles SET papel = 'profissional'

@@ -65,7 +65,7 @@ async function carregar() {
       // dizer por que o botão de agendar sumiu.
       aviso.className = 'aviso mt';
       aviso.textContent = 'Sua conta está impedida de marcar novos horários. '
-        + 'Fale com a GiLash. Os horários já marcados continuam valendo, '
+        + 'Fale com a Giovanna Lash. Os horários já marcados continuam valendo, '
         + 'e você pode cancelá-los por aqui.';
     } else if (noLimite) {
       const um = futuros.length === 1;
@@ -93,7 +93,7 @@ async function desmarcar(id, { remarcar }) {
   const ok = await confirmar({
     titulo: remarcar ? 'Remarcar horário' : 'Cancelar horário',
     texto: remarcar
-      ? 'Vamos liberar este horário e você escolhe outro em seguida. A GiLash precisa ser avisada.'
+      ? 'Vamos liberar este horário e você escolhe outro em seguida. A Giovanna Lash precisa ser avisada.'
       : 'O horário volta a ficar disponível para outras pessoas. Tem certeza?',
     confirmar: remarcar ? 'Remarcar' : 'Cancelar horário',
     perigo: !remarcar,
@@ -119,10 +119,10 @@ async function desmarcar(id, { remarcar }) {
     return;
   }
 
-  $('avisarTitulo').textContent = remarcar ? 'Agora avise a GiLash' : 'Horário cancelado';
+  $('avisarTitulo').textContent = remarcar ? 'Agora avise a Giovanna Lash' : 'Horário cancelado';
   $('avisarTexto').textContent = remarcar
-    ? 'Manda a mensagem para a GiLash saber que você vai marcar outro horário. Depois disso você já escolhe o novo.'
-    : 'Avise a GiLash para que esse horário possa ser oferecido a outra pessoa.';
+    ? 'Manda a mensagem para a Giovanna Lash saber que você vai marcar outro horário. Depois disso você já escolhe o novo.'
+    : 'Avise a Giovanna Lash para que esse horário possa ser oferecido a outra pessoa.';
   $('avisarZap').href = link;
   $('avisarDepois').textContent = remarcar ? 'Escolher horário sem avisar' : 'Depois';
 

@@ -1,4 +1,4 @@
-// ── Gerenciador da GiLash ──
+// ── Gerenciador da Giovanna Lash ──
 //
 // Cinco destinos, na barra de baixo: Agenda (dia, semana, mês),
 // Clientes, Mensagens, Resumo e Ajustes — onde moram as reservas
@@ -973,6 +973,7 @@ async function carregarAjustes() {
     $('cfgAntecedencia').value = cfg?.antecedencia_min ?? 60;
     $('cfgDias').value         = cfg?.dias_futuros_max ?? 60;
     $('cfgMaxAtivos').value    = cfg?.max_ativos ?? 1;
+    $('cfgIntervalo').value    = cfg?.intervalo_min ?? 0;
     $('cfgWhatsapp').value     = cfg?.whatsapp_profissional ?? '';
     $('cfgEndereco').value     = cfg?.endereco ?? '';
     $('cfgInstagram').value    = cfg?.instagram ?? '';
@@ -1079,6 +1080,7 @@ async function salvarConfig() {
     antecedencia_min:  Number($('cfgAntecedencia').value),
     dias_futuros_max:  Number($('cfgDias').value),
     max_ativos:        Number($('cfgMaxAtivos').value),
+    intervalo_min:     Number($('cfgIntervalo').value),
     whatsapp_profissional: $('cfgWhatsapp').value.trim(),
   };
 

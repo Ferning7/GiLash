@@ -1,4 +1,4 @@
-// ── Email para a GiLash, via API HTTP da Brevo ──
+// ── Email para a Giovanna Lash, via API HTTP da Brevo ──
 //
 // O nodemailer saiu junto com o Node: Worker não abre conexão SMTP.
 // A Brevo entrega 300 emails/dia no plano gratuito, o que sobra para
@@ -24,7 +24,7 @@ export async function enviarEmail(env, { assunto, html }) {
         'accept':       'application/json',
       },
       body: JSON.stringify({
-        sender:      { name: 'GiLash', email: env.BREVO_SENDER || env.PROFISSIONAL_EMAIL },
+        sender:      { name: 'Giovanna Lash', email: env.BREVO_SENDER || env.PROFISSIONAL_EMAIL },
         to:          [{ email: env.PROFISSIONAL_EMAIL }],
         subject:     assunto,
         htmlContent: html,
@@ -50,7 +50,7 @@ export const TEMA = {
   texto:    '#f5f0e8',
   apagado:  '#888888',
   borda:    '#333333',
-  destaque: '#c9a84c',
+  destaque: '#b794e8',
   erro:     '#e05555',
 };
 

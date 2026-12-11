@@ -27,7 +27,7 @@ export function linkWhatsApp(telefone, mensagem) {
 // ── Textos ──
 // Ficam juntos de propósito: quando o tom precisar mudar, muda aqui.
 
-/** Cliente → GiLash, logo após confirmar. Deixa registro na conversa. */
+/** Cliente → Giovanna Lash, logo após confirmar. Deixa registro na conversa. */
 export function textoConfirmacao({ nome, servico, data, horario }) {
   return `Olá! Acabei de agendar pelo site ✨\n\n`
        + `*${servico}*\n`
@@ -36,7 +36,7 @@ export function textoConfirmacao({ nome, servico, data, horario }) {
        + `Até lá!`;
 }
 
-/** GiLash → cliente, na véspera. */
+/** Giovanna Lash → cliente, na véspera. */
 export function textoLembrete({ nome, servico, data, horario }) {
   const primeiro = String(nome ?? '').trim().split(/\s+/)[0] || 'tudo bem';
   return `Oi, ${primeiro}! Passando pra lembrar do seu horário amanhã ✨\n\n`
@@ -45,14 +45,14 @@ export function textoLembrete({ nome, servico, data, horario }) {
        + `Se precisar remarcar, é só me avisar.`;
 }
 
-/** GiLash → cliente sumido. Tom de convite, não de cobrança. */
+/** Giovanna Lash → cliente sumido. Tom de convite, não de cobrança. */
 export function textoRetorno({ nome, diasSemVir }) {
   const primeiro = String(nome ?? '').trim().split(/\s+/)[0] || 'tudo bem';
   return `Oi, ${primeiro}! Faz um tempo que você não aparece por aqui ✨\n\n`
        + `Bora marcar um horário? É só responder ou agendar pelo site.`;
 }
 
-/** Cliente → GiLash, quando o cliente desmarca. */
+/** Cliente → Giovanna Lash, quando o cliente desmarca. */
 export function textoClienteCancelou({ nome, servico, data, horario }) {
   return `Olá! Preciso cancelar meu horário 🙏\n\n`
        + `*${servico}*\n`
@@ -61,7 +61,7 @@ export function textoClienteCancelou({ nome, servico, data, horario }) {
        + `Desculpe o transtorno!`;
 }
 
-/** Cliente → GiLash, quando desmarca já sabendo que vai remarcar. */
+/** Cliente → Giovanna Lash, quando desmarca já sabendo que vai remarcar. */
 export function textoClienteVaiRemarcar({ nome, servico, data, horario }) {
   return `Olá! Preciso remarcar meu horário 🙏\n\n`
        + `Cancelei este:\n`
@@ -71,7 +71,7 @@ export function textoClienteVaiRemarcar({ nome, servico, data, horario }) {
 }
 
 /**
- * GiLash → cliente, quando o dia inteiro cai (ou encolhe) e leva o
+ * Giovanna Lash → cliente, quando o dia inteiro cai (ou encolhe) e leva o
  * horário junto. Diferente do cancelamento avulso: aqui a pessoa não
  * fez nada de errado e o motivo é de quem atende, então ele aparece.
  */
@@ -84,7 +84,7 @@ export function textoDiaCancelado({ nome, servico, data, horario }, motivo) {
        + `ou escolha um novo horário pelo site.`;
 }
 
-/** GiLash → cliente, quando precisa cancelar. */
+/** Giovanna Lash → cliente, quando precisa cancelar. */
 export function textoCancelamento({ nome, servico, data, horario }) {
   const primeiro = String(nome ?? '').trim().split(/\s+/)[0] || 'tudo bem';
   return `Oi, ${primeiro}. Infelizmente preciso cancelar seu horário de `

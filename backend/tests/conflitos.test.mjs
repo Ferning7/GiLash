@@ -34,7 +34,7 @@ for (const m of ['000_instalacao.sql', '003_agenda_v2.sql', '006_calendario_e_li
 const q = async (s, p) => (await db.query(s, p)).rows;
 const iso = (d) => (d instanceof Date ? d.toISOString().slice(0, 10) : String(d).slice(0, 10));
 
-// Uma data futura garantida e que a GiLash abre (terça).
+// Uma data futura garantida e que a Giovanna Lash abre (terça).
 const [{ alvo }] = await q(`
   SELECT (SELECT gs::date FROM generate_series(
             (now() AT TIME ZONE 'America/Sao_Paulo')::date + 7,

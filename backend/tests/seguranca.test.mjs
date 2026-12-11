@@ -8,7 +8,7 @@
 import { readFileSync } from 'fs';
 
 // Endereço alvo — sobrescreva com SITE=... para apontar para outro ambiente
-const BASE = process.env.SITE ?? 'https://gilash-agenda.barbearia.workers.dev';
+const BASE = process.env.SITE ?? 'https://agenda.giovannalash.workers.dev';
 const v = Object.fromEntries(
   readFileSync(new URL('../../.dev.vars', import.meta.url), 'utf8').split(/\r?\n/)
     .filter(l => l.includes('=')).map(l => { const i = l.indexOf('='); return [l.slice(0, i), l.slice(i + 1)]; }));

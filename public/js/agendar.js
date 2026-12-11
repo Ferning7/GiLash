@@ -210,7 +210,7 @@ function pintarSlots({ slots, aberto }) {
 
 const rotuloMotivo = (m) => ({
   ocupado:   'Já reservado',
-  bloqueado: 'Reservado pela GiLash',
+  bloqueado: 'Reservado pela Giovanna Lash',
   passado:   'Horário já passou',
 }[m] ?? 'Indisponível');
 

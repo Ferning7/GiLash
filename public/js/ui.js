@@ -125,7 +125,7 @@ export function montarRodape(contato) {
           href="https://instagram.com/${instagram}" target="_blank" rel="noopener">
           @${instagram}</a>`}
 
-      <span class="rodape-copy">© ${new Date().getFullYear()} GiLash</span>
+      <span class="rodape-copy">© ${new Date().getFullYear()} Giovanna Lash</span>
     </div>`);
 }
 

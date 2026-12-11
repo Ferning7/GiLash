@@ -1,13 +1,17 @@
 # ── Sistema de agenda ──
 #
 # Login, agendamento, minha conta, gerenciador e a API, tudo no mesmo
-# Worker. A vitrine da GiLash é OUTRO projeto (site/wrangler.toml),
+# Worker. A vitrine da Giovanna Lash é OUTRO projeto (site/wrangler.toml),
 # de propósito: quem vai marcar horário abre este domínio e já cai na
 # tela de agendar, sem atravessar a landing.
 #
 # Deploy:  npx wrangler deploy
 
-name = "gilash-agenda"
+name = "agenda"
+
+# Conta Cloudflare da Giovanna Lash. Fixa o destino: mesmo com o wrangler
+# logado em outra conta, este projeto nunca publica fora da dela.
+account_id = "63e58e7318a2a211cf2fbbb0002eef1d"
 main = "backend/index.js"
 compatibility_date = "2025-08-01"
 compatibility_flags = ["nodejs_compat"]
@@ -50,10 +54,10 @@ enabled = true
 
 [vars]
 # Endereço deste Worker — usado nos links dos emails do cron
-SITE_URL = "https://gilash-agenda.barbearia.workers.dev"
+SITE_URL = "https://agenda.giovannalash.workers.dev"
 
 # Endereço da vitrine (site/wrangler.toml). Alimenta o link
-# "A GiLash" na tela de login. Deixe vazio para escondê-lo.
+# "A Giovanna Lash" na tela de login. Deixe vazio para escondê-lo.
 VITRINE_URL = ""
 
 # Schema do Postgres: "public" em produção, "test" para o ambiente

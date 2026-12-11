@@ -7,7 +7,7 @@ const app = new Hono();
 const DATA_ISO = /^\d{4}-\d{2}-\d{2}$/;
 
 // ── GET /api/config ──
-// Serviços, horário padrão e o WhatsApp da GiLash. O site carrega
+// Serviços, horário padrão e o WhatsApp da Giovanna Lash. O site carrega
 // isto uma vez; nenhuma dessas informações fica escrita no frontend.
 app.get('/config', async (c) => {
   const sb = db(c.env);

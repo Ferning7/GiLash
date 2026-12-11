@@ -2,7 +2,7 @@
 
 Os emails que o Supabase manda sozinho — confirmação de cadastro e
 recuperação de senha — vêm com um texto padrão bem cru. Estes arquivos
-substituem o HTML deles pela identidade da GiLash.
+substituem o HTML deles pela identidade da Giovanna Lash.
 
 ## Como aplicar
 
@@ -10,8 +10,8 @@ No painel do Supabase: **Authentication → Email Templates**.
 
 | Aba do painel | Arquivo | Subject heading |
 |---|---|---|
-| **Confirm signup** | `confirmar-cadastro.html` | `Confirme seu email — GiLash` |
-| **Reset Password** | `recuperar-senha.html` | `Redefinir sua senha — GiLash` |
+| **Confirm signup** | `confirmar-cadastro.html` | `Confirme seu email — Giovanna Lash` |
+| **Reset Password** | `recuperar-senha.html` | `Redefinir sua senha — Giovanna Lash` |
 
 Cole o conteúdo do arquivo no campo **Message body** e salve. Pode
 colar com os comentários `<!-- ... -->` — eles não aparecem no email.

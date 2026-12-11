@@ -515,7 +515,7 @@ RETURNS TABLE (
   sem_baixa     int,      -- já passou e segue "agendado"
   cancelados    int,
   clientes      int,      -- pessoas distintas
-  novos         int,      -- primeira vez na GiLash
+  novos         int,      -- primeira vez na Giovanna Lash
   servico_top   text,
   servico_top_n int,
   hora_top      text,

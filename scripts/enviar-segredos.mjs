@@ -38,8 +38,16 @@ try {
   process.exit(1);
 }
 
-/** Lê o campo `role` de um JWT sem imprimir a chave. */
+/**
+ * Diz que tipo de chave é, sem imprimir a chave.
+ *
+ * O Supabase tem dois formatos. O novo se identifica pelo prefixo:
+ * sb_publishable_… vale como a anon, sb_secret_… como a service_role.
+ * O antigo (JWT) diz o papel no campo `role` — e sai de cena em 2027.
+ */
 function papelDoJwt(chave) {
+  if (chave.startsWith('sb_publishable_')) return 'anon';
+  if (chave.startsWith('sb_secret_'))      return 'service_role';
   try {
     return JSON.parse(Buffer.from(chave.split('.')[1], 'base64').toString()).role ?? null;
   } catch {

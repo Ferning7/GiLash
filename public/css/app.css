@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════
-   GiLash — base das telas de sistema
+   Giovanna Lash — base das telas de sistema
    (login, agendamento, minha conta, gerenciador)
 
    Mobile-first: quem atende usa isto no celular entre um atendimento e
@@ -24,8 +24,8 @@
   --borda-2:        #484849;
 
   /* Cor da marca: botões principais, links, dia escolhido */
-  --destaque:       #c8a96e;
-  --destaque-claro: #e2c48a;                 /* hover */
+  --destaque:       #b794e8;                 /* lilás */
+  --destaque-claro: #cdb4f3;                 /* hover */
   --destaque-suave: color-mix(in srgb, var(--destaque) 12%, transparent);
   --sobre-cor:      #0a0a0a;                 /* texto em cima do destaque e das cores de estado */
 
@@ -50,6 +50,11 @@
   --sombra:         rgba(0, 0, 0, .5);
   --veu:            rgba(0, 0, 0, .75);
 
+  /* Fontes. Sem nada externo (o CSP bloqueia): a pilha usa a melhor
+     fonte elegante que o aparelho já tiver, e cai em serifada comum. */
+  --fonte:        system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fonte-titulo: 'Cormorant Garamond', 'Playfair Display', Didot, 'Bodoni MT', 'Book Antiqua', Palatino, Georgia, serif;
+
   --raio:   12px;
   --raio-s: 8px;
 }
@@ -57,7 +62,8 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--fonte);
+  font-weight: 300;
   background: var(--fundo);
   color: var(--texto);
   line-height: 1.5;
@@ -83,8 +89,9 @@ a { color: var(--destaque); text-decoration: none; }
   border-bottom: 1px solid var(--borda);
 }
 .topo-logo {
-  font-weight: 700; letter-spacing: .08em; font-size: 1rem;
-  color: var(--texto); text-transform: uppercase;
+  font-family: var(--fonte-titulo); font-style: italic;
+  font-weight: 500; letter-spacing: .02em; font-size: 1.35rem;
+  color: var(--texto);
 }
 .topo-logo span { color: var(--destaque); }
 .topo-nav { margin-left: auto; display: flex; align-items: center; gap: .35rem; }
@@ -98,7 +105,8 @@ a { color: var(--destaque); text-decoration: none; }
 main { padding: 1.5rem 0 4rem; }
 
 .titulo-pagina {
-  font-size: 1.5rem; font-weight: 700; letter-spacing: -.02em;
+  font-family: var(--fonte-titulo);
+  font-size: 1.9rem; font-weight: 500; letter-spacing: .01em;
   margin-bottom: .3rem;
 }
 .sub-pagina { color: var(--texto-apagado); font-size: .9rem; margin-bottom: 1.5rem; }
@@ -239,7 +247,7 @@ select.entrada { appearance: none; background-image: none; cursor: pointer; }
   animation: subir .2s ease;
 }
 @keyframes subir { from { opacity: 0; transform: translateY(12px); } }
-.modal-title { font-size: 1.1rem; font-weight: 700; margin-bottom: .4rem; }
+.modal-title { font-family: var(--fonte-titulo); font-size: 1.4rem; font-weight: 500; margin-bottom: .4rem; }
 .modal-sub   { font-size: .88rem; color: var(--texto-suave); margin-bottom: 1.2rem; }
 .modal-actions { display: flex; gap: .6rem; }
 .modal-actions > * { flex: 1; }

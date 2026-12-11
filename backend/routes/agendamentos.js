@@ -54,7 +54,7 @@ app.post('/', async (c) => {
 
   const ag = Array.isArray(criado) ? criado[0] : criado;
 
-  // Email para a GiLash — não bloqueia a resposta ao cliente.
+  // Email para a Giovanna Lash — não bloqueia a resposta ao cliente.
   const msg = emailNovoAgendamento(ag);
   c.executionCtx.waitUntil(enviarEmail(c.env, msg));
 

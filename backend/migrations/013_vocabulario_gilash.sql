@@ -1,5 +1,5 @@
 -- ============================================================
--- Migration 013 — Vocabulário da GiLash
+-- Migration 013 — Vocabulário da Giovanna Lash
 -- Executar no SQL Editor do Supabase Dashboard, DEPOIS da 012
 -- ============================================================
 --

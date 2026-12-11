@@ -1,6 +1,6 @@
-# GiLash — Sistema de Agenda
+# Giovanna Lash — Sistema de Agenda
 
-Sistema de agendamento da GiLash, em **Cloudflare Workers** com
+Sistema de agendamento da Giovanna Lash, em **Cloudflare Workers** com
 **Supabase** como banco.
 
 O foco é um só: **a agenda**. Quem atende controla horário de funcionamento,
@@ -115,7 +115,7 @@ npm run deploy
 
 ### 4. Virar profissional
 
-Cadastre-se pelo site com o email da GiLash, confirme o email, e rode no
+Cadastre-se pelo site com o email da Giovanna Lash, confirme o email, e rode no
 SQL Editor:
 
 ```sql
@@ -124,7 +124,7 @@ UPDATE public.profiles SET papel = 'profissional'
 ```
 
 Depois entre em `/gerenciador` → **Ajustes** e preencha o WhatsApp da
-GiLash. Sem ele, o botão de confirmação do cliente não aparece.
+Giovanna Lash. Sem ele, o botão de confirmação do cliente não aparece.
 
 ---
 
@@ -201,7 +201,7 @@ public/               páginas da agenda
   entrar.html         login, cadastro, recuperação
   agendar.html        fluxo de agendamento
   minha-conta.html    histórico do cliente
-  gerenciador.html    painel da GiLash
+  gerenciador.html    painel da Giovanna Lash
   _headers            CSP fechado (nada externo)
 
 ```
@@ -214,7 +214,7 @@ O envio é **assistido**: o sistema monta a mensagem e um link `wa.me`,
 e a pessoa toca para enviar. Custo zero e sem cadastro na Meta.
 
 - **Cliente**, ao confirmar: botão que manda a confirmação para quem atende
-- **GiLash**, na aba WhatsApp: fila de lembretes de amanhã e fila de
+- **Giovanna Lash**, na aba WhatsApp: fila de lembretes de amanhã e fila de
   clientes sem aparecer há mais de 30 dias, cada um com a mensagem pronta
 
 Automatizar o envio exige a Cloud API oficial da Meta, que cobra por mensagem

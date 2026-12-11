@@ -1,5 +1,5 @@
 // ════════════════════════════════════════════════════════════════════
-// Testa a migration 013 — vocabulário da GiLash.
+// Testa a migration 013 — vocabulário da Giovanna Lash.
 //
 //   node backend/tests/vocabulario.test.mjs
 //

@@ -1,5 +1,5 @@
 // ════════════════════════════════════════════════════════════════════
-// GiLash — Worker único: serve o site e a API
+// Giovanna Lash — Worker único: serve o site e a API
 //
 // O site em public/ é servido pelo binding de assets (não consome cota
 // de requisições); tudo em /api/* cai aqui. Como os dois vivem no mesmo

@@ -1,12 +1,12 @@
 -- ============================================================
--- Migration 008 — Dados de contato da GiLash
+-- Migration 008 — Dados de contato da Giovanna Lash
 -- Executar no SQL Editor do Supabase Dashboard
 -- ============================================================
 --
 -- Endereço e Instagram para o rodapé das telas do cliente.
 --
 -- Vão para agenda_config, editáveis em Ajustes, e não cravados no HTML:
--- se a GiLash mudar de sala ou trocar o @, quem atende resolve sozinho
+-- se a Giovanna Lash mudar de sala ou trocar o @, quem atende resolve sozinho
 -- — mesmo princípio dos serviços e do horário.
 -- ============================================================
 
