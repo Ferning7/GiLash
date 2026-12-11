@@ -1,0 +1,119 @@
+/* ════════════════════════════════════════════════════════════
+   Tela de acesso (entrar, cadastro, recuperar senha)
+   Só carregada em entrar.html. Usa os tokens de app.css.
+   ════════════════════════════════════════════════════════════ */
+
+.tela-acesso {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(120% 60% at 85% -10%, color-mix(in srgb, var(--destaque) 38%, transparent), transparent 60%),
+    radial-gradient(90% 50% at 0% 110%, color-mix(in srgb, var(--destaque) 22%, transparent), transparent 60%),
+    var(--fundo);
+}
+.tela-acesso main { position: relative; z-index: 1; padding-bottom: 3rem; }
+
+/* ── Arcos finos de fundo ── */
+.acesso-arcos { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.acesso-arcos svg { position: absolute; left: 0; width: 100%; fill: none; }
+.acesso-arcos path { stroke: var(--destaque-texto); stroke-width: 1; opacity: .35; vector-effect: non-scaling-stroke; }
+.acesso-arcos path + path { opacity: .18; }
+.arco-topo { top: 0; height: 300px; }
+.arco-base { bottom: 0; height: 120px; }
+
+/* ── Marca ── */
+.acesso-marca {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 3.2rem 1.25rem 1rem; text-align: center;
+}
+.acesso-olho { width: 96px; height: 48px; margin-bottom: .4rem; }
+.acesso-olho path { fill: none; stroke: var(--destaque-texto); stroke-width: 1.6; stroke-linecap: round; }
+.acesso-olho .sobrancelha { stroke-width: 3.2; }
+.acesso-olho .brilho { stroke-width: 1.2; }
+.acesso-logo {
+  font-family: 'Great Vibes', var(--fonte-titulo);
+  font-size: clamp(3rem, 13vw, 4.2rem); line-height: 1;
+  color: var(--texto); text-decoration: none;
+}
+.acesso-logo span { color: #b8324f; }
+.acesso-logo:hover { color: var(--texto); }
+.acesso-assinatura {
+  display: flex; align-items: center; gap: .8rem; margin-top: .7rem;
+  font-size: .68rem; letter-spacing: .38em; text-transform: uppercase;
+  color: var(--texto-suave);
+}
+.acesso-assinatura i { display: block; width: 2.6rem; height: 1px; background: var(--destaque-texto); opacity: .5; }
+.acesso-vitrine { margin-top: .8rem; font-size: .8rem; }
+
+/* ── Títulos ── */
+.tela-acesso .titulo-pagina {
+  text-align: center; font-size: 2.1rem; margin-top: 1.4rem; margin-bottom: .3rem;
+}
+.tela-acesso .sub-pagina { text-align: center; margin-bottom: 1.6rem; }
+
+/* O cartão some: campos soltos sobre o fundo, como na referência */
+.tela-acesso .painel { background: transparent; border: 0; padding: 0; box-shadow: none; }
+.tela-acesso .campo { margin-bottom: .9rem; }
+
+/* ── Campo em pílula com ícone ── */
+.pilula-campo { position: relative; }
+.pilula-campo > svg {
+  position: absolute; left: 1.15rem; top: 50%; transform: translateY(-50%);
+  width: 20px; height: 20px; pointer-events: none;
+  fill: none; stroke: var(--destaque-texto); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+}
+.pilula-campo .entrada {
+  height: 3.4rem; padding: 0 3.2rem 0 3.3rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--fundo) 70%, transparent);
+  border: 1px solid color-mix(in srgb, var(--destaque-texto) 35%, transparent);
+}
+.pilula-campo .entrada:focus {
+  border-color: var(--destaque-texto);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--destaque) 35%, transparent);
+}
+.campo-olho {
+  position: absolute; right: .7rem; top: 50%; transform: translateY(-50%);
+  width: 2.4rem; height: 2.4rem; border-radius: 999px;
+  display: grid; place-items: center;
+  background: transparent; border: 0; cursor: pointer; color: var(--texto-apagado);
+}
+.campo-olho svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.campo-olho.ativo { color: var(--destaque-texto); }
+.tela-acesso .dica, .tela-acesso .erro-campo { padding-left: 1.3rem; }
+
+/* ── Botão principal ── */
+.tela-acesso .btn-destaque {
+  height: 3.4rem; border-radius: 999px; margin-top: .6rem;
+  font-size: 1.05rem; letter-spacing: .02em;
+  background: linear-gradient(180deg, var(--destaque-claro), var(--destaque));
+  box-shadow: 0 10px 30px -12px color-mix(in srgb, var(--destaque) 80%, transparent);
+}
+.tela-acesso .btn-destaque .seta { display: inline-block; margin-left: .5rem; transition: transform .2s; }
+
+/* ── Links e rodapé da tela ── */
+.link-sublinhado {
+  background: none; border: 0; cursor: pointer; padding: .4rem;
+  color: var(--texto-suave); font-size: .9rem;
+  text-decoration: underline; text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, var(--destaque-texto) 60%, transparent);
+}
+.tela-acesso #rodapeLogin { margin-top: 1.6rem; }
+.tela-acesso .btn-fantasma { border-radius: 999px; }
+.acesso-fecho {
+  display: flex; align-items: center; justify-content: center; gap: .8rem;
+  margin-top: 2.4rem; color: var(--destaque-texto); font-size: .7rem;
+}
+.acesso-fecho i { display: block; width: 3.2rem; height: 1px; background: var(--borda-2); }
+
+@media (hover: hover) {
+  .tela-acesso .btn-destaque:hover:not(:disabled) .seta { transform: translateX(4px); }
+  .link-sublinhado:hover { color: var(--texto); }
+  .campo-olho:hover { color: var(--texto); }
+}
+@media (min-width: 768px) {
+  .acesso-marca { padding-top: 4.5rem; }
+  .arco-topo { height: 380px; }
+}

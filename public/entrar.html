@@ -7,22 +7,32 @@
   <meta name="description" content="Acesse sua conta para agendar seu horário na Giovanna Lash.">
   <link rel="icon" href="/imagens/icons/logo.ico">
   <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/acesso.css">
 </head>
-<body>
+<body class="tela-acesso">
 
-  <header class="topo">
-    <a href="/entrar" class="topo-logo">Giovanna <span>Lash</span></a>
-    <nav class="topo-nav">
-      <!-- A vitrine é outro domínio; o endereço vem de /api/config -->
-      <a href="#" data-vitrine class="oculto">Conheça a Giovanna Lash</a>
-    </nav>
+  <div class="acesso-arcos" aria-hidden="true">
+    <svg class="arco-topo" viewBox="0 0 400 300" preserveAspectRatio="none"><path d="M-20 40 C 120 60, 260 140, 430 300"/><path d="M-20 10 C 140 30, 300 120, 430 250"/></svg>
+    <svg class="arco-base" viewBox="0 0 400 120" preserveAspectRatio="none"><path d="M-10 30 C 120 110, 280 110, 410 10"/></svg>
+  </div>
+
+  <header class="acesso-marca">
+    <svg class="acesso-olho" viewBox="0 0 120 60" aria-hidden="true">
+      <path class="sobrancelha" d="M22 18 C 45 2, 80 2, 104 16"/>
+      <path d="M28 34 C 45 44, 75 44, 94 34"/>
+      <path d="M36 39 l-4 9 M46 42 l-2 10 M56 43 l0 10 M66 43 l2 10 M76 42 l4 9 M86 39 l5 8"/>
+      <path class="brilho" d="M10 30 l0 8 M6 34 l8 0 M16 42 l0 5 M13.5 44.5 l5 0"/>
+    </svg>
+    <a href="/entrar" class="acesso-logo">Giovanna <span>Lash</span></a>
+    <div class="acesso-assinatura"><i></i>Cílios · Sobrancelhas<i></i></div>
+    <a href="#" data-vitrine class="oculto acesso-vitrine">Conheça a Giovanna Lash</a>
   </header>
 
   <main>
     <div class="container container-estreito">
 
-      <h1 class="titulo-pagina" id="tituloPagina">Entrar</h1>
-      <p class="sub-pagina" id="subPagina">Acesse sua conta para agendar seu horário.</p>
+      <h1 class="titulo-pagina" id="tituloPagina">Bem-vinda</h1>
+      <p class="sub-pagina" id="subPagina">Entre na sua conta para agendar seu horário.</p>
 
       <div id="aviso" class="aviso oculto" role="alert"></div>
 
@@ -30,22 +40,20 @@
       <section class="painel" id="painelLogin">
         <form id="formLogin" novalidate>
           <div class="campo">
-            <label class="rotulo" for="loginEmail">Email</label>
-            <input class="entrada" type="email" id="loginEmail" autocomplete="email"
-                   placeholder="voce@email.com" required>
+            <label class="rotulo sr-only" for="loginEmail">Email</label>
+            <div class="pilula-campo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><input class="entrada" type="email" id="loginEmail" autocomplete="email"
+                   placeholder="voce@email.com" required></div>
           </div>
           <div class="campo">
-            <label class="rotulo" for="loginSenha">Senha</label>
-            <input class="entrada" type="password" id="loginSenha"
-                   autocomplete="current-password" placeholder="Sua senha" required>
+            <label class="rotulo sr-only" for="loginSenha">Senha</label>
+            <div class="pilula-campo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><input class="entrada" type="password" id="loginSenha"
+                   autocomplete="current-password" placeholder="Sua senha" required><button class="campo-olho" type="button" data-ver-senha aria-label="Mostrar senha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12"/><circle cx="12" cy="12" r="3"/></svg></button></div>
           </div>
-          <button class="btn btn-destaque btn-bloco" type="submit" id="btnEntrar">Entrar</button>
+          <button class="btn btn-destaque btn-bloco" type="submit" id="btnEntrar">Entrar <span class="seta" aria-hidden="true">→</span></button>
         </form>
 
         <div class="centro mt">
-          <button class="btn btn-fantasma btn-p" type="button" data-ir="recuperar">
-            Esqueci minha senha
-          </button>
+          <button class="link-sublinhado" type="button" data-ir="recuperar">Esqueceu sua senha?</button>
         </div>
       </section>
 
@@ -59,28 +67,28 @@
       <section class="painel oculto" id="painelCadastro">
         <form id="formCadastro" novalidate>
           <div class="campo">
-            <label class="rotulo" for="cadNome">Nome completo</label>
-            <input class="entrada" type="text" id="cadNome" autocomplete="name"
-                   placeholder="Como podemos te chamar" required>
+            <label class="rotulo sr-only" for="cadNome">Nome completo</label>
+            <div class="pilula-campo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><input class="entrada" type="text" id="cadNome" autocomplete="name"
+                   placeholder="Como podemos te chamar" required></div>
             <div class="erro-campo" id="erroCadNome">Informe seu nome.</div>
           </div>
           <div class="campo">
-            <label class="rotulo" for="cadTelefone">WhatsApp</label>
-            <input class="entrada" type="tel" id="cadTelefone" autocomplete="tel"
-                   placeholder="(31) 90000-0000" inputmode="numeric" required>
+            <label class="rotulo sr-only" for="cadTelefone">WhatsApp</label>
+            <div class="pilula-campo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><input class="entrada" type="tel" id="cadTelefone" autocomplete="tel"
+                   placeholder="(31) 90000-0000" inputmode="numeric" required></div>
             <div class="dica">É por aqui que a Giovanna Lash fala com você sobre o horário.</div>
             <div class="erro-campo" id="erroCadTelefone">Informe um telefone válido.</div>
           </div>
           <div class="campo">
-            <label class="rotulo" for="cadEmail">Email</label>
-            <input class="entrada" type="email" id="cadEmail" autocomplete="email"
-                   placeholder="voce@email.com" required>
+            <label class="rotulo sr-only" for="cadEmail">Email</label>
+            <div class="pilula-campo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><input class="entrada" type="email" id="cadEmail" autocomplete="email"
+                   placeholder="voce@email.com" required></div>
             <div class="erro-campo" id="erroCadEmail">Informe um email válido.</div>
           </div>
           <div class="campo">
-            <label class="rotulo" for="cadSenha">Senha</label>
-            <input class="entrada" type="password" id="cadSenha" autocomplete="new-password"
-                   placeholder="Mínimo 6 caracteres" minlength="6" required>
+            <label class="rotulo sr-only" for="cadSenha">Senha</label>
+            <div class="pilula-campo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><input class="entrada" type="password" id="cadSenha" autocomplete="new-password"
+                   placeholder="Mínimo 6 caracteres" minlength="6" required><button class="campo-olho" type="button" data-ver-senha aria-label="Mostrar senha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12"/><circle cx="12" cy="12" r="3"/></svg></button></div>
             <div class="erro-campo" id="erroCadSenha">A senha precisa ter ao menos 6 caracteres.</div>
           </div>
           <button class="btn btn-destaque btn-bloco" type="submit" id="btnCadastrar">Criar conta</button>
@@ -97,9 +105,9 @@
       <section class="painel oculto" id="painelRecuperar">
         <form id="formRecuperar" novalidate>
           <div class="campo">
-            <label class="rotulo" for="recEmail">Email da conta</label>
-            <input class="entrada" type="email" id="recEmail" autocomplete="email"
-                   placeholder="voce@email.com" required>
+            <label class="rotulo sr-only" for="recEmail">Email da conta</label>
+            <div class="pilula-campo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><input class="entrada" type="email" id="recEmail" autocomplete="email"
+                   placeholder="voce@email.com" required></div>
             <div class="dica">Enviamos um link para você criar uma senha nova.</div>
           </div>
           <button class="btn btn-destaque btn-bloco" type="submit" id="btnRecuperar">
@@ -116,9 +124,9 @@
       <section class="painel oculto" id="painelNovaSenha">
         <form id="formNovaSenha" novalidate>
           <div class="campo">
-            <label class="rotulo" for="novaSenha">Nova senha</label>
-            <input class="entrada" type="password" id="novaSenha" autocomplete="new-password"
-                   placeholder="Mínimo 6 caracteres" minlength="6" required>
+            <label class="rotulo sr-only" for="novaSenha">Nova senha</label>
+            <div class="pilula-campo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><input class="entrada" type="password" id="novaSenha" autocomplete="new-password"
+                   placeholder="Mínimo 6 caracteres" minlength="6" required><button class="campo-olho" type="button" data-ver-senha aria-label="Mostrar senha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12"/><circle cx="12" cy="12" r="3"/></svg></button></div>
             <div class="erro-campo" id="erroNovaSenha">A senha precisa ter ao menos 6 caracteres.</div>
           </div>
           <button class="btn btn-destaque btn-bloco" type="submit" id="btnNovaSenha">
@@ -126,6 +134,8 @@
           </button>
         </form>
       </section>
+
+      <div class="acesso-fecho" aria-hidden="true"><i></i>✦<i></i></div>
 
     </div>
   </main>

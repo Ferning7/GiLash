@@ -6,7 +6,7 @@ import { toast, mascararTelefone } from './ui.js';
 const $ = (id) => document.getElementById(id);
 
 const PAINEIS = {
-  login:     { painel: 'painelLogin',     titulo: 'Entrar',        sub: 'Acesse sua conta para agendar seu horário.' },
+  login:     { painel: 'painelLogin',     titulo: 'Bem-vinda',     sub: 'Entre na sua conta para agendar seu horário.' },
   cadastro:  { painel: 'painelCadastro',  titulo: 'Criar conta',   sub: 'Leva menos de um minuto. Depois é só escolher o horário.' },
   recuperar: { painel: 'painelRecuperar', titulo: 'Recuperar senha', sub: 'Informe o email da sua conta.' },
   nova:      { painel: 'painelNovaSenha', titulo: 'Nova senha',    sub: 'Escolha uma senha para voltar a acessar sua conta.' },
@@ -215,3 +215,14 @@ let tokenRecuperacao = null;
     });
   }).catch(() => {});
 })();
+
+// ── Mostrar/esconder senha ──
+document.querySelectorAll('[data-ver-senha]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const campo = btn.parentElement.querySelector('input');
+    const mostrar = campo.type === 'password';
+    campo.type = mostrar ? 'text' : 'password';
+    btn.setAttribute('aria-label', mostrar ? 'Esconder senha' : 'Mostrar senha');
+    btn.classList.toggle('ativo', mostrar);
+  });
+});
