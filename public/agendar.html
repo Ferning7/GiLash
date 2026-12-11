@@ -159,20 +159,18 @@
       <div id="sucesso" class="oculto">
         <div class="painel centro" style="padding:2.5rem 1.5rem;">
           <div class="luxo-selo" aria-hidden="true">✓</div>
-          <h1 class="titulo-pagina">Agendamento confirmado</h1>
+          <h1 class="titulo-pagina">Horário reservado</h1>
           <p class="sub-pagina" id="sucessoDetalhe" style="margin-bottom:1.5rem;"></p>
 
-          <!-- Some junto com o botão quando a Giovanna Lash não tem WhatsApp
-               configurado, senão fica legenda órfã explicando um botão
-               que não está na tela. -->
-          <div id="blocoWhatsapp">
-            <a class="btn btn-zap btn-bloco" id="btnWhatsapp" href="#" target="_blank" rel="noopener">
-              Avisar no WhatsApp
-            </a>
-            <p class="dica centro mt-p">
-              Manda a confirmação pra Giovanna Lash. Assim fica registrado na conversa de vocês.
-            </p>
-          </div>
+          <!-- Regra da Giovanna: o horário só vale depois da ficha de
+               anamnese e do sinal por Pix, mandados no WhatsApp dela. -->
+          <p class="dica" style="margin-bottom:1.2rem;">
+            Para confirmar, preencha a ficha de anamnese, faça o Pix do sinal e
+            mande tudo no WhatsApp da Giovanna.
+          </p>
+          <a class="btn btn-destaque btn-bloco" id="btnFicha" href="/ficha">
+            Preencher ficha e confirmar <span class="seta" aria-hidden="true">→</span>
+          </a>
 
           <!-- Sem "Agendar outro": a regra é um horário em aberto por
                conta, então o botão só levaria a pessoa a um "não". -->

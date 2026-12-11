@@ -354,6 +354,20 @@
           </p>
 
           <div class="campo">
+            <label class="rotulo" for="cfgPix">Chave Pix do sinal</label>
+            <input class="entrada" type="text" id="cfgPix" maxlength="140"
+                   placeholder="Telefone, email, CPF ou chave aleatória">
+            <div class="dica">Aparece só para quem marcou horário, na tela de confirmar.</div>
+          </div>
+
+          <div class="campo">
+            <label class="rotulo" for="cfgSinal">Valor do sinal (R$)</label>
+            <input class="entrada" type="number" id="cfgSinal" min="0" max="10000" step="0.01"
+                   inputmode="decimal" placeholder="Ex.: 20">
+            <div class="dica">O horário marcado pelo site fica "aguardando sinal" até você confirmar na agenda.</div>
+          </div>
+
+          <div class="campo">
             <label class="rotulo" for="cfgRegiao">Região</label>
             <input class="entrada" type="text" id="cfgRegiao" maxlength="80"
                    placeholder="Bairro · Região">

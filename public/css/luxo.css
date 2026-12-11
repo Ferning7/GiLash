@@ -202,3 +202,26 @@
 .bilhete-semana { font-size: .78rem; color: var(--texto-suave); }
 .bilhete-hora { font-family: var(--fonte-titulo); font-size: 1.7rem; line-height: 1.1; }
 .bilhete-extra { font-size: .78rem; color: var(--destaque-texto); }
+
+/* ── Ficha de anamnese (ficha.html) ── */
+.pergunta { border: 0; padding: 0; margin: 0 0 1.4rem; }
+.pergunta legend { font-weight: 500; margin-bottom: .7rem; line-height: 1.4; }
+.escolha { display: inline-flex; margin-right: .6rem; cursor: pointer; }
+.escolha input { position: absolute; opacity: 0; pointer-events: none; }
+.escolha span {
+  display: inline-block; min-width: 5.5rem; text-align: center;
+  padding: .7rem 1.2rem; border-radius: 999px;
+  border: 1px solid var(--borda-2); color: var(--texto-suave);
+  transition: background .2s, border-color .2s, color .2s;
+}
+.escolha input:checked + span { background: var(--destaque); border-color: var(--destaque); color: var(--sobre-destaque); }
+.escolha input:focus-visible + span { outline: 2px solid var(--destaque-texto); outline-offset: 2px; }
+.declaro { display: flex; gap: .7rem; align-items: flex-start; font-size: .9rem; color: var(--texto-suave); cursor: pointer; }
+.declaro input { width: 1.2rem; height: 1.2rem; margin-top: .1rem; accent-color: var(--destaque); flex: none; }
+.pix-linha {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+  padding: .75rem 0; border-bottom: 1px solid var(--borda);
+}
+.pix-linha span { color: var(--texto-suave); font-size: .9rem; }
+.pix-chave { word-break: break-all; text-align: right; }
+.selo-pendente { background: color-mix(in srgb, #d4a24a 18%, transparent); color: #e0b45e; }

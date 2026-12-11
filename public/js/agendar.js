@@ -313,16 +313,14 @@ async function confirmar() {
   }
 }
 
-function mostrarSucesso({ whatsapp }) {
+function mostrarSucesso({ agendamento }) {
   $('fluxo').classList.add('oculto');
   $('sucesso').classList.remove('oculto');
 
   $('sucessoDetalhe').textContent =
     `${estado.servico.nome} · ${dataLonga(estado.data)} às ${estado.horario}`;
 
-  // Sem WhatsApp configurado, esconde o bloco inteiro — botão e legenda
-  if (whatsapp) $('btnWhatsapp').href = whatsapp;
-  else $('blocoWhatsapp').classList.add('oculto');
+  if (agendamento?.id) $('btnFicha').href = `/ficha?id=${encodeURIComponent(agendamento.id)}`;
 
   // Com o horário marcado, o rodapé já pode mostrar o endereço exato
   montarRodape(estado.cfg);

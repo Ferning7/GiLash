@@ -16,7 +16,10 @@ const SELOS = {
 };
 
 function cartao(a, { podeCancelar }) {
-  const [classe, rotulo] = SELOS[a.status] ?? SELOS.agendado;
+  const pendente = podeCancelar && a.status === 'agendado' && !a.sinal_confirmado;
+  const [classe, rotulo] = pendente
+    ? ['selo-pendente', 'Aguardando sinal']
+    : SELOS[a.status] ?? SELOS.agendado;
 
   return html`
     <div class="item ${a.status !== 'agendado' ? 'inativo' : ''}">
@@ -34,7 +37,9 @@ function cartao(a, { podeCancelar }) {
           <button class="icone-btn perigo" type="button"
                   data-cancelar="${a.id}" title="Cancelar" aria-label="Cancelar agendamento">✕</button>
         </div>`}
-    </div>`;
+    </div>
+    ${pendente && html`
+      <a class="btn btn-destaque btn-bloco btn-p mt-p" href="/ficha?id=${a.id}">Enviar ficha e sinal</a>`}`;
 }
 
 async function carregar() {

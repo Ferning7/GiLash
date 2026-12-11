@@ -26,7 +26,7 @@ async function retratoDoDia(sb, data) {
   const [slots, ags, blqs] = await Promise.all([
     sb.rpc('slots_do_dia', { p_data: data, p_servico: null }),
     sb.from('agendamentos')
-      .select('id, nome, telefone, servico, data, horario, duracao_min, status, observacao, origem, user_id')
+      .select('id, nome, telefone, servico, data, horario, duracao_min, status, observacao, origem, user_id, sinal_confirmado')
       .eq('data', data)
       .neq('status', 'cancelado')
       .order('horario'),
@@ -140,6 +140,22 @@ app.put('/agendamentos/:id', async (c) => {
 });
 
 // ── PUT /api/gerenciador/agendamentos/:id/status ──
+// ── PUT /api/gerenciador/agendamentos/:id/sinal ──
+// A Giovanna conferiu no WhatsApp a ficha e o comprovante do Pix.
+// { confirmado: false } desfaz, se marcou por engano.
+app.put('/agendamentos/:id/sinal', async (c) => {
+  const id = c.req.param('id');
+  const { confirmado } = await c.req.json().catch(() => ({}));
+  if (typeof confirmado !== 'boolean') return c.json({ erro: 'Informe se o sinal foi recebido.' }, 400);
+
+  const { data, error } = await db(c.env).from('agendamentos')
+    .update({ sinal_confirmado: confirmado }).eq('id', id).select('id').maybeSingle();
+  if (error) return responderErro(c, error, 'atualizar o sinal');
+  if (!data)  return c.json({ erro: 'Agendamento não encontrado.' }, 404);
+
+  return c.json({ mensagem: confirmado ? 'Horário confirmado.' : 'Voltou para aguardando sinal.' });
+});
+
 app.put('/agendamentos/:id/status', async (c) => {
   const id = c.req.param('id');
   const { status } = await c.req.json().catch(() => ({}));
@@ -698,6 +714,16 @@ app.put('/config', async (c) => {
   }
   if (b.endereco !== undefined) {
     campos.endereco = String(b.endereco).trim().slice(0, 200) || null;
+  }
+  if (b.pix_chave !== undefined) {
+    campos.pix_chave = String(b.pix_chave).trim().slice(0, 140) || null;
+  }
+  if (b.sinal_valor !== undefined) {
+    const v = b.sinal_valor === '' || b.sinal_valor === null ? null : Number(b.sinal_valor);
+    if (v !== null && !(Number.isFinite(v) && v >= 0 && v <= 10000)) {
+      return c.json({ erro: 'Valor do sinal inválido.' }, 400);
+    }
+    campos.sinal_valor = v === null ? null : Math.round(v * 100) / 100;
   }
   if (b.regiao !== undefined) {
     campos.regiao = String(b.regiao).trim().slice(0, 80) || null;

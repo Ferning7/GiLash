@@ -168,6 +168,8 @@ function pintarLinhaTempo() {
     if (e.tipo === 'agendamento') {
       const a = e.dado;
       const atendido = a.status === 'concluido';
+      // Marcado pelo site e ainda sem a ficha e o Pix conferidos
+      const semSinal = !atendido && a.sinal_confirmado === false;
 
       const zap = a.telefone && html`<button class="icone-btn" data-zap="${a.telefone}"
                    data-zap-nome="${a.nome}" title="WhatsApp">💬</button>`;
@@ -191,6 +193,8 @@ function pintarLinhaTempo() {
            <button class="icone-btn" data-reabrir="${a.id}"
                    title="Desfazer e voltar para agendado">↺</button>`
         : html`${zap}
+           ${semSinal && html`<button class="icone-btn ok" data-sinal="${a.id}"
+                   title="Sinal e ficha recebidos: confirmar horário">$</button>`}
            <button class="icone-btn ok" data-concluir="${a.id}" title="Marcar como atendido">✓</button>
            ${falta}
            <button class="icone-btn" data-editar="${a.id}" title="Editar">✎</button>
@@ -203,6 +207,7 @@ function pintarLinhaTempo() {
             <div class="faixa-titulo">
               <span class="faixa-nome">${a.nome}</span>
               ${atendido && html`<span class="selo selo-concluido">Atendido</span>`}
+              ${semSinal && html`<span class="selo selo-pendente">Aguardando sinal</span>`}
             </div>
             <div class="faixa-sub">
               ${a.servico} · ${a.duracao_min}min${a.telefone && html` · ${a.telefone}`}
@@ -976,6 +981,8 @@ async function carregarAjustes() {
     $('cfgIntervalo').value    = cfg?.intervalo_min ?? 0;
     $('cfgWhatsapp').value     = cfg?.whatsapp_profissional ?? '';
     $('cfgRegiao').value       = cfg?.regiao ?? '';
+    $('cfgPix').value          = cfg?.pix_chave ?? '';
+    $('cfgSinal').value        = cfg?.sinal_valor ?? '';
     $('cfgEndereco').value     = cfg?.endereco ?? '';
     $('cfgInstagram').value    = cfg?.instagram ?? '';
     $('cfgMaps').value         = cfg?.maps_url ?? '';
@@ -1065,6 +1072,8 @@ async function salvarContato() {
   try {
     await api('/gerenciador/config', { metodo: 'PUT', corpo: {
       regiao:    $('cfgRegiao').value,
+      pix_chave: $('cfgPix').value,
+      sinal_valor: $('cfgSinal').value,
       endereco:  $('cfgEndereco').value,
       instagram: $('cfgInstagram').value,
       maps_url:  $('cfgMaps').value,
@@ -1135,6 +1144,9 @@ document.addEventListener('click', async (e) => {
   const concluir = alvo('data-concluir');
   if (concluir) return mudarStatus(concluir.dataset.concluir, 'concluido');
 
+  const sinal = alvo('data-sinal');
+  if (sinal) return confirmarSinal(sinal.dataset.sinal);
+
   const reabrir = alvo('data-reabrir');
   if (reabrir) return mudarStatus(reabrir.dataset.reabrir, 'agendado');
 
@@ -1182,6 +1194,23 @@ async function mudarStatus(id, status) {
     const r = await api(`/gerenciador/agendamentos/${id}/status`, { metodo: 'PUT', corpo: { status } });
     toast('Agendamento atualizado.', 'sucesso');
     if (r.whatsapp) window.open(r.whatsapp, '_blank', 'noopener');
+    carregarDia();
+  } catch (err) {
+    toast(err.message, 'erro');
+  }
+}
+
+async function confirmarSinal(id) {
+  const ag = estado.dadosDia?.agendamentos.find(a => a.id === id);
+  const ok = await confirmar({
+    titulo: 'Confirmar horário',
+    texto:  `Você recebeu no WhatsApp a ficha e o comprovante do Pix de ${ag?.nome ?? 'esta cliente'}?`,
+    confirmar: 'Recebi, confirmar',
+  });
+  if (!ok) return;
+  try {
+    await api(`/gerenciador/agendamentos/${id}/sinal`, { metodo: 'PUT', corpo: { confirmado: true } });
+    toast('Horário confirmado.', 'sucesso');
     carregarDia();
   } catch (err) {
     toast(err.message, 'erro');

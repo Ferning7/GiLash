@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confirmar horário — Giovanna Lash</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/imagens/icons/logo.ico">
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/luxo.css">
+</head>
+<body class="tela-luxo">
+
+  <header class="topo">
+    <a href="/agendar" class="topo-logo">Giovanna <span>Lash</span></a>
+    <nav class="topo-nav">
+      <a href="/agendar">Agendar</a>
+      <a href="/minha-conta">Minha conta</a>
+    </nav>
+  </header>
+
+  <!-- Ficha de anamnese + sinal por Pix.
+       Regra da Giovanna: o horário só vale depois que a cliente manda no
+       WhatsApp a ficha e o comprovante do Pix. A ficha NÃO é gravada no
+       banco (dado de saúde): esta página só monta o texto da mensagem. -->
+  <main>
+    <div class="container">
+
+      <div class="luxo-cabeca">
+        <h1 class="titulo-pagina">Confirme seu horário</h1>
+        <p class="sub-pagina" id="fichaResumo">Carregando</p>
+      </div>
+
+      <div id="fichaAviso" class="oculto"></div>
+
+      <form id="fichaForm" class="oculto" novalidate>
+        <div class="passos" aria-hidden="true">
+          <div class="passo feito">Ficha</div>
+          <div class="passo">Pix</div>
+          <div class="passo">WhatsApp</div>
+        </div>
+
+        <section class="painel">
+          <h2 class="painel-titulo">Ficha de anamnese</h2>
+
+          <fieldset class="pergunta">
+            <legend>Já fez extensão de cílios antes?</legend>
+            <label class="escolha"><input type="radio" name="jaFez" value="Sim" required><span>Sim</span></label>
+            <label class="escolha"><input type="radio" name="jaFez" value="Não"><span>Não</span></label>
+          </fieldset>
+
+          <fieldset class="pergunta">
+            <legend>Tem alergia a cola, esmalte ou maquiagem dos olhos?</legend>
+            <label class="escolha"><input type="radio" name="alergia" value="Sim" required><span>Sim</span></label>
+            <label class="escolha"><input type="radio" name="alergia" value="Não"><span>Não</span></label>
+            <div class="campo oculto mt-p" id="campoAlergia">
+              <label class="rotulo" for="qualAlergia">Qual?</label>
+              <input class="entrada" type="text" id="qualAlergia" maxlength="120">
+            </div>
+          </fieldset>
+
+          <label class="declaro">
+            <input type="checkbox" id="declaro" required>
+            <span>Declaro que as informações acima são verdadeiras.</span>
+          </label>
+          <div class="erro-campo" id="erroFicha">Responda as duas perguntas e marque a declaração.</div>
+        </section>
+
+        <section class="painel">
+          <h2 class="painel-titulo">Sinal por Pix</h2>
+          <div id="pixInfo"></div>
+        </section>
+
+        <button class="btn btn-zap btn-bloco" type="submit">Enviar no WhatsApp</button>
+        <p class="dica centro mt-p">
+          Na conversa, anexe o comprovante do Pix. Seu horário fica confirmado
+          quando a Giovanna conferir.
+        </p>
+      </form>
+
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <div class="container" data-rodape></div>
+  </footer>
+
+  <script type="module" src="/js/ficha.js"></script>
+</body>
+</html>

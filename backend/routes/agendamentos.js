@@ -76,7 +76,7 @@ app.get('/meus', async (c) => {
 
   const { data, error } = await db(c.env)
     .from('agendamentos')
-    .select('id, servico, data, horario, duracao_min, status, created_at')
+    .select('id, servico, data, horario, duracao_min, status, sinal_confirmado, created_at')
     .eq('user_id', u.id)
     .order('data', { ascending: false })
     .order('horario', { ascending: false })
@@ -165,7 +165,18 @@ app.get('/contato', async (c) => {
   const { data, error } = await sb.from('agenda_config')
     .select('endereco, maps_url').eq('id', 1).maybeSingle();
   if (error) return responderErro(c, error, 'carregar o endereço');
-  return c.json({ endereco: data?.endereco ?? null, mapsUrl: data?.maps_url ?? null });
+
+  // Pix do sinal (migration 016) em consulta separada: sem a coluna,
+  // o endereço continua saindo.
+  const { data: pix } = await sb.from('agenda_config')
+    .select('pix_chave, sinal_valor').eq('id', 1).maybeSingle();
+
+  return c.json({
+    endereco: data?.endereco ?? null,
+    mapsUrl:  data?.maps_url ?? null,
+    pixChave:   pix?.pix_chave ?? null,
+    sinalValor: pix?.sinal_valor != null ? Number(pix.sinal_valor) : null,
+  });
 });
 
 // ── GET /api/agendamentos/eu ──
