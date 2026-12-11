@@ -12,7 +12,7 @@ const DATA_ISO = /^\d{4}-\d{2}-\d{2}$/;
 app.get('/config', async (c) => {
   const sb = db(c.env);
 
-  const [servicos, semana, config, contato] = await Promise.all([
+  const [servicos, semana, config, contato, regiao] = await Promise.all([
     sb.from('servicos')
       .select('nome, preco_str, duracao_min, categoria')
       .eq('ativo', true)
@@ -29,9 +29,14 @@ app.get('/config', async (c) => {
     // whatsapp_profissional virou null e o botão de confirmação sumiu da
     // tela do cliente, sem erro nenhum aparente.
     //
-    // Separado, o pior caso é o rodapé ficar sem endereço.
-    sb.from('agenda_config').select('endereco, instagram, maps_url')
-      .eq('id', 1).maybeSingle(),
+    // Separado, o pior caso é o rodapé ficar sem Instagram.
+    //
+    // O endereço exato NÃO sai daqui: esta rota é aberta a qualquer um.
+    // Ele vem de /api/agendamentos/contato, só com login.
+    sb.from('agenda_config').select('instagram').eq('id', 1).maybeSingle(),
+
+    // Região (migration 015), também separada pelo mesmo motivo.
+    sb.from('agenda_config').select('regiao').eq('id', 1).maybeSingle(),
   ]);
 
   if (servicos.error) return responderErro(c, servicos.error, 'carregar os serviços');
@@ -46,9 +51,8 @@ app.get('/config', async (c) => {
 
     // Rodapé das telas do cliente
     contato: {
-      endereco:  contato.data?.endereco ?? null,
       instagram: contato.data?.instagram ?? null,
-      mapsUrl:   contato.data?.maps_url ?? null,
+      regiao:    regiao.data?.regiao ?? null,
     },
 
     // A vitrine mora em outro Worker/domínio; o endereço vem daqui

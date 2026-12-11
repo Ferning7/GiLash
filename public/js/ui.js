@@ -135,11 +135,15 @@ function telefoneLegivel(n) {
   return d.length === 11 ? `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}` : d;
 }
 
-export function montarRodape(cfg) {
+export async function montarRodape(cfg) {
   const rodape = document.querySelector('[data-rodape]');
   if (!rodape) return;
 
-  const { endereco, instagram, mapsUrl } = cfg?.contato ?? {};
+  // Endereço exato só vem com login; sem ele, fica a região.
+  const local = await api('/agendamentos/contato').catch(() => ({}));
+  const { instagram, regiao } = cfg?.contato ?? {};
+  const { mapsUrl } = local;
+  const endereco = local.endereco || regiao;
   const zap = cfg?.whatsappProfissional;
   const horarios = horarioResumido(cfg?.semana ?? []);
 

@@ -230,19 +230,18 @@ document.querySelectorAll('[data-ver-senha]').forEach(btn => {
 
 // ── Parte de baixo: WhatsApp, Instagram e endereço, vindos de Ajustes ──
 function montarRodapeAcesso(c) {
-  const { endereco, instagram, mapsUrl } = c.contato ?? {};
+  // Só a região: o endereço exato fica para quem tem conta.
+  const { instagram, regiao } = c.contato ?? {};
   const zap = c.whatsappProfissional;
   const mostrar = (id, href) => { if (href) { $(id).href = href; $(id).classList.remove('oculto'); } };
 
   mostrar('redeZap', zap && `https://wa.me/${zap}`);
   mostrar('redeInsta', instagram && `https://instagram.com/${instagram}`);
-  mostrar('redeMapa', endereco && (mapsUrl
-    || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(endereco)}`));
 
-  if (endereco) {
+  if (regiao) {
     const forte = document.createElement('strong');
     forte.textContent = 'Giovanna Lash · Cílios e sobrancelhas';
-    $('acessoLocal').replaceChildren(forte, endereco);
+    $('acessoLocal').replaceChildren(forte, regiao);
   }
-  if (zap || instagram || endereco) $('acessoRodape').classList.remove('oculto');
+  if (zap || instagram || regiao) $('acessoRodape').classList.remove('oculto');
 }

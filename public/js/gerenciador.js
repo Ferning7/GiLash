@@ -975,6 +975,7 @@ async function carregarAjustes() {
     $('cfgMaxAtivos').value    = cfg?.max_ativos ?? 1;
     $('cfgIntervalo').value    = cfg?.intervalo_min ?? 0;
     $('cfgWhatsapp').value     = cfg?.whatsapp_profissional ?? '';
+    $('cfgRegiao').value       = cfg?.regiao ?? '';
     $('cfgEndereco').value     = cfg?.endereco ?? '';
     $('cfgInstagram').value    = cfg?.instagram ?? '';
     $('cfgMaps').value         = cfg?.maps_url ?? '';
@@ -1063,6 +1064,7 @@ async function salvarServicos() {
 async function salvarContato() {
   try {
     await api('/gerenciador/config', { metodo: 'PUT', corpo: {
+      regiao:    $('cfgRegiao').value,
       endereco:  $('cfgEndereco').value,
       instagram: $('cfgInstagram').value,
       maps_url:  $('cfgMaps').value,

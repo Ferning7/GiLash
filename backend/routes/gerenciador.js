@@ -699,6 +699,9 @@ app.put('/config', async (c) => {
   if (b.endereco !== undefined) {
     campos.endereco = String(b.endereco).trim().slice(0, 200) || null;
   }
+  if (b.regiao !== undefined) {
+    campos.regiao = String(b.regiao).trim().slice(0, 80) || null;
+  }
   if (b.instagram !== undefined) {
     // Aceita "@perfil", "instagram.com/perfil" ou só "perfil" — guarda limpo
     campos.instagram = String(b.instagram).trim()

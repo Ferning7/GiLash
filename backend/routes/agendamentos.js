@@ -140,6 +140,16 @@ app.post('/:id/cancelar', async (c) => {
   });
 });
 
+// ── GET /api/agendamentos/contato ──
+// Endereço exato e link do mapa. Fica atrás do login de propósito: a
+// tela pública mostra só a região.
+app.get('/contato', async (c) => {
+  const { data, error } = await db(c.env).from('agenda_config')
+    .select('endereco, maps_url').eq('id', 1).maybeSingle();
+  if (error) return responderErro(c, error, 'carregar o endereço');
+  return c.json({ endereco: data?.endereco ?? null, mapsUrl: data?.maps_url ?? null });
+});
+
 // ── GET /api/agendamentos/eu ──
 // Quem sou eu e para onde devo ir — usado pelo site logo após o login.
 app.get('/eu', (c) => {
