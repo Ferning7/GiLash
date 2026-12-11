@@ -1,5 +1,13 @@
 /* Fonte caligráfica do logo. Great Vibes, SIL Open Font License,
    servida daqui mesmo porque a CSP não deixa buscar fora. */
+/* Texto geral: Montserrat (SIL OFL), variável 400–700, mais encorpada
+   que a fonte do sistema para ler bem no celular. */
+@font-face {
+  font-family: 'Montserrat';
+  src: url('/fonts/Montserrat-Variable.woff2') format('woff2');
+  font-weight: 400 700; font-style: normal; font-display: swap;
+}
+
 @font-face {
   font-family: 'Great Vibes';
   src: url('/fonts/GreatVibes-Regular.woff2') format('woff2');
@@ -63,7 +71,7 @@
 
   /* Fontes. Sem nada externo (o CSP bloqueia): a pilha usa a melhor
      fonte elegante que o aparelho já tiver, e cai em serifada comum. */
-  --fonte:        system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fonte:        'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --fonte-titulo: 'Cormorant Garamond', 'Playfair Display', Didot, 'Bodoni MT', 'Book Antiqua', Palatino, Georgia, serif;
 
   --raio:   12px;
@@ -74,7 +82,7 @@
 
 body {
   font-family: var(--fonte);
-  font-weight: 300;
+  font-weight: 400;
   background: var(--fundo);
   color: var(--texto);
   line-height: 1.5;
