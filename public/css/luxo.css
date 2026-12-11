@@ -158,3 +158,47 @@
 @media (max-width: 480px) {
   .tela-luxo .topo-nav a, .tela-luxo .topo-nav button { padding: .45rem .55rem; }
 }
+
+/* ── Cartão "Seu horário" (agendar, quando já há horário marcado) ── */
+.bilhete {
+  position: relative; margin: 1.4rem 0 1.4rem; text-align: left;
+  border-radius: 20px; overflow: hidden;
+  background: color-mix(in srgb, var(--destaque) 18%, var(--fundo));
+  border: 1px solid color-mix(in srgb, var(--destaque-texto) 40%, transparent);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .06), 0 18px 40px -24px var(--destaque);
+}
+.bilhete::before {               /* filete vinho na lateral */
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+  background: var(--destaque-texto);
+}
+.bilhete-rotulo {
+  padding: 1.1rem 1.4rem 0;
+  font-size: .66rem; letter-spacing: .32em; text-transform: uppercase; color: var(--destaque-texto);
+}
+.bilhete-servico {
+  padding: .35rem 1.4rem 1.1rem;
+  font-family: var(--fonte-titulo); font-size: 1.6rem; font-weight: 500; line-height: 1.15;
+}
+.bilhete-picote {                /* picote de ingresso, com os recortes nas pontas */
+  position: relative; height: 0; margin: 0 1.1rem;
+  border-top: 1px dashed color-mix(in srgb, var(--destaque-texto) 45%, transparent);
+}
+.bilhete-picote::before, .bilhete-picote::after {
+  content: ""; position: absolute; top: -9px; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--superficie);
+  border: 1px solid color-mix(in srgb, var(--destaque-texto) 40%, transparent);
+}
+.bilhete-picote::before { left: -2rem; }
+.bilhete-picote::after  { right: -2rem; }
+.bilhete-quando { display: flex; align-items: center; gap: 1.1rem; padding: 1.1rem 1.4rem 1.3rem; }
+.bilhete-data {
+  flex: none; width: 4.2rem; padding: .55rem 0; border-radius: 14px; text-align: center;
+  background: var(--destaque); color: var(--sobre-destaque);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .25);
+}
+.bilhete-dia { display: block; font-family: var(--fonte-titulo); font-size: 1.9rem; line-height: 1; font-weight: 500; }
+.bilhete-mes { display: block; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; margin-top: .2rem; }
+.bilhete-info { display: flex; flex-direction: column; gap: .1rem; min-width: 0; }
+.bilhete-semana { font-size: .78rem; color: var(--texto-suave); }
+.bilhete-hora { font-family: var(--fonte-titulo); font-size: 1.7rem; line-height: 1.1; }
+.bilhete-extra { font-size: .78rem; color: var(--destaque-texto); }

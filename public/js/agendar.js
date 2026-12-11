@@ -33,6 +33,22 @@ function duracaoLegivel(min) {
   return m ? `${h}h${String(m).padStart(2, '0')}` : `${h}h`;
 }
 
+/** Cartão "Seu horário" de quem já tem agendamento em aberto. */
+function pintarBilhete(a) {
+  const d = new Date(`${a.data}T12:00:00`);
+  const serv = estado.cfg.servicos?.find(s => s.nome === a.servico);
+  $('bilheteServico').textContent = a.servico;
+  $('bilheteDia').textContent     = String(d.getDate()).padStart(2, '0');
+  $('bilheteMes').textContent     = d.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '');
+  const semana = d.toLocaleDateString('pt-BR', { weekday: 'long' });
+  $('bilheteSemana').textContent  = semana[0].toUpperCase() + semana.slice(1);
+  $('bilheteHora').textContent    = String(a.horario).slice(0, 5);
+  $('bilheteExtra').textContent   = [
+    a.duracao_min && duracaoLegivel(a.duracao_min),
+    serv?.preco_str,
+  ].filter(Boolean).join(' · ');
+}
+
 function pintarServicos() {
   const wrap = $('listaServicos');
   const lista = estado.cfg.servicos ?? [];
@@ -361,8 +377,7 @@ $('btnSair').addEventListener('click', sair);
     const { futuros } = await api('/agendamentos/meus');
     if (futuros.length >= (estado.cfg.maxAtivos ?? 1)) {
       const a = futuros[0];
-      $('jaTemDetalhe').textContent =
-        `${a.servico} · ${dataLonga(a.data)} às ${String(a.horario).slice(0, 5)}`;
+      pintarBilhete(a);
       $('fluxo').classList.add('oculto');
       $('jaTemHorario').classList.remove('oculto');
       return;

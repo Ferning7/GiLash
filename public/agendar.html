@@ -33,9 +33,27 @@
            não no fim do fluxo, evita a pessoa escolher tudo para levar
            um "não" na confirmação. -->
       <div id="jaTemHorario" class="oculto">
-        <div class="painel centro" style="padding:2.5rem 1.5rem;">
+        <div class="painel centro" style="padding:2.2rem 1.25rem;">
           <h1 class="titulo-pagina">Você já tem horário marcado</h1>
-          <p class="sub-pagina" id="jaTemDetalhe" style="margin-bottom:1.5rem;"></p>
+
+          <!-- Cartão do horário: serviço em destaque, data e hora como num
+               ingresso. Preenchido por agendar.js. -->
+          <div class="bilhete" id="jaTemBilhete">
+            <div class="bilhete-rotulo">Seu horário</div>
+            <div class="bilhete-servico" id="bilheteServico"></div>
+            <div class="bilhete-picote" aria-hidden="true"></div>
+            <div class="bilhete-quando">
+              <div class="bilhete-data">
+                <span class="bilhete-dia" id="bilheteDia"></span>
+                <span class="bilhete-mes" id="bilheteMes"></span>
+              </div>
+              <div class="bilhete-info">
+                <span class="bilhete-semana" id="bilheteSemana"></span>
+                <span class="bilhete-hora" id="bilheteHora"></span>
+                <span class="bilhete-extra" id="bilheteExtra"></span>
+              </div>
+            </div>
+          </div>
           <p class="dica" style="margin-bottom:1.5rem;">
             Cada cliente pode ter um horário marcado por vez. Para trocar,
             cancele o atual e marque outro.
