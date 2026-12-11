@@ -24,10 +24,13 @@
   --borda-2:        #484849;
 
   /* Cor da marca: botões principais, links, dia escolhido */
-  --destaque:       #b794e8;                 /* lilás */
-  --destaque-claro: #cdb4f3;                 /* hover */
-  --destaque-suave: color-mix(in srgb, var(--destaque) 12%, transparent);
-  --sobre-cor:      #0a0a0a;                 /* texto em cima do destaque e das cores de estado */
+  --destaque:       #873A58;                 /* vinho da Giovanna: fundo de botão e seleção */
+  --destaque-claro: #9c4867;                 /* hover do fundo */
+  --destaque-texto: #d48aa8;                 /* o vinho clareado, para texto sobre o fundo escuro */
+  --destaque-texto-claro: #e3a9c0;           /* hover de link */
+  --destaque-suave: color-mix(in srgb, var(--destaque) 22%, transparent);
+  --sobre-destaque: #ffffff;                 /* texto em cima do vinho */
+  --sobre-cor:      #0a0a0a;                 /* texto em cima das cores de estado */
 
   /* Texto, do mais forte para o mais fraco */
   --texto:          #efefef;
@@ -71,7 +74,7 @@ body {
   min-height: 100dvh;
 }
 
-a { color: var(--destaque); text-decoration: none; }
+a { color: var(--destaque-texto); text-decoration: none; }
 
 :focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
 
@@ -93,14 +96,14 @@ a { color: var(--destaque); text-decoration: none; }
   font-weight: 500; letter-spacing: .02em; font-size: 1.35rem;
   color: var(--texto);
 }
-.topo-logo span { color: var(--destaque); }
+.topo-logo span { color: var(--destaque-texto); }
 .topo-nav { margin-left: auto; display: flex; align-items: center; gap: .35rem; }
 .topo-nav a, .topo-nav button {
   padding: .5rem .7rem; border-radius: var(--raio-s);
   font-size: .82rem; color: var(--texto-suave);
   background: none; border: none; cursor: pointer; font-family: inherit;
 }
-.topo-nav a.ativo { color: var(--destaque); background: var(--destaque-suave); }
+.topo-nav a.ativo { color: var(--destaque-texto); background: var(--destaque-suave); }
 
 main { padding: 1.5rem 0 4rem; }
 
@@ -140,7 +143,7 @@ main { padding: 1.5rem 0 4rem; }
   font-family: inherit;
   transition: border-color .15s;
 }
-.entrada:focus { border-color: var(--destaque); outline: none; }
+.entrada:focus { border-color: var(--destaque-texto); outline: none; }
 .entrada::placeholder { color: var(--texto-mudo); }
 .entrada[aria-invalid="true"] { border-color: var(--erro); }
 textarea.entrada { resize: vertical; min-height: 72px; }
@@ -166,7 +169,7 @@ select.entrada { appearance: none; background-image: none; cursor: pointer; }
 .btn:disabled { opacity: .45; cursor: not-allowed; }
 
 .btn-destaque {
-  background: var(--destaque); border-color: var(--destaque); color: var(--sobre-cor);
+  background: var(--destaque); border-color: var(--destaque); color: var(--sobre-destaque);
 }
 
 .btn-perigo, .modal-btn-confirm.perigo {
@@ -189,7 +192,7 @@ select.entrada { appearance: none; background-image: none; cursor: pointer; }
 .selo-agendado  { background: var(--info-suave);  color: var(--info); }
 .selo-concluido { background: var(--sucesso-suave); color: var(--sucesso); }
 .selo-cancelado { background: var(--erro-suave);   color: var(--erro); }
-.selo-ouro      { background: var(--destaque-suave);  color: var(--destaque); }
+.selo-ouro      { background: var(--destaque-suave);  color: var(--destaque-texto); }
 
 /* ── Estados ──────────────────────────────────────────────── */
 
@@ -202,7 +205,7 @@ select.entrada { appearance: none; background-image: none; cursor: pointer; }
 .carregando { text-align: center; padding: 2rem; color: var(--texto-apagado); font-size: .85rem; }
 .carregando::after {
   content: ''; display: block; width: 22px; height: 22px; margin: .8rem auto 0;
-  border: 2px solid var(--borda-2); border-top-color: var(--destaque);
+  border: 2px solid var(--borda-2); border-top-color: var(--destaque-texto);
   border-radius: 50%; animation: girar .7s linear infinite;
 }
 @keyframes girar { to { transform: rotate(360deg); } }
@@ -213,7 +216,7 @@ select.entrada { appearance: none; background-image: none; cursor: pointer; }
   background: var(--erro-suave); border: 1px solid var(--erro); color: var(--erro-texto);
 }
 .aviso-ok { background: var(--sucesso-suave); border-color: var(--sucesso); color: var(--sucesso-texto); }
-.aviso-info { background: var(--destaque-suave); border-color: var(--destaque); color: var(--destaque-claro); }
+.aviso-info { background: var(--destaque-suave); border-color: var(--destaque-texto); color: var(--destaque-texto); }
 
 /* ── Toast ────────────────────────────────────────────────── */
 
@@ -257,7 +260,7 @@ select.entrada { appearance: none; background-image: none; cursor: pointer; }
   border: 1px solid var(--borda-2);
 }
 .modal-btn-cancel  { background: none; color: var(--texto-suave); }
-.modal-btn-confirm { background: var(--destaque); border-color: var(--destaque); color: var(--sobre-cor); }
+.modal-btn-confirm { background: var(--destaque); border-color: var(--destaque); color: var(--sobre-destaque); }
 
 /* ── Grade de horários ────────────────────────────────────── */
 
@@ -274,7 +277,7 @@ select.entrada { appearance: none; background-image: none; cursor: pointer; }
   cursor: pointer; transition: all .12s;
 }
 .slot[aria-pressed="true"] {
-  background: var(--destaque); border-color: var(--destaque); color: var(--sobre-cor);
+  background: var(--destaque); border-color: var(--destaque); color: var(--sobre-destaque);
 }
 .slot:disabled {
   opacity: .3; cursor: not-allowed;
@@ -320,7 +323,7 @@ select.entrada { appearance: none; background-image: none; cursor: pointer; }
 }
 .cal-dia:disabled { background: none; color: var(--texto-mudo); cursor: not-allowed; }
 .cal-dia.vazio { background: none; border: none; cursor: default; }
-.cal-dia[aria-pressed="true"] { background: var(--destaque); color: var(--sobre-cor); font-weight: 700; }
+.cal-dia[aria-pressed="true"] { background: var(--destaque); color: var(--sobre-destaque); font-weight: 700; }
 .cal-dia .ponto {
   width: 4px; height: 4px; border-radius: 50%; background: var(--sucesso);
 }
@@ -345,7 +348,7 @@ select.entrada { appearance: none; background-image: none; cursor: pointer; }
 }
 .item-hora {
   flex-shrink: 0; width: 52px; text-align: center;
-  font-size: .95rem; font-weight: 700; color: var(--destaque);
+  font-size: .95rem; font-weight: 700; color: var(--destaque-texto);
   font-variant-numeric: tabular-nums;
 }
 .item-corpo { flex: 1; min-width: 0; }
@@ -396,10 +399,10 @@ select.entrada { appearance: none; background-image: none; cursor: pointer; }
   background: var(--superficie-2); color: var(--texto);
   font-family: inherit; cursor: pointer; transition: all .12s;
 }
-.servico[aria-pressed="true"] { border-color: var(--destaque); background: var(--destaque-suave); }
+.servico[aria-pressed="true"] { border-color: var(--destaque-texto); background: var(--destaque-suave); }
 .servico-nome { font-size: .92rem; font-weight: 600; }
 .servico-dur  { font-size: .74rem; color: var(--texto-apagado); margin-top: .1rem; }
-.servico-preco { font-size: .88rem; font-weight: 700; color: var(--destaque); white-space: nowrap; }
+.servico-preco { font-size: .88rem; font-weight: 700; color: var(--destaque-texto); white-space: nowrap; }
 
 /* ── Utilidades ───────────────────────────────────────────── */
 
@@ -423,7 +426,7 @@ select.entrada { appearance: none; background-image: none; cursor: pointer; }
    aquele caso.
 */
 @media (hover: hover) and (pointer: fine) {
-  a:hover { color: var(--destaque-claro); }
+  a:hover { color: var(--destaque-texto-claro); }
   .topo-nav a:hover, .topo-nav button:hover { background: var(--superficie); color: var(--texto); }
   .btn:hover:not(:disabled) { background: var(--borda); }
   .btn-destaque:hover:not(:disabled) { background: var(--destaque-claro); border-color: var(--destaque-claro); }
@@ -432,13 +435,13 @@ select.entrada { appearance: none; background-image: none; cursor: pointer; }
   .btn-zap:hover { background: var(--sucesso); color: var(--sobre-cor); }
   .modal-btn-cancel:hover { background: var(--superficie-2); color: var(--texto); }
   .modal-btn-confirm:hover { background: var(--destaque-claro); }
-  .slot:hover:not(:disabled) { border-color: var(--destaque); color: var(--destaque); }
-  .cal-seta:hover:not(:disabled) { border-color: var(--destaque); color: var(--destaque); }
-  .cal-dia:hover:not(:disabled) { border-color: var(--destaque); }
+  .slot:hover:not(:disabled) { border-color: var(--destaque-texto); color: var(--destaque-texto); }
+  .cal-seta:hover:not(:disabled) { border-color: var(--destaque-texto); color: var(--destaque-texto); }
+  .cal-dia:hover:not(:disabled) { border-color: var(--destaque-texto); }
   .icone-btn:hover { background: var(--superficie); color: var(--texto); }
   .icone-btn.perigo:hover { background: var(--erro); border-color: var(--erro); color: var(--texto); }
   .icone-btn.ok:hover { background: var(--sucesso); border-color: var(--sucesso); color: var(--sobre-cor); }
-  .servico:hover { border-color: var(--destaque); }
+  .servico:hover { border-color: var(--destaque-texto); }
 }
 
 /* ── O escolhido vence o hover, sempre ────────────────────── */
@@ -450,17 +453,17 @@ select.entrada { appearance: none; background-image: none; cursor: pointer; }
 */
 .slot[aria-pressed="true"],
 .slot[aria-pressed="true"]:hover {
-  background: var(--destaque); border-color: var(--destaque); color: var(--sobre-cor);
+  background: var(--destaque); border-color: var(--destaque); color: var(--sobre-destaque);
 }
 
 .cal-dia[aria-pressed="true"],
 .cal-dia[aria-pressed="true"]:hover {
-  background: var(--destaque); border-color: var(--destaque); color: var(--sobre-cor); font-weight: 700;
+  background: var(--destaque); border-color: var(--destaque); color: var(--sobre-destaque); font-weight: 700;
 }
 
 .servico[aria-pressed="true"],
 .servico[aria-pressed="true"]:hover {
-  border-color: var(--destaque); background: var(--destaque-suave);
+  border-color: var(--destaque-texto); background: var(--destaque-suave);
 }
 
 /* ── Rodapé das telas do cliente ──────────────────────────── */
@@ -478,7 +481,7 @@ select.entrada { appearance: none; background-image: none; cursor: pointer; }
   font-size: .82rem; color: var(--texto-suave); text-decoration: none;
   max-width: 90%;
 }
-a.rodape-item { color: var(--destaque); }
+a.rodape-item { color: var(--destaque-texto); }
 .rodape-copy { font-size: .74rem; color: var(--texto-mudo); margin-top: .2rem; }
 
 @media (min-width: 560px) {
@@ -503,6 +506,6 @@ button.resumo-linha {
 button.resumo-linha:last-of-type { border-bottom: none; }
 button.resumo-linha:disabled { cursor: default; }
 .resumo-editar {
-  font-size: .7rem; color: var(--destaque); margin-left: .5rem; white-space: nowrap;
+  font-size: .7rem; color: var(--destaque-texto); margin-left: .5rem; white-space: nowrap;
 }
 button.resumo-linha:disabled .resumo-editar { visibility: hidden; }

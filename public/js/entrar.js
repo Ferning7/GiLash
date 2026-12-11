@@ -106,7 +106,13 @@ $('formCadastro').addEventListener('submit', async (e) => {
 
   await comBotao($('btnCadastrar'), 'Criando…', async () => {
     try {
-      await cadastrar({ nome, telefone, email, senha });
+      const r = await cadastrar({ nome, telefone, email, senha });
+      // Sem confirmação de email, o Supabase já devolve a sessão:
+      // entra direto. Com confirmação ligada, cai no aviso abaixo.
+      if (r?.access_token) {
+        await entrar(email, senha);
+        return irParaOndeDeve();
+      }
       mostrar('login');
       avisar('Conta criada! Confirme o email que enviamos e depois entre por aqui.', 'aviso-ok');
       $('loginEmail').value = email;

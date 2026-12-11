@@ -27,7 +27,7 @@
 }
 .pilula strong { color: var(--texto); }
 .pilula.fechado { background: var(--erro-suave); border-color: var(--erro); color: var(--erro); }
-.pilula.alterado { background: var(--destaque-suave); border-color: var(--destaque); color: var(--destaque); }
+.pilula.alterado { background: var(--destaque-suave); border-color: var(--destaque-texto); color: var(--destaque-texto); }
 
 .acoes-dia {
   display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1rem;
@@ -45,7 +45,7 @@
 }
 .faixa-hora {
   flex-shrink: 0; width: 48px;
-  font-size: .85rem; font-weight: 700; color: var(--destaque);
+  font-size: .85rem; font-weight: 700; color: var(--destaque-texto);
   font-variant-numeric: tabular-nums;
 }
 .faixa-corpo { flex: 1; min-width: 0; }
@@ -85,7 +85,7 @@
 .faixa.livre .faixa-hora { color: var(--texto-apagado); }
 
 .faixa.reservada { border-left: 3px solid var(--destaque); }
-.faixa.reservada .faixa-hora { color: var(--destaque-claro); }
+.faixa.reservada .faixa-hora { color: var(--destaque-texto-claro); }
 .faixa.passada { opacity: .5; }
 
 /* ── Semana ───────────────────────────────────────────────── */
@@ -114,7 +114,7 @@
   font-size: .74rem; color: var(--texto-2);
   font-variant-numeric: tabular-nums;
 }
-.mini.reservada { border-color: var(--destaque); color: var(--destaque); }
+.mini.reservada { border-color: var(--destaque-texto); color: var(--destaque-texto); }
 
 /* ── Opções (radio estilizado) ────────────────────────────── */
 
@@ -127,9 +127,9 @@
   font-size: .85rem; cursor: pointer;
 }
 .opcao:has(input:checked) {
-  border-color: var(--destaque); background: var(--destaque-suave); color: var(--destaque-claro);
+  border-color: var(--destaque-texto); background: var(--destaque-suave); color: var(--destaque-texto-claro);
 }
-.opcao input { accent-color: var(--destaque); width: 16px; height: 16px; }
+.opcao input { accent-color: var(--destaque-texto); width: 16px; height: 16px; }
 
 /* ── Linhas editáveis (serviços, horário da semana) ───────── */
 
@@ -155,7 +155,7 @@
 }
 
 .interruptor { display: inline-flex; align-items: center; gap: .4rem; font-size: .78rem; color: var(--texto-apagado); }
-.interruptor input { accent-color: var(--destaque); width: 17px; height: 17px; }
+.interruptor input { accent-color: var(--destaque-texto); width: 17px; height: 17px; }
 
 /* ── Fila de WhatsApp ─────────────────────────────────────── */
 
@@ -184,7 +184,7 @@
    aquele caso.
 */
 @media (hover: hover) and (pointer: fine) {
-  .faixa.livre:hover { border-color: var(--destaque); background: var(--destaque-suave); }
+  .faixa.livre:hover { border-color: var(--destaque-texto); background: var(--destaque-suave); }
   .dia-card-topo:hover { background: var(--borda); }
 }
 
@@ -208,7 +208,7 @@
   font-size: 1.9rem; font-weight: 700; line-height: 1.15; margin-top: .3rem;
   font-variant-numeric: tabular-nums;
 }
-.cartao-num.ouro  { color: var(--destaque); }
+.cartao-num.ouro  { color: var(--destaque-texto); }
 .cartao-num.verde { color: var(--sucesso); }
 .cartao-num.vermelho { color: var(--erro); }
 .cartao-pe { font-size: .74rem; color: var(--texto-apagado); margin-top: .3rem; }
@@ -267,7 +267,7 @@
 }
 .nav-ico { font-size: 1.15rem; line-height: 1; filter: grayscale(1) opacity(.65); }
 
-.nav-item.ativa { color: var(--destaque); }
+.nav-item.ativa { color: var(--destaque-texto); }
 .nav-item.ativa .nav-ico { filter: none; }
 
 /* Traço no topo do item ativo: no rodapé, sublinhar fica escondido
@@ -283,7 +283,7 @@
   position: absolute; top: .3rem; left: 50%; margin-left: .35rem;
   min-width: 17px; height: 17px; padding: 0 4px;
   display: flex; align-items: center; justify-content: center;
-  border-radius: 999px; background: var(--destaque); color: var(--sobre-cor);
+  border-radius: 999px; background: var(--destaque); color: var(--sobre-destaque);
   font-size: .62rem; font-weight: 700; line-height: 1;
 }
 
@@ -326,7 +326,7 @@ body { padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
   color: var(--texto-apagado); font-family: inherit;
   font-size: .84rem; font-weight: 600; cursor: pointer;
 }
-.segmento.ativo { background: var(--destaque-suave); color: var(--destaque-claro); }
+.segmento.ativo { background: var(--destaque-suave); color: var(--destaque-texto-claro); }
 
 /* ── Título de grupo dentro de uma seção longa ────────────── */
 
@@ -345,7 +345,7 @@ body { padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
 .mes-total {
   margin-bottom: .9rem; font-size: .82rem; color: var(--texto-suave);
 }
-.mes-total strong { color: var(--destaque); }
+.mes-total strong { color: var(--destaque-texto); }
 
 .mes-grade {
   display: grid;
@@ -377,14 +377,14 @@ body { padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
 .mes-num { font-size: .88rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .mes-marca { font-size: .62rem; line-height: 1; color: var(--texto-apagado); }
 
-.mes-dia.tem { border-color: var(--destaque); background: var(--destaque-suave); }
-.mes-dia.tem .mes-num   { color: var(--destaque-claro); }
-.mes-dia.tem .mes-marca { color: var(--destaque); font-weight: 700; }
+.mes-dia.tem { border-color: var(--destaque-texto); background: var(--destaque-suave); }
+.mes-dia.tem .mes-num   { color: var(--destaque-texto-claro); }
+.mes-dia.tem .mes-marca { color: var(--destaque-texto); font-weight: 700; }
 
 .mes-dia.fechado { background: none; border-style: dashed; }
 .mes-dia.fechado .mes-num { color: var(--texto-mudo); }
 
-.mes-dia.alterado { border-color: var(--destaque); border-style: dashed; }
+.mes-dia.alterado { border-color: var(--destaque-texto); border-style: dashed; }
 
 .mes-dia.passado { opacity: .45; }
 
@@ -399,9 +399,9 @@ body { padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
   width: 11px; height: 11px; border-radius: 3px;
   border: 1px solid var(--borda); background: var(--superficie-2);
 }
-.legenda-mes .pt.cheio    { border-color: var(--destaque); background: var(--destaque-suave); }
+.legenda-mes .pt.cheio    { border-color: var(--destaque-texto); background: var(--destaque-suave); }
 .legenda-mes .pt.fechado  { border-style: dashed; background: none; }
-.legenda-mes .pt.alterado { border-color: var(--destaque); border-style: dashed; background: none; }
+.legenda-mes .pt.alterado { border-color: var(--destaque-texto); border-style: dashed; background: none; }
 
 /* ── Fila de avisos depois de derrubar um dia ─────────────── */
 
@@ -419,6 +419,6 @@ body { padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
 @media (hover: hover) and (pointer: fine) {
   .nav-item:hover  { color: var(--texto-suave); }
   .segmento:hover  { color: var(--texto-suave); }
-  .segmento.ativo:hover { color: var(--destaque-claro); }
-  .mes-dia:not(.vazio):hover { border-color: var(--destaque); }
+  .segmento.ativo:hover { color: var(--destaque-texto-claro); }
+  .mes-dia:not(.vazio):hover { border-color: var(--destaque-texto); }
 }
