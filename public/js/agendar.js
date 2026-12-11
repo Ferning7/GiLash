@@ -7,6 +7,7 @@
 // gravação, então a tela não tem como oferecer o que a API recusa.
 
 import { config, exigirLogin, sair } from './auth.js';
+import { confirmar as perguntar } from './ui.js';
 import { api, toast, hojeISO, somarDias, dataLonga, dataCurta,
          MESES_LONGOS, html, pintar, montarRodape } from './ui.js';
 
@@ -15,7 +16,8 @@ const $ = (id) => document.getElementById(id);
 const estado = {
   eu: null,
   cfg: null,
-  servico: null,          // { nome, preco_str, duracao_min }
+  servico: null,          // { nome, preco_str, duracao_min }: um serviço ou a soma dos escolhidos
+  escolhidos: [],         // serviços escolhidos, na ordem (até MAX_SERVICOS)
   data: null,             // 'YYYY-MM-DD'
   horario: null,          // 'HH:MM'
   mesVisivel: null,       // { ano, mes }
@@ -33,10 +35,38 @@ function duracaoLegivel(min) {
   return m ? `${h}h${String(m).padStart(2, '0')}` : `${h}h`;
 }
 
+// Até 3 serviços no mesmo horário (ex.: cílios + sobrancelha). Viram um
+// agendamento só, com os nomes unidos por " + " e a duração somada; o
+// banco (duracao_servicos, migration 017) confere a mesma regra.
+const MAX_SERVICOS = 3;
+const SEPARADOR = ' + ';
+
+const precoNumero = (p) => {
+  const m = String(p ?? '').match(/^\s*R\$\s*([\d.]+(?:,\d{1,2})?)\s*$/);
+  return m ? Number(m[1].replace(/\./g, '').replace(',', '.')) : null;
+};
+const reais = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 0 });
+
+/** Junta serviços num só: nome com " + ", duração e preço somados. */
+function combinar(lista) {
+  if (!lista.length) return null;
+  if (lista.length === 1) return lista[0];
+  const precos = lista.map(s => precoNumero(s.preco_str));
+  return {
+    nome:        lista.map(s => s.nome).join(SEPARADOR),
+    duracao_min: lista.reduce((t, s) => t + s.duracao_min, 0),
+    preco_str:   precos.every(v => v !== null)
+      ? reais(precos.reduce((t, v) => t + v, 0))
+      : lista.map(s => s.preco_str).join(SEPARADOR),
+  };
+}
+
 /** Cartão "Seu horário" de quem já tem agendamento em aberto. */
 function pintarBilhete(a) {
   const d = new Date(`${a.data}T12:00:00`);
-  const serv = estado.cfg.servicos?.find(s => s.nome === a.servico);
+  const partes = String(a.servico).split(SEPARADOR)
+    .map(n => estado.cfg.servicos?.find(s => s.nome === n));
+  const serv = partes.every(Boolean) ? combinar(partes) : null;
   $('bilheteServico').textContent = a.servico;
   $('bilheteDia').textContent     = String(d.getDate()).padStart(2, '0');
   $('bilheteMes').textContent     = d.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '');
@@ -78,14 +108,50 @@ function pintarServicos() {
       ${complementares.map(botao)}`}`);
 }
 
-function escolherServico(nome) {
-  estado.servico = estado.cfg.servicos.find(s => s.nome === nome) ?? null;
+async function escolherServico(nome) {
+  const s = estado.cfg.servicos.find(x => x.nome === nome);
+  if (!s) return;
+  const atual = estado.escolhidos;
+
+  if (atual.some(x => x.nome === nome)) {
+    // Tocar de novo num escolhido tira ele da lista
+    estado.escolhidos = atual.filter(x => x.nome !== nome);
+  } else if (!atual.length) {
+    estado.escolhidos = [s];
+  } else {
+    if (atual.length >= MAX_SERVICOS) {
+      toast(`Dá para juntar até ${MAX_SERVICOS} serviços no mesmo horário.`, 'erro');
+      return;
+    }
+    // Confirma o segundo (e o terceiro): pode ter sido um toque sem querer
+    const junto = combinar([...atual, s]);
+    const ok = await perguntar({
+      titulo: atual.length === 1 ? 'Fazer os dois no mesmo horário?' : 'Juntar mais este serviço?',
+      texto:  `${junto.nome}. Total: ${duracaoLegivel(junto.duracao_min)} · ${junto.preco_str}. `
+            + `Se queria trocar de serviço, cancele e toque no que está marcado para desmarcar.`,
+      confirmar: atual.length === 1 ? 'Fazer os dois' : 'Juntar',
+    });
+    if (!ok) return;
+    estado.escolhidos = [...atual, s];
+  }
+
+  estado.servico = combinar(estado.escolhidos);
   estado.data = null;
   estado.horario = null;
 
+  const nomes = new Set(estado.escolhidos.map(x => x.nome));
   document.querySelectorAll('[data-servico]').forEach(el => {
-    el.setAttribute('aria-pressed', String(el.dataset.servico === nome));
+    el.setAttribute('aria-pressed', String(nomes.has(el.dataset.servico)));
   });
+
+  if (!estado.servico) {
+    $('painelData').classList.add('oculto');
+    $('painelHorario').classList.add('oculto');
+    $('passo2').classList.remove('feito');
+    $('passo3').classList.remove('feito');
+    atualizarResumo();
+    return;
+  }
 
   $('painelData').classList.remove('oculto');
   $('painelHorario').classList.add('oculto');

@@ -84,6 +84,7 @@
         <!-- 1. Serviço -->
         <section class="painel" id="painelServicos">
           <h2 class="painel-titulo">Serviço</h2>
+          <p class="dica" style="margin:-.4rem 0 .9rem;">Quer fazer mais de um? Toque nos dois, ex.: cílios e sobrancelha.</p>
           <div class="servicos" id="listaServicos">
             <div class="carregando">Carregando serviços</div>
           </div>
@@ -158,16 +159,21 @@
       <!-- ── SUCESSO ── -->
       <div id="sucesso" class="oculto">
         <div class="painel centro" style="padding:2.5rem 1.5rem;">
-          <div class="luxo-selo" aria-hidden="true">✓</div>
+          <div class="luxo-selo" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div>
           <h1 class="titulo-pagina">Horário reservado</h1>
           <p class="sub-pagina" id="sucessoDetalhe" style="margin-bottom:1.5rem;"></p>
 
           <!-- Regra da Giovanna: o horário só vale depois da ficha de
-               anamnese e do sinal por Pix, mandados no WhatsApp dela. -->
-          <p class="dica" style="margin-bottom:1.2rem;">
-            Para confirmar, preencha a ficha de anamnese, faça o Pix do sinal e
-            mande tudo no WhatsApp da Giovanna.
-          </p>
+               anamnese e do sinal por Pix, mandados no WhatsApp dela.
+               Em destaque porque texto pequeno ninguém lê. -->
+          <div class="alerta-confirmar" role="alert">
+            <strong>Seu horário ainda não está confirmado</strong>
+            <ol>
+              <li>Preencha a ficha de anamnese</li>
+              <li>Faça o Pix do sinal</li>
+              <li>Mande tudo no WhatsApp da Giovanna</li>
+            </ol>
+          </div>
           <a class="btn btn-destaque btn-bloco" id="btnFicha" href="/ficha">
             Preencher ficha e confirmar <span class="seta" aria-hidden="true">→</span>
           </a>

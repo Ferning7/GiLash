@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "test": "node backend/tests/html.test.mjs && node backend/tests/instalacao.test.mjs && node backend/tests/agenda.test.mjs && node backend/tests/limpeza.test.mjs && node backend/tests/resumo.test.mjs && node backend/tests/conflitos.test.mjs && node backend/tests/privilegios.test.mjs && node backend/tests/correcoes.test.mjs && node backend/tests/vocabulario.test.mjs && node backend/tests/intervalo.test.mjs && node backend/tests/sinal.test.mjs",
+    "test": "node backend/tests/html.test.mjs && node backend/tests/instalacao.test.mjs && node backend/tests/agenda.test.mjs && node backend/tests/limpeza.test.mjs && node backend/tests/resumo.test.mjs && node backend/tests/conflitos.test.mjs && node backend/tests/privilegios.test.mjs && node backend/tests/correcoes.test.mjs && node backend/tests/vocabulario.test.mjs && node backend/tests/intervalo.test.mjs && node backend/tests/sinal.test.mjs && node backend/tests/varios.test.mjs",
     "cron:test": "wrangler dev --test-scheduled",
     "gen:test": "node scripts/gerar-schema-teste.mjs",
     "segredos": "node scripts/enviar-segredos.mjs",

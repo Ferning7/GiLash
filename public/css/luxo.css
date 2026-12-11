@@ -225,3 +225,21 @@
 .pix-linha span { color: var(--texto-suave); font-size: .9rem; }
 .pix-chave { word-break: break-all; text-align: right; }
 .selo-pendente { background: color-mix(in srgb, #d4a24a 18%, transparent); color: #e0b45e; }
+
+/* Aviso "ainda não confirmado": precisa saltar aos olhos */
+.alerta-confirmar {
+  text-align: left; margin: 0 0 1.4rem; padding: 1.1rem 1.2rem;
+  border-radius: 16px; border: 1px solid #b8862e;
+  background: color-mix(in srgb, #d4a24a 14%, var(--superficie));
+}
+.alerta-confirmar strong {
+  display: flex; align-items: center; gap: .55rem;
+  color: #f0c46a; font-size: 1.02rem; font-weight: 600;
+}
+.alerta-confirmar strong::before {
+  content: "!"; flex: none; display: grid; place-items: center;
+  width: 1.5rem; height: 1.5rem; border-radius: 50%;
+  background: #d4a24a; color: #1a1206; font-size: .9rem; font-weight: 700;
+}
+.alerta-confirmar ol { margin: .7rem 0 0 1.2rem; padding: 0; color: var(--texto); line-height: 1.7; }
+.alerta-confirmar p { margin: .5rem 0 .8rem; color: var(--texto); font-size: .9rem; }

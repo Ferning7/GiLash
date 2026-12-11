@@ -39,7 +39,11 @@ function cartao(a, { podeCancelar }) {
         </div>`}
     </div>
     ${pendente && html`
-      <a class="btn btn-destaque btn-bloco btn-p mt-p" href="/ficha?id=${a.id}">Enviar ficha e sinal</a>`}`;
+      <div class="alerta-confirmar mt-p">
+        <strong>Ainda não confirmado</strong>
+        <p>Mande a ficha e o sinal por Pix no WhatsApp da Giovanna.</p>
+        <a class="btn btn-destaque btn-bloco btn-p" href="/ficha?id=${a.id}">Enviar ficha e sinal</a>
+      </div>`}`;
 }
 
 async function carregar() {

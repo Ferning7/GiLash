@@ -398,10 +398,16 @@ function mudarMes(delta) {
 function abrirModalAg({ id = null, hora = null } = {}) {
   estado.editandoAg = id;
 
-  pintar($('agServico'), html`${estado.servicos.map(s =>
-    html`<option value="${s.nome}">${s.nome} · ${s.duracao_min}min</option>`)}`);
-
   const ag = id ? estado.dadosDia?.agendamentos.find(a => a.id === id) : null;
+
+  // Horário com mais de um serviço ("A + B", migration 017) não está na
+  // lista: entra como opção própria, senão o select cairia no primeiro
+  // serviço e salvar trocaria o atendimento sem ninguém perceber.
+  const combo = ag && !estado.servicos.some(s => s.nome === ag.servico);
+  pintar($('agServico'), html`
+    ${combo && html`<option value="${ag.servico}">${ag.servico} · ${ag.duracao_min}min</option>`}
+    ${estado.servicos.map(s =>
+      html`<option value="${s.nome}">${s.nome} · ${s.duracao_min}min</option>`)}`);
 
   $('modalAgTitulo').textContent = ag ? 'Editar agendamento' : 'Encaixar cliente';
   $('agNome').value     = ag?.nome ?? '';
