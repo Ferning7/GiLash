@@ -7,8 +7,14 @@
   <meta name="description" content="Escolha o serviço, o dia e o horário do seu atendimento na Giovanna Lash.">
   <link rel="icon" href="/imagens/icons/logo.ico">
   <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/luxo.css">
 </head>
-<body>
+<body class="tela-luxo">
+
+  <div class="luxo-arcos" aria-hidden="true">
+    <svg class="arco-topo" viewBox="0 0 400 300" preserveAspectRatio="none"><path d="M-20 40 C 120 60, 260 140, 430 300"/><path d="M-20 10 C 140 30, 300 120, 430 250"/></svg>
+    <svg class="arco-base" viewBox="0 0 400 120" preserveAspectRatio="none"><path d="M-10 30 C 120 110, 280 110, 410 10"/></svg>
+  </div>
 
   <header class="topo">
     <a href="/agendar" class="topo-logo">Giovanna <span>Lash</span></a>
@@ -40,18 +46,26 @@
 
       <!-- ── FLUXO DE AGENDAMENTO ── -->
       <div id="fluxo">
-        <h1 class="titulo-pagina">Agendar horário</h1>
-        <p class="sub-pagina" id="saudacao">Escolha o serviço para começar.</p>
+        <div class="luxo-cabeca">
+          <svg class="luxo-olho" viewBox="0 0 120 60" aria-hidden="true">
+            <path class="sobrancelha" d="M22 18 C 45 2, 80 2, 104 16"/>
+            <path d="M28 34 C 45 44, 75 44, 94 34"/>
+            <path d="M36 39 l-4 9 M46 42 l-2 10 M56 43 l0 10 M66 43 l2 10 M76 42 l4 9 M86 39 l5 8"/>
+            <path class="brilho" d="M10 30 l0 8 M6 34 l8 0 M16 42 l0 5 M13.5 44.5 l5 0"/>
+          </svg>
+          <h1 class="titulo-pagina">Agendar horário</h1>
+          <p class="sub-pagina" id="saudacao">Escolha o serviço para começar.</p>
+        </div>
 
         <div class="passos" aria-hidden="true">
-          <div class="passo feito" id="passo1"></div>
-          <div class="passo" id="passo2"></div>
-          <div class="passo" id="passo3"></div>
+          <div class="passo feito" id="passo1">Serviço</div>
+          <div class="passo" id="passo2">Dia</div>
+          <div class="passo" id="passo3">Horário</div>
         </div>
 
         <!-- 1. Serviço -->
         <section class="painel" id="painelServicos">
-          <h2 class="painel-titulo">1 · Serviço</h2>
+          <h2 class="painel-titulo">Serviço</h2>
           <div class="servicos" id="listaServicos">
             <div class="carregando">Carregando serviços</div>
           </div>
@@ -59,7 +73,7 @@
 
         <!-- 2. Data -->
         <section class="painel oculto" id="painelData">
-          <h2 class="painel-titulo">2 · Dia</h2>
+          <h2 class="painel-titulo">Dia</h2>
 
           <div class="cal-topo">
             <button class="cal-seta" type="button" id="mesAnterior" aria-label="Mês anterior">‹</button>
@@ -78,7 +92,7 @@
 
         <!-- 3. Horário -->
         <section class="painel oculto" id="painelHorario">
-          <h2 class="painel-titulo">3 · Horário</h2>
+          <h2 class="painel-titulo">Horário</h2>
           <div id="rotuloDia" style="font-size:.88rem;color:var(--texto-suave);margin-bottom:.9rem;"></div>
           <div class="slots" id="listaSlots"></div>
         </section>
@@ -118,7 +132,7 @@
           <div id="avisoConfirmar" class="aviso oculto mt" role="alert"></div>
 
           <button class="btn btn-destaque btn-bloco mt" type="button" id="btnConfirmar">
-            Confirmar agendamento
+            Confirmar agendamento <span class="seta" aria-hidden="true">→</span>
           </button>
         </section>
       </div>
@@ -126,7 +140,7 @@
       <!-- ── SUCESSO ── -->
       <div id="sucesso" class="oculto">
         <div class="painel centro" style="padding:2.5rem 1.5rem;">
-          <div style="font-size:3rem;line-height:1;margin-bottom:1rem;">✓</div>
+          <div class="luxo-selo" aria-hidden="true">✓</div>
           <h1 class="titulo-pagina">Agendamento confirmado</h1>
           <p class="sub-pagina" id="sucessoDetalhe" style="margin-bottom:1.5rem;"></p>
 

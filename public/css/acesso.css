@@ -3,25 +3,6 @@
    Só carregada em entrar.html. Usa os tokens de app.css.
    ════════════════════════════════════════════════════════════ */
 
-.tela-acesso {
-  position: relative;
-  min-height: 100vh;
-  overflow-x: hidden;
-  background:
-    radial-gradient(120% 60% at 85% -10%, color-mix(in srgb, var(--destaque) 38%, transparent), transparent 60%),
-    radial-gradient(90% 50% at 0% 110%, color-mix(in srgb, var(--destaque) 22%, transparent), transparent 60%),
-    var(--fundo);
-}
-.tela-acesso main { position: relative; z-index: 1; padding-bottom: 3rem; }
-
-/* ── Arcos finos de fundo ── */
-.acesso-arcos { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
-.acesso-arcos svg { position: absolute; left: 0; width: 100%; fill: none; }
-.acesso-arcos path { stroke: var(--destaque-texto); stroke-width: 1; opacity: .35; vector-effect: non-scaling-stroke; }
-.acesso-arcos path + path { opacity: .18; }
-.arco-topo { top: 0; height: 300px; }
-.arco-base { bottom: 0; height: 120px; }
-
 /* ── Marca ── */
 .acesso-marca {
   position: relative; z-index: 1;

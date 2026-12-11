@@ -1,0 +1,143 @@
+/* ════════════════════════════════════════════════════════════
+   Visual "luxo" das telas do cliente: fundo com brilho vinho,
+   arcos finos, cartões translúcidos e controles em pílula.
+   Carregado depois de app.css nas telas com <body class="tela-luxo">.
+   ════════════════════════════════════════════════════════════ */
+
+.tela-luxo {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(120% 60% at 85% -10%, color-mix(in srgb, var(--destaque) 38%, transparent), transparent 60%),
+    radial-gradient(90% 50% at 0% 110%, color-mix(in srgb, var(--destaque) 22%, transparent), transparent 60%),
+    var(--fundo);
+  background-attachment: fixed;
+}
+.tela-luxo main, .tela-luxo .rodape { position: relative; z-index: 1; }
+
+/* ── Arcos finos de fundo ── */
+.luxo-arcos { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.luxo-arcos svg { position: absolute; left: 0; width: 100%; fill: none; }
+.luxo-arcos path { stroke: var(--destaque-texto); stroke-width: 1; opacity: .35; vector-effect: non-scaling-stroke; }
+.luxo-arcos path + path { opacity: .18; }
+.arco-topo { top: 0; height: 300px; }
+.arco-base { bottom: 0; height: 120px; }
+@media (min-width: 768px) { .arco-topo { height: 380px; } }
+
+/* ── Topo transparente ── */
+.tela-luxo .topo {
+  background: color-mix(in srgb, var(--fundo) 55%, transparent);
+  border-bottom-color: color-mix(in srgb, var(--destaque-texto) 18%, transparent);
+}
+.tela-luxo .topo-nav a, .tela-luxo .topo-nav button { border-radius: 999px; padding: .5rem .9rem; }
+
+/* ── Cabeçalho da página ── */
+.luxo-cabeca { text-align: center; padding: 1.2rem 0 .4rem; }
+.luxo-olho { width: 72px; height: 36px; display: block; margin: 0 auto .5rem; }
+.luxo-olho path { fill: none; stroke: var(--destaque-texto); stroke-width: 1.6; stroke-linecap: round; }
+.luxo-olho .sobrancelha { stroke-width: 3.2; }
+.luxo-olho .brilho { stroke-width: 1.2; }
+.tela-luxo .luxo-cabeca .titulo-pagina { font-size: 2.1rem; }
+.tela-luxo .luxo-cabeca .sub-pagina { margin-bottom: 1.4rem; }
+
+/* ── Passos com rótulo ── */
+.tela-luxo .passos { gap: .6rem; margin: 0 auto 1.8rem; max-width: 26rem; }
+.tela-luxo .passo {
+  height: auto; background: none; border-radius: 0;
+  display: flex; flex-direction: column; align-items: center; gap: .45rem;
+  font-size: .66rem; letter-spacing: .26em; text-transform: uppercase; color: var(--texto-mudo);
+}
+.tela-luxo .passo::before {
+  content: ""; display: block; width: 100%; height: 2px; border-radius: 2px;
+  background: var(--borda); transition: background .25s;
+}
+.tela-luxo .passo.feito { color: var(--destaque-texto); }
+.tela-luxo .passo.feito::before { background: linear-gradient(90deg, var(--destaque), var(--destaque-texto)); }
+
+/* ── Cartões ── */
+.tela-luxo .painel {
+  background: color-mix(in srgb, var(--superficie) 72%, transparent);
+  border: 1px solid color-mix(in srgb, var(--destaque-texto) 22%, transparent);
+  border-radius: 22px;
+  padding: 1.4rem 1.25rem;
+  backdrop-filter: blur(6px);
+}
+.tela-luxo .painel-titulo {
+  display: flex; align-items: center; gap: .7rem;
+  font-family: var(--fonte-titulo); font-weight: 500;
+  font-size: .72rem; letter-spacing: .3em; color: var(--destaque-texto);
+  margin-bottom: 1.1rem;
+}
+.tela-luxo .painel-titulo::after {
+  content: ""; flex: 1; height: 1px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--destaque-texto) 40%, transparent), transparent);
+}
+
+/* ── Serviços ── */
+.tela-luxo .servico {
+  border-radius: 16px; padding: 1rem 1.1rem;
+  background: color-mix(in srgb, var(--fundo) 60%, transparent);
+  border-color: color-mix(in srgb, var(--destaque-texto) 18%, transparent);
+}
+.tela-luxo .servico[aria-pressed="true"] {
+  border-color: var(--destaque-texto);
+  background: color-mix(in srgb, var(--destaque) 26%, transparent);
+  box-shadow: 0 8px 24px -14px var(--destaque);
+}
+.tela-luxo .servico-preco { font-family: var(--fonte-titulo); font-size: 1.05rem; font-weight: 500; }
+
+/* ── Calendário e horários ── */
+.tela-luxo .cal-seta { border-radius: 999px; }
+.tela-luxo .cal-mes { font-family: var(--fonte-titulo); font-size: 1.15rem; font-weight: 500; }
+.tela-luxo .cal-dia { border-radius: 999px; background: color-mix(in srgb, var(--fundo) 55%, transparent); }
+.tela-luxo .cal-dia:disabled, .tela-luxo .cal-dia.vazio { background: none; }
+.tela-luxo .cal-dia[aria-pressed="true"] {
+  background: linear-gradient(180deg, var(--destaque-claro), var(--destaque));
+  box-shadow: 0 6px 18px -8px var(--destaque);
+}
+.tela-luxo .slot {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--fundo) 55%, transparent);
+  border-color: color-mix(in srgb, var(--destaque-texto) 22%, transparent);
+  font-weight: 500;
+}
+.tela-luxo .slot[aria-pressed="true"] {
+  background: linear-gradient(180deg, var(--destaque-claro), var(--destaque));
+  border-color: var(--destaque);
+}
+
+/* ── Resumo e botões ── */
+.tela-luxo .resumo-linha { border-bottom-color: color-mix(in srgb, var(--destaque-texto) 14%, transparent); }
+.tela-luxo .resumo-rot { font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; align-self: center; }
+.tela-luxo .btn-destaque {
+  min-height: 3.4rem; border-radius: 999px;
+  font-size: 1.02rem; letter-spacing: .02em;
+  background: linear-gradient(180deg, var(--destaque-claro), var(--destaque));
+  box-shadow: 0 10px 30px -12px color-mix(in srgb, var(--destaque) 80%, transparent);
+}
+.tela-luxo .btn-destaque .seta { display: inline-block; margin-left: .5rem; transition: transform .2s; }
+.tela-luxo .btn-fantasma, .tela-luxo .btn-zap { border-radius: 999px; min-height: 3.2rem; }
+
+.luxo-selo {
+  width: 64px; height: 64px; margin: 0 auto 1.1rem; border-radius: 999px;
+  display: grid; place-items: center; font-size: 1.6rem; color: var(--sobre-destaque);
+  background: linear-gradient(180deg, var(--destaque-claro), var(--destaque));
+  box-shadow: 0 12px 30px -12px var(--destaque);
+}
+
+@media (hover: hover) {
+  .tela-luxo .btn-destaque:hover:not(:disabled) .seta { transform: translateX(4px); }
+  .tela-luxo .servico:hover { border-color: color-mix(in srgb, var(--destaque-texto) 55%, transparent); }
+  .tela-luxo .slot:hover:not(:disabled) { color: var(--texto); border-color: var(--destaque-texto); }
+}
+
+/* Topo no celular: logo e menu numa linha só */
+.tela-luxo .topo-logo { white-space: nowrap; }
+.tela-luxo .topo-nav a, .tela-luxo .topo-nav button { white-space: nowrap; }
+@media (max-width: 420px) {
+  .tela-luxo .topo { gap: .5rem; padding: .7rem .8rem; }
+  .tela-luxo .topo-logo { font-size: 1.85rem; }
+  .tela-luxo .topo-nav { gap: 0; }
+  .tela-luxo .topo-nav a, .tela-luxo .topo-nav button { padding: .45rem .55rem; font-size: .78rem; }
+}

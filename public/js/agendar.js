@@ -26,6 +26,13 @@ const estado = {
 // 1. SERVIÇOS
 // ════════════════════════════════════════════════════════════
 
+/** 240 → "4h", 90 → "1h30", 45 → "45 min" */
+function duracaoLegivel(min) {
+  const h = Math.floor(min / 60), m = min % 60;
+  if (!h) return `${m} min`;
+  return m ? `${h}h${String(m).padStart(2, '0')}` : `${h}h`;
+}
+
 function pintarServicos() {
   const wrap = $('listaServicos');
   const lista = estado.cfg.servicos ?? [];
@@ -40,7 +47,7 @@ function pintarServicos() {
             data-servico="${s.nome}">
       <span>
         <span class="servico-nome">${s.nome}</span>
-        <span class="servico-dur">${s.duracao_min} min</span>
+        <span class="servico-dur">${duracaoLegivel(s.duracao_min)}</span>
       </span>
       <span class="servico-preco">${s.preco_str}</span>
     </button>`;
@@ -257,6 +264,7 @@ async function confirmar() {
   aviso.classList.add('oculto');
 
   btn.disabled = true;
+  const rotulo = [...btn.childNodes];   // guarda o texto com a seta
   btn.textContent = 'Confirmando…';
 
   try {
@@ -284,7 +292,7 @@ async function confirmar() {
     }
   } finally {
     btn.disabled = false;
-    btn.textContent = 'Confirmar agendamento';
+    btn.replaceChildren(...rotulo);
     atualizarResumo();
   }
 }

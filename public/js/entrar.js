@@ -37,11 +37,11 @@ const esconderAviso = () => $('aviso').classList.add('oculto');
 
 /** Desabilita o botão enquanto a requisição está em voo. */
 async function comBotao(btn, rotuloOcupado, tarefa) {
-  const original = btn.textContent;
+  const original = [...btn.childNodes];   // guarda o rótulo com a seta
   btn.disabled = true;
   btn.textContent = rotuloOcupado;
   try { await tarefa(); }
-  finally { btn.disabled = false; btn.textContent = original; }
+  finally { btn.disabled = false; btn.replaceChildren(...original); }
 }
 
 function validar(campos) {
