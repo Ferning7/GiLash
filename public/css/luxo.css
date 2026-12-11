@@ -132,12 +132,3 @@
   .tela-luxo .slot:hover:not(:disabled) { color: var(--texto); border-color: var(--destaque-texto); }
 }
 
-/* Topo no celular: logo e menu numa linha só */
-.tela-luxo .topo-logo { white-space: nowrap; }
-.tela-luxo .topo-nav a, .tela-luxo .topo-nav button { white-space: nowrap; }
-@media (max-width: 420px) {
-  .tela-luxo .topo { gap: .5rem; padding: .7rem .8rem; }
-  .tela-luxo .topo-logo { font-size: 1.85rem; }
-  .tela-luxo .topo-nav { gap: 0; }
-  .tela-luxo .topo-nav a, .tela-luxo .topo-nav button { padding: .45rem .55rem; font-size: .78rem; }
-}

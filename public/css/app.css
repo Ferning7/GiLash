@@ -543,3 +543,12 @@ button.resumo-linha:disabled { cursor: default; }
   font-size: .7rem; color: var(--destaque-texto); margin-left: .5rem; white-space: nowrap;
 }
 button.resumo-linha:disabled .resumo-editar { visibility: hidden; }
+
+/* Topo: logo e menu sempre numa linha, menores no celular */
+.topo-logo, .topo-nav a, .topo-nav button { white-space: nowrap; }
+@media (max-width: 480px) {
+  .topo { gap: .5rem; padding: .7rem .8rem; }
+  .topo-logo { font-size: 1.75rem; }
+  .topo-nav { gap: 0; }
+  .topo-nav a, .topo-nav button { padding: .45rem .55rem; font-size: .76rem; }
+}
