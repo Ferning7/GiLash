@@ -18,7 +18,7 @@
   font-size: clamp(3rem, 13vw, 4.2rem); line-height: 1;
   color: var(--texto); text-decoration: none;
 }
-.acesso-logo span { color: #b8324f; }
+.acesso-logo span { color: #c43c3c; }
 .acesso-logo:hover { color: var(--texto); }
 .acesso-assinatura {
   display: flex; align-items: center; gap: .8rem; margin-top: .7rem;

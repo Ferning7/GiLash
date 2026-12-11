@@ -32,10 +32,10 @@
   --borda-2:        #484849;
 
   /* Cor da marca: botões principais, links, dia escolhido */
-  --destaque:       #7F1734;                 /* vinho da Giovanna: fundo de botão e seleção */
-  --destaque-claro: #962040;                 /* hover do fundo */
-  --destaque-texto: #d06680;                 /* o vinho clareado, para texto sobre o fundo escuro */
-  --destaque-texto-claro: #db8aa0;           /* hover de link */
+  --destaque:       #8B0000;                 /* vinho da Giovanna: fundo de botão e seleção */
+  --destaque-claro: #a50f0f;                 /* hover do fundo */
+  --destaque-texto: #d45a5a;                 /* o vinho clareado, para texto sobre o fundo escuro */
+  --destaque-texto-claro: #e07a7a;           /* hover de link */
   --destaque-suave: color-mix(in srgb, var(--destaque) 22%, transparent);
   --sobre-destaque: #ffffff;                 /* texto em cima do vinho */
   --sobre-cor:      #0a0a0a;                 /* texto em cima das cores de estado */
@@ -104,7 +104,7 @@ a { color: var(--destaque-texto); text-decoration: none; }
   font-weight: 400; letter-spacing: 0; font-size: 2.3rem; line-height: 1;
   color: var(--texto);
 }
-.topo-logo span { color: #b8324f; }   /* vinho mais fechado; texto grande, contraste 3.4 */
+.topo-logo span { color: #c43c3c; }   /* vinho mais fechado; texto grande, contraste 3.8 */
 .topo-nav { margin-left: auto; display: flex; align-items: center; gap: .35rem; }
 .topo-nav a, .topo-nav button {
   padding: .5rem .7rem; border-radius: var(--raio-s);
@@ -486,7 +486,7 @@ select.entrada { appearance: none; background-image: none; cursor: pointer; }
   font-family: 'Great Vibes', var(--fonte-titulo);
   font-size: 2.4rem; line-height: 1; color: var(--texto);
 }
-.rodape-marca span { color: #b8324f; }
+.rodape-marca span { color: #c43c3c; }
 .rodape-ornamento {
   display: flex; align-items: center; justify-content: center; gap: .7rem;
   margin: .9rem 0 2rem; color: var(--destaque-texto);
