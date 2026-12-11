@@ -102,31 +102,75 @@ export function pintar(elemento, conteudo) {
 export const confiavel = (texto) => new Html(texto);
 
 /**
- * Rodapé das telas do cliente: endereço, Instagram e copyright.
+ * Rodapé das telas do cliente: marca, onde fica, como falar e quando abre.
  *
- * Os dados vêm de agenda_config (editáveis em Ajustes), então cada campo
- * pode estar vazio — some sozinho em vez de deixar rótulo órfão. Se não
- * houver nada configurado, sobra só o copyright.
+ * Recebe a config pública inteira (/api/config). Cada dado vem de
+ * agenda_config ou horario_semana, editáveis no gerenciador, e qualquer
+ * um pode estar vazio: a coluna some em vez de deixar rótulo órfão.
  */
-export function montarRodape(contato) {
+const DIAS_CURTOS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+
+/** Agrupa dias seguidos com o mesmo horário: "Seg a Sex · 08h às 16h". */
+function horarioResumido(semana) {
+  const h = (s) => s.slice(0, 5).replace(':00', 'h').replace(':', 'h');
+  const abertos = [1, 2, 3, 4, 5, 6, 0]
+    .map(d => semana.find(x => x.dow === d))
+    .filter(x => x?.aberto && x.abre && x.fecha);
+  const grupos = [];
+  for (const d of abertos) {
+    const faixa = `${h(d.abre)} às ${h(d.fecha)}`;
+    const ult = grupos.at(-1);
+    if (ult && ult.faixa === faixa) ult.dias.push(d.dow); else grupos.push({ faixa, dias: [d.dow] });
+  }
+  return grupos.map(g => ({
+    dias: g.dias.length > 2
+      ? `${DIAS_CURTOS[g.dias[0]]} a ${DIAS_CURTOS[g.dias.at(-1)]}`
+      : g.dias.map(d => DIAS_CURTOS[d]).join(" e "),
+    faixa: g.faixa,
+  }));
+}
+
+function telefoneLegivel(n) {
+  const d = String(n).replace(/\D/g, '').replace(/^55/, '');
+  return d.length === 11 ? `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}` : d;
+}
+
+export function montarRodape(cfg) {
   const rodape = document.querySelector('[data-rodape]');
   if (!rodape) return;
 
-  const { endereco, instagram, mapsUrl } = contato ?? {};
+  const { endereco, instagram, mapsUrl } = cfg?.contato ?? {};
+  const zap = cfg?.whatsappProfissional;
+  const horarios = horarioResumido(cfg?.semana ?? []);
 
   pintar(rodape, html`
-    <div class="rodape-conteudo">
-      ${endereco && (mapsUrl
-        ? html`<a class="rodape-item" href="${mapsUrl}" target="_blank" rel="noopener">
-                 📍 ${endereco}</a>`
-        : html`<span class="rodape-item">📍 ${endereco}</span>`)}
+    <div class="rodape-marca">Giovanna <span>Lash</span></div>
+    <div class="rodape-ornamento" aria-hidden="true"><i></i><b>✦</b><i></i></div>
 
-      ${instagram && html`<a class="rodape-item"
-          href="https://instagram.com/${instagram}" target="_blank" rel="noopener">
-          @${instagram}</a>`}
+    <div class="rodape-colunas">
+      ${endereco && html`
+        <div class="rodape-coluna">
+          <div class="rodape-rotulo">Onde fica</div>
+          ${mapsUrl
+            ? html`<a href="${mapsUrl}" target="_blank" rel="noopener">${endereco}</a>`
+            : html`<span>${endereco}</span>`}
+        </div>`}
 
-      <span class="rodape-copy">© ${new Date().getFullYear()} Giovanna Lash</span>
-    </div>`);
+      ${(zap || instagram) && html`
+        <div class="rodape-coluna">
+          <div class="rodape-rotulo">Fale com a gente</div>
+          ${zap && html`<a href="https://wa.me/${zap}" target="_blank" rel="noopener">WhatsApp ${telefoneLegivel(zap)}</a>`}
+          ${instagram && html`<a href="https://instagram.com/${instagram}" target="_blank" rel="noopener">@${instagram}</a>`}
+        </div>`}
+
+      ${horarios.length > 0 && html`
+        <div class="rodape-coluna">
+          <div class="rodape-rotulo">Atendimento</div>
+          ${horarios.map(g => html`<span>${g.dias} · ${g.faixa}</span>`)}
+        </div>`}
+    </div>
+
+    <div class="rodape-copy">© ${new Date().getFullYear()} Giovanna Lash · Extensão de cílios e sobrancelhas</div>`);
 }
 
 // ── Toast ──

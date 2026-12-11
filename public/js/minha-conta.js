@@ -210,7 +210,7 @@ $('btnSair').addEventListener('click', sair);
   $('meuTelefone').value = eu.telefone ?? '';
   mascararTelefone($('meuTelefone'));
 
-  try { cfg = await config(); montarRodape(cfg.contato); }
+  try { cfg = await config(); montarRodape(cfg); }
   catch { /* segue com os padrões */ }
 
   carregar();

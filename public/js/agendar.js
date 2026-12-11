@@ -50,7 +50,7 @@ function pintarServicos() {
 
   pintar(wrap, html`
     ${principais.map(botao)}
-    ${complementares.length && html`
+    ${complementares.length > 0 && html`
       <div class="painel-titulo" style="margin:1rem 0 .3rem;">Complementares</div>
       ${complementares.map(botao)}`}`);
 }
@@ -370,7 +370,7 @@ $('btnSair').addEventListener('click', sair);
     : 'Escolha o serviço para começar.';
 
   $('mesAnterior').disabled = true;
-  montarRodape(estado.cfg.contato);
+  montarRodape(estado.cfg);
   pintarServicos();
   atualizarResumo();
 })();

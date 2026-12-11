@@ -478,24 +478,42 @@ select.entrada { appearance: none; background-image: none; cursor: pointer; }
 
 .rodape {
   border-top: 1px solid var(--borda);
-  margin-top: 2rem;
-  padding: 1.5rem 0 2.5rem;
-}
-.rodape-conteudo {
-  display: flex; flex-direction: column; align-items: center; gap: .6rem;
+  margin-top: 3rem;
+  padding: 2.5rem 0 2rem;
   text-align: center;
 }
-.rodape-item {
-  font-size: .82rem; color: var(--texto-suave); text-decoration: none;
-  max-width: 90%;
+.rodape-marca {
+  font-family: 'Great Vibes', var(--fonte-titulo);
+  font-size: 2.4rem; line-height: 1; color: var(--texto);
 }
-a.rodape-item { color: var(--destaque-texto); }
-.rodape-copy { font-size: .74rem; color: var(--texto-mudo); margin-top: .2rem; }
+.rodape-marca span { color: #b8324f; }
+.rodape-ornamento {
+  display: flex; align-items: center; justify-content: center; gap: .7rem;
+  margin: .9rem 0 2rem; color: var(--destaque-texto);
+}
+.rodape-ornamento i { display: block; width: 3rem; height: 1px; background: var(--borda-2); }
+.rodape-ornamento b { font-size: .6rem; font-weight: 400; }
+.rodape-colunas {
+  display: grid; gap: 1.6rem;
+  max-width: 46rem; margin: 0 auto;
+}
+.rodape-coluna { display: flex; flex-direction: column; gap: .35rem; font-size: .86rem; color: var(--texto-suave); }
+.rodape-coluna a { color: var(--texto-suave); text-decoration: none; transition: color .15s; }
+.rodape-rotulo {
+  font-family: var(--fonte-titulo); font-size: .7rem; font-weight: 500;
+  letter-spacing: .22em; text-transform: uppercase; color: var(--destaque-texto);
+  margin-bottom: .25rem;
+}
+.rodape-copy {
+  margin-top: 2.4rem; padding-top: 1.2rem; border-top: 1px solid var(--borda);
+  font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--texto-mudo);
+}
 
-@media (min-width: 560px) {
-  /* Numa linha só quando cabe; empilhado no celular */
-  .rodape-conteudo { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 1.2rem; }
-  .rodape-copy { margin-top: 0; width: 100%; }
+@media (hover: hover) {
+  .rodape-coluna a:hover { color: var(--destaque-texto-claro); }
+}
+@media (min-width: 640px) {
+  .rodape-colunas { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
 }
 
 /* ── Resumo com linhas clicáveis ──────────────────────────── */
