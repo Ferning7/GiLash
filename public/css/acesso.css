@@ -130,3 +130,40 @@
   .acesso-marca { padding-top: 4.5rem; }
   .arco-topo { height: 380px; }
 }
+
+/* ── Foto da Giovanna no topo ──
+   Esvai no preto por baixo (mask) e leva uma curva vinho fina, como no
+   modelo. A marca sobe por cima do fim da foto. */
+.acesso-foto {
+  position: relative; z-index: 0;
+  width: 100%; max-width: 34rem; margin: 0 auto;
+  height: min(58vh, 26rem);
+}
+.acesso-foto img {
+  width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%;
+  display: block;
+  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+          mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+  filter: contrast(1.05);
+}
+.acesso-foto::after {                   /* leve tom vinho por cima da foto P&B */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--destaque) 14%, transparent), transparent 70%);
+  mix-blend-mode: soft-light;
+}
+.acesso-foto-curva {
+  position: absolute; left: 0; right: 0; bottom: 18%; width: 100%; height: 70px;
+  fill: none; pointer-events: none;
+}
+.acesso-foto-curva path { stroke: var(--destaque-texto); stroke-width: 1.4; opacity: .8; vector-effect: non-scaling-stroke; }
+.tela-acesso .acesso-marca { margin-top: -5.5rem; padding-top: 0; }
+.tela-acesso .acesso-logo { text-shadow: 0 2px 18px rgb(0 0 0 / .8); }
+@media (min-width: 768px) {
+  .acesso-foto { height: 24rem; }
+  .acesso-foto img {
+    -webkit-mask-image: radial-gradient(closest-side at 50% 42%, #000 62%, transparent 100%);
+            mask-image: radial-gradient(closest-side at 50% 42%, #000 62%, transparent 100%);
+  }
+  .tela-acesso .acesso-marca { margin-top: -4.5rem; padding-top: 0; }
+}
+.tela-acesso .acesso-marca + main .titulo-pagina { margin-top: .4rem; }
