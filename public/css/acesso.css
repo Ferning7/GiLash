@@ -140,7 +140,7 @@
   height: min(58vh, 26rem);
 }
 .acesso-foto img {
-  width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%;
+  width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%;
   display: block;
   -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
           mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
@@ -168,18 +168,77 @@
 }
 .tela-acesso .acesso-marca + main .titulo-pagina { margin-top: .4rem; }
 
-.acesso-foto-faixas {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  pointer-events: none; mix-blend-mode: screen;
+/* ════════════════════════════════════════════════════════════
+   Refinamento: minimalista, preto contínuo, vermelho só no destaque
+   ════════════════════════════════════════════════════════════ */
+
+/* 1. Fundo preto contínuo, sem brilhos nem arcos */
+body.tela-acesso { background: #000; }
+.tela-acesso .luxo-arcos, .tela-acesso .acesso-foto-curva { display: none; }
+
+/* 2. Foto integrada: degradê longo até o preto, sem corte marcado */
+.tela-acesso .acesso-foto { max-width: none; height: min(62vh, 30rem); }
+.tela-acesso .acesso-foto img {
+  -webkit-mask-image: linear-gradient(180deg, #000 40%, rgb(0 0 0 / .6) 70%, transparent 100%);
+          mask-image: linear-gradient(180deg, #000 40%, rgb(0 0 0 / .6) 70%, transparent 100%);
 }
-.acesso-foto-faixas .faixa-brilho {
-  fill: none; stroke: #ff8a8a; stroke-width: 1.2; stroke-linecap: round;
-  opacity: .55; vector-effect: non-scaling-stroke;
+.tela-acesso .acesso-foto::after { display: none; }
+.tela-acesso .acesso-marca { margin-top: -6.5rem; }
+.tela-acesso .acesso-assinatura { font-size: .64rem; letter-spacing: .34em; color: #b8aeae; }
+.tela-acesso .acesso-assinatura i { background: #5a1a1a; opacity: 1; }
+
+/* 3. Campos: grafite escuro, borda vinho fina */
+.tela-acesso .pilula-campo .entrada {
+  height: 3.3rem; background: #151010; color: #eee6e6;
+  border: 1px solid #3a1414;
 }
-.acesso-foto-faixas .faixa-brilho.fraco { opacity: .25; }
-@media (min-width: 768px) {
-  .acesso-foto-faixas {
-    -webkit-mask-image: radial-gradient(closest-side at 50% 42%, #000 70%, transparent 100%);
-            mask-image: radial-gradient(closest-side at 50% 42%, #000 70%, transparent 100%);
+.tela-acesso .pilula-campo .entrada::placeholder { color: #8a7f7f; }
+.tela-acesso .pilula-campo > svg { stroke: #b03030; opacity: .85; }
+.tela-acesso .pilula-campo .entrada:focus {
+  border-color: #8B0000; box-shadow: 0 0 0 3px rgb(139 0 0 / .18);
+}
+.tela-acesso .campo { margin-bottom: .8rem; }
+
+/* 4. Botão: degradê discreto vinho → vermelho escuro, sem reflexo */
+.tela-acesso .btn-destaque {
+  height: 3.3rem; margin-top: 1rem;
+  background: linear-gradient(180deg, #9e0f0f 0%, #7a0000 100%);
+  border: 1px solid #a51a1a;
+  box-shadow: 0 8px 20px -12px rgb(139 0 0 / .7);
+}
+.tela-acesso .btn-destaque::after { display: none; }
+@media (hover: hover) {
+  .tela-acesso .btn-destaque:hover:not(:disabled) {
+    background: linear-gradient(180deg, #a81414 0%, #850000 100%);
   }
+}
+
+/* 5. Tipografia e espaçamento */
+.tela-acesso .titulo-pagina {
+  font-size: 2.5rem; font-weight: 600; letter-spacing: -.01em;
+  margin-top: 1.8rem; margin-bottom: .4rem;
+}
+.tela-acesso .sub-pagina { color: #a39a9a; font-size: .95rem; margin-bottom: 2rem; }
+
+/* 6. Links e detalhes */
+.tela-acesso .link-sublinhado {
+  color: #a39a9a; font-size: .88rem;
+  text-decoration: none; border-bottom: 1px solid transparent; padding: .3rem 0;
+  transition: color .2s, border-color .2s;
+}
+.tela-acesso #rodapeLogin { margin-top: 2.2rem; color: #8a7f7f; }
+.tela-acesso #rodapeLogin .btn-fantasma {
+  background: none; border: 0; padding: .3rem 0; margin-left: .25rem !important;
+  color: #d45a5a; font-weight: 600; font-size: .88rem; min-height: 0;
+  border-bottom: 1px solid rgb(212 90 90 / .4); border-radius: 0;
+}
+.tela-acesso .acesso-fecho { display: none; }
+.tela-acesso .acesso-rodape { margin-top: 3rem; padding-top: 1.6rem; border-top: 1px solid #1c1212; }
+.tela-acesso .acesso-redes a { border-color: #2e1414; color: #b03030; }
+@media (hover: hover) {
+  .tela-acesso .link-sublinhado:hover { color: #eee6e6; border-bottom-color: #8B0000; }
+  .tela-acesso #rodapeLogin .btn-fantasma:hover { color: #e07a7a; border-bottom-color: #e07a7a; background: none; }
+}
+@media (min-width: 768px) {
+  .tela-acesso .acesso-foto { max-width: 40rem; height: 28rem; }
 }
