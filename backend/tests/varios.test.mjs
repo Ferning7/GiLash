@@ -115,5 +115,36 @@ console.log('▶ Almoço que o combo atravessa (018)');
   ok(n === 0, 'reservas de almoço ficam marcadas como atravessáveis');
 }
 
+console.log('▶ Começar até o meio-dia (019)');
+{
+  await db.exec(sql('019_inicio_ate.sql'));
+  await db.exec(`INSERT INTO public.servicos (nome, preco_str, duracao_min, categoria, ordem, inicio_ate, atravessa_almoco)
+                 VALUES ('Longo T', 'R$ 100', 240, 'principal', 94, '12:00', true)`);
+  const [{ d: D }] = await q(`SELECT ($1::date + 14)::text d`, [TER]);
+  await db.exec(`UPDATE public.agenda_config SET slot_min = 30 WHERE id = 1;
+                 INSERT INTO public.bloqueios (titulo, hora_inicio, hora_fim, data, atravessavel)
+                 VALUES ('Almoço', '12:30', '13:00', '${D}', true)`);
+  const [{ abre, fecha }] = await q(`SELECT abre::text, fecha::text FROM public.janela_do_dia($1::date)`, [D]);
+  const livres = async (s) => (await q(`SELECT hora::text h FROM public.slots_do_dia($1::date, $2) WHERE livre`, [D, s])).map(r => r.h.slice(0, 5));
+
+  const longo = await livres('Longo T');
+  const esperado = [];
+  for (let m = +abre.slice(0, 2) * 60 + +abre.slice(3, 5); m <= 12 * 60; m += 30) {
+    if (m + 240 <= +fecha.slice(0, 2) * 60 + +fecha.slice(3, 5)) esperado.push(`${String(m / 60 | 0).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`);
+  }
+  ok(JSON.stringify(longo) === JSON.stringify(esperado), 'serviço de 4h: todos os horários até 12:00 que cabem no dia', `${abre}-${fecha}: ${longo.join(' ')}`);
+  ok(longo.every(h => h <= '12:00'), 'nada depois de 12:00');
+  console.log('    (dia ' + abre + '-' + fecha + ': ' + longo.join(' ') + ')');
+
+  const e = await erro(`SELECT public.criar_agendamento($1, 'C', '31900000004', 'Longo T', $2::date, '12:30', 'site')`, [C1, D]);
+  ok(e && e.includes('HORARIO_INVALIDO'), 'site não marca depois de 12:00', e ?? 'aceitou');
+
+  const curto = await livres('Cilios T');
+  ok(!curto.includes('11:00'), 'serviço sem a marcação continua barrado pelo almoço');
+
+  const [{ ate }] = await q(`SELECT public.inicio_ate_servicos('Longo T + Sobrancelha T')::text ate`);
+  ok(ate === '12:00:00', 'combo herda o "começar até" do cílios');
+}
+
 console.log(`\n${pass} passaram, ${fail} falharam`);
 process.exit(fail ? 1 : 0);

@@ -1023,13 +1023,16 @@ function pintarServicosConfig(servicos) {
 
 function linhaServico(s = {}) {
   return html`
-    <div class="linha-edit linha-servico" data-servico-linha>
+    <div class="linha-edit linha-servico" data-servico-linha
+         data-s-categoria="${s.categoria ?? 'principal'}">
       <input class="entrada col-nome" type="text" data-s-nome value="${s.nome ?? ''}"
              placeholder="Nome do serviço">
       <input class="entrada" type="text" data-s-preco value="${s.preco_str ?? ''}"
              placeholder="R$ 00">
       <input class="entrada" type="number" data-s-dur value="${s.duracao_min ?? 30}"
              min="5" max="480" step="5" title="Duração em minutos">
+      <input class="entrada" type="time" data-s-ate value="${s.inicio_ate ? String(s.inicio_ate).slice(0, 5) : ''}"
+             step="1800" title="Começar até (vazio = qualquer horário)" aria-label="Começar até">
       <label class="interruptor" title="Ativo">
         <input type="checkbox" data-s-ativo ${s.ativo !== false ? 'checked' : ''}>
       </label>
@@ -1059,7 +1062,8 @@ async function salvarServicos() {
     preco_str:   el.querySelector('[data-s-preco]').value.trim(),
     duracao_min: Number(el.querySelector('[data-s-dur]').value),
     ativo:       el.querySelector('[data-s-ativo]').checked,
-    categoria:   'principal',
+    inicio_ate:  el.querySelector('[data-s-ate]').value || null,
+    categoria:   el.dataset.sCategoria,
   })).filter(s => s.nome);
 
   if (!servicos.length) return toast('Deixe ao menos um serviço.', 'erro');

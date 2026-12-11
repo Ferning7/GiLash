@@ -663,6 +663,9 @@ app.put('/servicos', async (c) => {
     if (!Number.isInteger(s.duracao_min) || s.duracao_min < 5 || s.duracao_min > 480) {
       return c.json({ erro: `Duração inválida em ${s.nome}.` }, 400);
     }
+    if (s.inicio_ate != null && !/^([01]\d|2[0-3]):[0-5]\d$/.test(s.inicio_ate)) {
+      return c.json({ erro: `Horário "começar até" inválido em ${s.nome}.` }, 400);
+    }
   }
 
   const sb = db(c.env);
@@ -674,6 +677,8 @@ app.put('/servicos', async (c) => {
     categoria:   s.categoria === 'complementar' ? 'complementar' : 'principal',
     ativo:       s.ativo !== false,
     ordem:       i + 1,
+    // Ausente = não mexe (tela antiga); null = sem limite
+    ...(s.inicio_ate !== undefined ? { inicio_ate: s.inicio_ate } : {}),
   }));
 
   const { error } = await sb.from('servicos').upsert(linhas, { onConflict: 'nome' });

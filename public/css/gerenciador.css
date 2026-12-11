@@ -146,7 +146,7 @@
 .linha-semana .dia-nome { font-size: .85rem; font-weight: 600; }
 .linha-semana.fechada .entrada[type="time"] { opacity: .35; pointer-events: none; }
 
-.linha-servico { grid-template-columns: 1fr 96px 84px 36px; }
+.linha-servico { grid-template-columns: 1fr 96px 84px 104px 36px; }
 @media (max-width: 560px) {
   .linha-servico { grid-template-columns: 1fr 1fr; }
   .linha-servico .col-nome { grid-column: 1 / -1; }
