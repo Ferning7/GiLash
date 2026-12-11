@@ -243,3 +243,10 @@
 }
 .alerta-confirmar ol { margin: .7rem 0 0 1.2rem; padding: 0; color: var(--texto); line-height: 1.7; }
 .alerta-confirmar p { margin: .5rem 0 .8rem; color: var(--texto); font-size: .9rem; }
+
+/* Link discreto em forma de botão (ficha: "Prefere mandar em texto?") */
+.btn-link {
+  display: block; margin-inline: auto; background: none; border: 0;
+  color: var(--destaque-texto, #d45a5a); font: inherit; font-size: .9rem;
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: .4rem;
+}
