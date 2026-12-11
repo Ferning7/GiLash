@@ -1,8 +1,8 @@
-/* Fonte caligráfica do logo. Pinyon Script, SIL Open Font License,
+/* Fonte caligráfica do logo. Great Vibes, SIL Open Font License,
    servida daqui mesmo porque a CSP não deixa buscar fora. */
 @font-face {
-  font-family: 'Pinyon Script';
-  src: url('/fonts/PinyonScript-Regular.woff2') format('woff2');
+  font-family: 'Great Vibes';
+  src: url('/fonts/GreatVibes-Regular.woff2') format('woff2');
   font-weight: 400; font-style: normal; font-display: swap;
 }
 
@@ -100,7 +100,7 @@ a { color: var(--destaque-texto); text-decoration: none; }
   border-bottom: 1px solid var(--borda);
 }
 .topo-logo {
-  font-family: 'Pinyon Script', var(--fonte-titulo); font-style: normal;
+  font-family: 'Great Vibes', var(--fonte-titulo); font-style: normal;
   font-weight: 400; letter-spacing: 0; font-size: 2.3rem; line-height: 1;
   color: var(--texto);
 }
