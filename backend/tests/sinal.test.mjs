@@ -34,7 +34,7 @@ const CRIAR = `SELECT id, sinal_confirmado FROM public.criar_agendamento($1, $2,
 const dias = (await q(`
   SELECT gs::date::text d FROM generate_series(
     (now() AT TIME ZONE 'America/Sao_Paulo')::date + 3,
-    (now() AT TIME ZONE 'America/Sao_Paulo')::date + 20, interval '1 day') gs
+    (now() AT TIME ZONE 'America/Sao_Paulo')::date + 30, interval '1 day') gs
    WHERE EXTRACT(DOW FROM gs) = 2 LIMIT 3`)).map(r => r.d);
 
 await db.exec(`
