@@ -23,19 +23,21 @@ function avisar(texto, link) {
   $('fichaAviso').classList.remove('oculto');
 }
 
-function pintarPix() {
+/** Valor, chave e "Copiar chave Pix". Vai no formulário e de novo na
+ *  tela de ficha enviada, para quem não pagou antes de enviar. */
+function pintarPix(alvo) {
   const { pixChave, sinalValor } = contato;
-  pintar($('pixInfo'), html`
+  pintar(alvo, html`
     ${sinalValor != null && html`
       <div class="pix-linha"><span>Valor do sinal</span><strong>${reais(sinalValor)}</strong></div>`}
     ${pixChave
       ? html`
         <div class="pix-linha"><span>Chave Pix</span><strong class="pix-chave">${pixChave}</strong></div>
-        <button class="btn btn-fantasma btn-bloco mt-p" type="button" id="btnCopiarPix">Copiar chave Pix</button>`
+        <button class="btn btn-fantasma btn-bloco mt-p" type="button" data-copiar-pix>Copiar chave Pix</button>`
       : html`<p class="dica">A Giovanna te passa a chave Pix pelo WhatsApp.</p>`}
     <p class="dica mt-p">O sinal garante o seu horário.</p>`);
 
-  $('btnCopiarPix')?.addEventListener('click', async () => {
+  alvo.querySelector('[data-copiar-pix]')?.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(pixChave); toast('Chave Pix copiada.', 'sucesso'); }
     catch { toast('Não deu para copiar. Selecione a chave e copie.', 'erro'); }
   });
@@ -128,7 +130,7 @@ const chaveEnvio = () => `gilash_ficha_${ag.id}`;
 
 function mostrarEnviada(enviada) {
   $('fichaForm').classList.toggle('oculto', enviada);
-  $('fichaEnviada').classList.toggle('oculto', !enviada);
+  ['fichaEnviada', 'pixDepois', 'fichaEnviadaFim'].forEach(id => $(id).classList.toggle('oculto', !enviada));
   document.querySelectorAll('#fichaPassos .passo').forEach((p, i) =>
     p.classList.toggle('feito', enviada || i === 0));
   if (enviada) window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -226,7 +228,8 @@ $('btnTexto').addEventListener('click', () => {
 
   $('fichaResumo').textContent = `${ag.servico} · ${dataLonga(ag.data)} às ${hhmm(ag.horario)}`;
   contato = await api('/agendamentos/contato').catch(() => ({}));
-  pintarPix();
+  pintarPix($('pixInfo'));
+  pintarPix($('pixEnviada'));
   pintarPerguntas();
   carregarFontes();
   $('fichaPassos').classList.remove('oculto');
