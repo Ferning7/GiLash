@@ -1,6 +1,6 @@
 // ── Histórico do cliente ──
 
-import { exigirLogin, sair, config } from './auth.js';
+import { exigirLogin, sair, config, limparSessao } from './auth.js';
 import { api, toast, confirmar, dataCurta, hhmm, mascararTelefone,
          html, pintar, montarRodape } from './ui.js';
 
@@ -212,6 +212,32 @@ $('btnSalvarDados').addEventListener('click', async () => {
     aviso.textContent = err.message;
     aviso.className = 'aviso';
   } finally {
+    btn.disabled = false;
+  }
+});
+
+$('btnExcluirConta').addEventListener('click', async () => {
+  const aviso = $('avisoExcluir');
+  aviso.classList.add('oculto');
+
+  const ok = await confirmar({
+    titulo: 'Excluir sua conta?',
+    texto: 'Seu login, nome e WhatsApp serão apagados do site e não dá para desfazer. '
+         + 'Para agendar de novo, você vai precisar criar outra conta.',
+    confirmar: 'Excluir conta',
+    perigo: true,
+  });
+  if (!ok) return;
+
+  const btn = $('btnExcluirConta');
+  btn.disabled = true;
+  try {
+    await api('/agendamentos/eu', { metodo: 'DELETE' });
+    limparSessao();
+    location.href = '/entrar?conta=excluida';
+  } catch (err) {
+    aviso.textContent = err.message;
+    aviso.className = 'aviso';
     btn.disabled = false;
   }
 });

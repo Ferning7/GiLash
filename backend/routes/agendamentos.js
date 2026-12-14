@@ -245,4 +245,53 @@ app.put('/eu', async (c) => {
                   telefone: campos.telefone ?? u.telefone });
 });
 
+
+// ── DELETE /api/agendamentos/eu ──
+// A cliente exclui a própria conta (LGPD, art. 18). Faz o que a Política
+// de Privacidade promete:
+//   - a conta some: o login (auth.users) e, em cascata, o perfil com
+//     nome, WhatsApp, faltas e bloqueio;
+//   - os agendamentos ficam, sem o vínculo com a conta (user_id vira
+//     null pela chave estrangeira), porque o registro de atendimento é
+//     guardado por até 5 anos para eventuais reclamações (CDC).
+//
+// Com horário marcado pela frente, não exclui: cancelar ali junto
+// mexeria com sinal já pago e com a agenda da Giovanna sem ela saber.
+// A cliente cancela primeiro, pelo caminho normal, e depois exclui.
+app.delete('/eu', async (c) => {
+  const u = c.get('usuario');
+  if (u.papel === 'profissional') {
+    return c.json({ erro: 'A conta de quem atende não pode ser excluída por aqui.' }, 403);
+  }
+
+  const sb = db(c.env);
+  const { count, error: errConta } = await sb.from('agendamentos')
+    .select('id', { count: 'exact', head: true })
+    .eq('user_id', u.id)
+    .eq('status', 'agendado')
+    .gte('data', hojeBrasilia());
+
+  if (errConta) return responderErro(c, errConta, 'conferir seus horários');
+  if (count > 0) {
+    return c.json({
+      erro: 'Você ainda tem horário marcado. Cancele o horário antes de excluir a conta.',
+      codigo: 'TEM_HORARIO',
+    }, 409);
+  }
+
+  const { error } = await sb.auth.admin.deleteUser(u.id);
+  if (error) return responderErro(c, error, 'excluir sua conta');
+
+  // A ficha mora no WhatsApp da Giovanna, fora do site: só ela pode apagar.
+  c.executionCtx.waitUntil(avisarGiovanna(c.env, {
+    telegram: `🗑️ <b>Uma cliente excluiu a conta</b>\n\n${escaparTg(u.nome || u.email)}\n\n`
+      + 'Se a ficha dela ainda estiver no seu WhatsApp, pode apagar (a Política de Privacidade promete isso).',
+  }, { link: false }));
+
+  return c.json({ mensagem: 'Conta excluída.' });
+});
+
+const escaparTg = (s) => String(s ?? '')
+  .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+
 export default app;

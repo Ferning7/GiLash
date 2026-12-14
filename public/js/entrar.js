@@ -201,6 +201,11 @@ let tokenRecuperacao = null;
   const inicial = new URLSearchParams(location.search).get('modo');
   mostrar(inicial === 'cadastro' ? 'cadastro' : 'login');
 
+  if (new URLSearchParams(location.search).get('conta') === 'excluida') {
+    toast('Sua conta foi excluída.', 'sucesso');
+    history.replaceState(null, '', '/entrar');
+  }
+
   // Já logado: não faz sentido mostrar o formulário
   if (sessao()) irParaOndeDeve();
 
