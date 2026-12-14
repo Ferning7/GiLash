@@ -172,7 +172,9 @@ function pintarLinhaTempo() {
       const semSinal = !atendido && a.sinal_confirmado === false;
 
       const zap = a.telefone && html`<button class="icone-btn" data-zap="${a.telefone}"
-                   data-zap-nome="${a.nome}" title="WhatsApp">💬</button>`;
+                   data-zap-nome="${a.nome}" title="WhatsApp" aria-label="WhatsApp">💬</button>`;
+      const editar = html`<button class="icone-btn" data-editar="${a.id}"
+                   title="Editar" aria-label="Editar">✎</button>`;
 
       // "Não veio" só aparece depois da hora passar: antes dela a
       // pergunta não faz sentido, e um botão a menos é um botão a
@@ -183,22 +185,25 @@ function pintarLinhaTempo() {
       // onde mandar. Número que existe e nunca muda mente por
       // construção, e é justamente esse histórico que dá base para
       // bloquear alguém.
-      const falta = passada && html`<button class="icone-btn perigo" data-falta="${a.id}"
-                     title="Não veio">🚫</button>`;
+      const falta = passada && html`<button class="acao-btn acao-perigo" data-falta="${a.id}">🚫 Não veio</button>`;
 
-      // Atendido não precisa mais de "concluir" nem de "editar": as ações
-      // que sobram são falar com a pessoa e desfazer, se marcou por engano.
-      const acoes = atendido
-        ? html`${zap}
-           <button class="icone-btn" data-reabrir="${a.id}"
-                   title="Desfazer e voltar para agendado">↺</button>`
-        : html`${zap}
-           ${semSinal && html`<button class="icone-btn ok" data-sinal="${a.id}"
-                   title="Sinal e ficha recebidos: confirmar horário">$</button>`}
-           <button class="icone-btn ok" data-concluir="${a.id}" title="Marcar como atendido">✓</button>
-           ${falta}
-           <button class="icone-btn" data-editar="${a.id}" title="Editar">✎</button>
-           <button class="icone-btn perigo" data-cancelar="${a.id}" title="Cancelar">✕</button>`;
+      const cancelar = html`<button class="icone-btn perigo" data-cancelar="${a.id}"
+                   title="Cancelar horário" aria-label="Cancelar horário">✕</button>`;
+
+      // Os botões seguem a ordem do atendimento. À esquerda, os ícones
+      // (WhatsApp, editar, cancelar). À direita, um passo de cada vez:
+      // primeiro o sinal (amarelo); só depois dele aparece "Atendido"
+      // (verde); atendido, sobra só "Desfazer". Todo botão da direita
+      // pede confirmação antes de mudar o agendamento.
+      const fluxo = atendido
+        ? html`<button class="acao-btn" data-reabrir="${a.id}">↺ Desfazer</button>`
+        : semSinal
+          ? html`<button class="acao-btn acao-sinal" data-sinal="${a.id}">$ Confirmar sinal</button>`
+          : html`${falta}<button class="acao-btn acao-ok" data-concluir="${a.id}">✓ Atendido</button>`;
+
+      const acoes = html`
+        <div class="acoes-contato">${zap}${!atendido && editar}${!atendido && cancelar}</div>
+        <div class="acoes-fluxo">${fluxo}</div>`;
 
       return html`
         <div class="faixa ${atendido ? 'atendida' : ''} ${passada && !atendido ? 'passada' : ''}">
@@ -1152,13 +1157,13 @@ document.addEventListener('click', async (e) => {
 
   // agendamento: concluir / editar / cancelar
   const concluir = alvo('data-concluir');
-  if (concluir) return mudarStatus(concluir.dataset.concluir, 'concluido');
+  if (concluir) return concluirAg(concluir.dataset.concluir);
 
   const sinal = alvo('data-sinal');
   if (sinal) return confirmarSinal(sinal.dataset.sinal);
 
   const reabrir = alvo('data-reabrir');
-  if (reabrir) return mudarStatus(reabrir.dataset.reabrir, 'agendado');
+  if (reabrir) return reabrirAg(reabrir.dataset.reabrir);
 
   const editar = alvo('data-editar');
   if (editar) return abrirModalAg({ id: editar.dataset.editar });
@@ -1208,6 +1213,32 @@ async function mudarStatus(id, status) {
   } catch (err) {
     toast(err.message, 'erro');
   }
+}
+
+const quemE = (ag) => ag ? `${ag.nome}, ${ag.servico} às ${String(ag.horario).slice(0, 5)}` : 'Este horário';
+
+async function concluirAg(id) {
+  const ag = estado.dadosDia?.agendamentos.find(a => a.id === id);
+  const ok = await confirmar({
+    titulo: 'Marcar como atendida?',
+    texto:  `${quemE(ag)}. Use depois que o atendimento terminar. Se marcar por engano, dá para desfazer.`,
+    confirmar: 'Sim, atendida',
+  });
+  if (ok) mudarStatus(id, 'concluido');
+}
+
+async function reabrirAg(id) {
+  const ag = estado.dadosDia?.agendamentos.find(a => a.id === id);
+  const passou = ag && ag.data < hojeISO();
+  const ok = await confirmar({
+    titulo: 'Desfazer atendimento?',
+    texto:  `${quemE(ag)} volta a ficar como agendado. `
+          + (passou
+              ? 'Como esse dia já passou, para a cliente ele continua no histórico, não como horário marcado.'
+              : 'Ele aparece de novo para a cliente em Minha conta.'),
+    confirmar: 'Desfazer',
+  });
+  if (ok) mudarStatus(id, 'agendado');
 }
 
 async function confirmarSinal(id) {

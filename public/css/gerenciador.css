@@ -57,7 +57,27 @@
 .faixa-nome { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .faixa-titulo > .selo { flex-shrink: 0; }
 .faixa-sub { font-size: .76rem; color: var(--texto-apagado); margin-top: .1rem; }
-.faixa-acoes { display: flex; gap: .3rem; flex-shrink: 0; }
+.faixa-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .6rem; flex-shrink: 0; }
+.icone-btn.perigo { color: var(--erro-texto); border-color: color-mix(in srgb, var(--erro) 45%, transparent); }
+.acoes-contato, .acoes-fluxo { display: flex; gap: .35rem; align-items: center; }
+.acoes-fluxo { margin-left: auto; }
+
+/* Botões do fluxo do atendimento: ícone + palavra, com a cor do passo */
+.acao-btn {
+  height: 36px; padding: 0 .8rem; border-radius: 999px;
+  border: 1px solid var(--borda-2); background: none; color: var(--texto-2);
+  font: inherit; font-size: .82rem; font-weight: 600; white-space: nowrap; cursor: pointer;
+  transition: background .12s, color .12s, border-color .12s;
+}
+.acao-sinal  { border-color: #c9962f; color: #f0c46a; background: color-mix(in srgb, #d4a24a 14%, transparent); }
+.acao-ok     { border-color: var(--sucesso); color: var(--sucesso-texto); background: var(--sucesso-suave); }
+.acao-perigo { border-color: color-mix(in srgb, var(--erro) 55%, transparent); color: var(--erro-texto); }
+@media (hover: hover) {
+  .acao-btn:hover        { background: var(--superficie); color: var(--texto); }
+  .acao-sinal:hover      { background: #d4a24a; color: #1a1205; }
+  .acao-ok:hover         { background: var(--sucesso); color: var(--sobre-cor); }
+  .acao-perigo:hover     { background: var(--erro); border-color: var(--erro); color: var(--texto); }
+}
 
 /* Atendido: verde na lateral e na hora, para bater o olho e saber
    quem já passou pela maca sem precisar abrir nada. */
@@ -73,7 +93,7 @@
    Descem para uma linha própria, e o texto fica com a linha inteira. */
 @media (max-width: 560px) {
   .faixa { flex-wrap: wrap; row-gap: .5rem; }
-  .faixa-acoes { flex-basis: 100%; justify-content: flex-end; }
+  .faixa-acoes { flex-basis: 100%; justify-content: space-between; }
   .faixa.livre { flex-wrap: nowrap; }   /* a vaga não tem botão, não precisa quebrar */
 }
 
@@ -86,7 +106,9 @@
 
 .faixa.reservada { border-left: 3px solid var(--destaque); }
 .faixa.reservada .faixa-hora { color: var(--destaque-texto-claro); }
-.faixa.passada { opacity: .5; }
+/* Passou da hora: apaga o texto, mas não os botões (são eles que
+   fecham o dia: atendido, não veio) */
+.faixa.passada .faixa-hora, .faixa.passada .faixa-corpo { opacity: .55; }
 
 /* ── Semana ───────────────────────────────────────────────── */
 

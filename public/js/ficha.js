@@ -122,6 +122,25 @@ function lerFicha() {
   return ok ? { respostas, assinatura } : null;
 }
 
+// Envio anotado só neste aparelho: a ficha não vai ao servidor, então o
+// site não sabe se ela chegou. Serve para a cliente ver o passo seguinte.
+const chaveEnvio = () => `gilash_ficha_${ag.id}`;
+
+function mostrarEnviada(enviada) {
+  $('fichaForm').classList.toggle('oculto', enviada);
+  $('fichaEnviada').classList.toggle('oculto', !enviada);
+  document.querySelectorAll('#fichaPassos .passo').forEach((p, i) =>
+    p.classList.toggle('feito', enviada || i === 0));
+  if (enviada) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function marcarEnviada() {
+  try { localStorage.setItem(chaveEnvio(), new Date().toISOString()); } catch {}
+  mostrarEnviada(true);
+}
+
+$('btnEnviarDeNovo').addEventListener('click', () => mostrarEnviada(false));
+
 const abrirZap = (texto) => window.open(
   `https://wa.me/${cfg.whatsappProfissional}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
 
@@ -160,7 +179,7 @@ $('fichaForm').addEventListener('submit', (e) => {
   catch { toast('Não deu para montar a imagem. Envie em texto.', 'erro'); return; }
 
   if (navigator.canShare?.({ files: [arquivo] })) {
-    navigator.share({ files: [arquivo], text: LEGENDA }).catch((err) => {
+    navigator.share({ files: [arquivo], text: LEGENDA }).then(marcarEnviada).catch((err) => {
       if (err.name !== 'AbortError') toast('Não deu para compartilhar. Envie em texto.', 'erro');
     });
     return;
@@ -171,11 +190,14 @@ $('fichaForm').addEventListener('submit', (e) => {
   baixar(arquivo);
   toast('Imagem da ficha baixada. Anexe ela na conversa.', 'sucesso');
   abrirZap(LEGENDA);
+  marcarEnviada();
 });
 
 $('btnTexto').addEventListener('click', () => {
   const f = lerFicha();
-  if (f) abrirZap(mensagem(f));
+  if (!f) return;
+  abrirZap(mensagem(f));
+  marcarEnviada();
 });
 
 (async function iniciar() {
@@ -207,5 +229,8 @@ $('btnTexto').addEventListener('click', () => {
   pintarPix();
   pintarPerguntas();
   carregarFontes();
-  $('fichaForm').classList.remove('oculto');
+  $('fichaPassos').classList.remove('oculto');
+  let jaEnviou = false;
+  try { jaEnviou = Boolean(localStorage.getItem(chaveEnvio())); } catch {}
+  mostrarEnviada(jaEnviou);
 })();

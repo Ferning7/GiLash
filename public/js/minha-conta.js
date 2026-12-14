@@ -38,12 +38,24 @@ function cartao(a, { podeCancelar }) {
                   data-cancelar="${a.id}" title="Cancelar" aria-label="Cancelar agendamento">✕</button>
         </div>`}
     </div>
-    ${pendente && html`
+    ${pendente && (fichaEnviada(a.id)
+      ? html`
+      <div class="alerta-confirmar mt-p">
+        <strong>Ficha enviada</strong>
+        <p>Falta a Giovanna conferir a ficha e o Pix no WhatsApp. Quando ela conferir, o horário aparece como confirmado aqui.</p>
+        <a class="btn btn-fantasma btn-bloco btn-p" href="/ficha?id=${a.id}">Enviar a ficha de novo</a>
+      </div>`
+      : html`
       <div class="alerta-confirmar mt-p">
         <strong>Ainda não confirmado</strong>
         <p>Mande a ficha e o sinal por Pix no WhatsApp da Giovanna.</p>
         <a class="btn btn-destaque btn-bloco btn-p" href="/ficha?id=${a.id}">Enviar ficha e sinal</a>
-      </div>`}`;
+      </div>`)}`;
+}
+
+/** A ficha deste horário foi enviada a partir deste aparelho? (ficha.js) */
+function fichaEnviada(id) {
+  try { return Boolean(localStorage.getItem(`gilash_ficha_${id}`)); } catch { return false; }
 }
 
 async function carregar() {
