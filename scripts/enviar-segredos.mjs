@@ -25,6 +25,7 @@ const OPCIONAIS = {
   // Alertas para quem cuida do sistema (backend/lib/alerta.js)
   TELEGRAM_TOKEN:   { tipo: 'texto' },
   TELEGRAM_CHAT_ID: { tipo: 'texto' },
+  TELEGRAM_CHAT_ID_GIOVANNA: { tipo: 'texto' },
   ALERTA_EMAIL:     { tipo: 'texto' },
 };
 

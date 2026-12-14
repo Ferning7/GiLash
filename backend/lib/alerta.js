@@ -75,6 +75,22 @@ async function jaAvisou(tipo) {
 const escapar = (s) => String(s ?? '')
   .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
+/**
+ * Aviso de agendamento para a Giovanna: Telegram dela (TELEGRAM_CHAT_ID_GIOVANNA,
+ * no mesmo robô) e email (se a Brevo estiver configurada). Nunca lança.
+ * Devolve true se ao menos um canal entregou.
+ */
+export async function avisarGiovanna(env, msg, { link = true } = {}) {
+  const rodape = link && env?.SITE_URL ? `\n\n<a href="${env.SITE_URL}/gerenciador">Abrir o gerenciador</a>` : '';
+  const [tg, email] = await Promise.all([
+    msg.telegram && env?.TELEGRAM_CHAT_ID_GIOVANNA
+      ? telegram({ ...env, TELEGRAM_CHAT_ID: env.TELEGRAM_CHAT_ID_GIOVANNA }, msg.telegram + rodape)
+      : false,
+    msg.html ? enviarEmail(env, msg) : false,
+  ]);
+  return tg || email;
+}
+
 /** Dispara sem segurar a resposta (dentro do Worker) ou só ignora (testes). */
 export function alertarDepois(c, alerta) {
   try { c.executionCtx.waitUntil(alertar(c.env, alerta)); } catch { /* fora do Worker */ }

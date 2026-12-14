@@ -49,6 +49,7 @@ enabled = true
 #   BREVO_API_KEY
 #   PROFISSIONAL_EMAIL
 #   TELEGRAM_TOKEN, TELEGRAM_CHAT_ID, ALERTA_EMAIL  (alertas, opcionais)
+#   TELEGRAM_CHAT_ID_GIOVANNA  (avisos de agendamento para ela, opcional)
 #
 # Para desenvolvimento local, crie um .dev.vars na raiz (já ignorado
 # pelo git) com as mesmas chaves no formato NOME=valor.

@@ -104,6 +104,7 @@ Repita para cada um:
 | `PROFISSIONAL_EMAIL` | email que recebe os avisos |
 | `TELEGRAM_TOKEN` | opcional: robô de alertas, criado no @BotFather |
 | `TELEGRAM_CHAT_ID` | opcional: chat que recebe os alertas (`node scripts/telegram-chat-id.mjs` descobre) |
+| `TELEGRAM_CHAT_ID_GIOVANNA` | opcional: chat da Giovanna, recebe novo agendamento, cancelamento e a agenda do dia |
 | `ALERTA_EMAIL` | opcional: email que recebe os alertas de erro |
 
 `SITE_URL` (endereço da agenda) e `VITRINE_URL` (endereço de uma landing, se houver — vazio esconde o link) não são

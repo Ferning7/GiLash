@@ -1,4 +1,8 @@
-// ── Descobre o TELEGRAM_CHAT_ID e manda uma mensagem de teste ──
+// ── Descobre o chat de quem mandou mensagem ao robô e testa o envio ──
+//
+// Serve para os dois chats:
+//   TELEGRAM_CHAT_ID           quem cuida do sistema (alertas técnicos)
+//   TELEGRAM_CHAT_ID_GIOVANNA  a Giovanna (novo agendamento, cancelamento, agenda do dia)
 //
 // 1. Ponha TELEGRAM_TOKEN=... no .dev.vars (o token do @BotFather).
 // 2. No Telegram, abra o seu robô e mande qualquer mensagem para ele.
@@ -44,9 +48,10 @@ if (chats.size === 0) {
 }
 
 for (const [id, nome] of chats) {
-  console.log(`✓ Chat encontrado: ${nome}  →  TELEGRAM_CHAT_ID=${id}`);
-  const envio = await api('sendMessage', { chat_id: id, text: '✅ Alertas da Agenda Giovanna Lash ligados neste chat.' });
+  console.log(`✓ Chat encontrado: ${nome}  →  ${id}`);
+  const envio = await api('sendMessage', { chat_id: id, text: '✅ Este chat está ligado à Agenda Giovanna Lash.' });
   console.log(envio.ok ? '  mensagem de teste entregue' : `  ✗ o Telegram não entregou: ${envio.description}`);
 }
-console.log('\nUma mensagem de teste foi enviada. Copie a linha TELEGRAM_CHAT_ID=... para o .dev.vars');
+console.log('\nNo .dev.vars, use o número de cada pessoa:');
+console.log('  TELEGRAM_CHAT_ID=<o seu>    TELEGRAM_CHAT_ID_GIOVANNA=<o dela>');
 console.log('e rode: node scripts/enviar-segredos.mjs');

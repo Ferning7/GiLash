@@ -3,6 +3,7 @@ import { db } from '../lib/db.js';
 import { exigeLogin } from '../lib/auth.js';
 import { responderErro } from '../lib/erros.js';
 import { enviarEmail, emailNovoAgendamento, emailCancelamento } from '../lib/email.js';
+import { avisarGiovanna } from '../lib/alerta.js';
 import { linkWhatsApp, textoConfirmacao, textoClienteCancelou,
          textoClienteVaiRemarcar } from '../lib/whatsapp.js';
 import { hojeBrasilia } from '../lib/dates.js';
@@ -56,7 +57,7 @@ app.post('/', async (c) => {
 
   // Email para a Giovanna Lash — não bloqueia a resposta ao cliente.
   const msg = emailNovoAgendamento(ag);
-  c.executionCtx.waitUntil(enviarEmail(c.env, msg));
+  c.executionCtx.waitUntil(avisarGiovanna(c.env, msg));
 
   // Link para o cliente registrar o agendamento na conversa do WhatsApp
   const { data: cfg } = await sb.from('agenda_config')
@@ -124,7 +125,7 @@ app.post('/:id/cancelar', async (c) => {
 
   if (error) return responderErro(c, error, 'cancelar o agendamento');
 
-  c.executionCtx.waitUntil(enviarEmail(c.env, emailCancelamento(ag, 'cliente')));
+  c.executionCtx.waitUntil(avisarGiovanna(c.env, emailCancelamento(ag, 'cliente')));
 
   // Quem atende precisa saber que o horário abriu. O email depende da
   // Brevo estar configurada; o link de WhatsApp funciona sempre, e é

@@ -84,8 +84,18 @@ function escapar(s) {
     .replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 }
 
+// Versão curta para o Telegram da Giovanna (HTML simples do Telegram:
+// só <b>, <i>, <a>, <code>).
+const resumoTelegram = (ag) => [
+  `<b>${escapar(ag.nome)}</b>`,
+  `${escapar(ag.servico)}`,
+  `${formatarData(ag.data)} às ${hhmm(ag.horario)}`,
+  ag.telefone ? `📱 ${escapar(ag.telefone)}` : '',
+].filter(Boolean).join('\n');
+
 export function emailNovoAgendamento(ag) {
   return {
+    telegram: `✨ <b>Novo agendamento</b>\n\n${resumoTelegram(ag)}\n\nAguardando ficha e sinal.`,
     assunto: `✨ Novo agendamento — ${ag.nome} | ${formatarData(ag.data)} às ${hhmm(ag.horario)}`,
     html: moldura('✨ Novo Agendamento', TEMA.destaque, tabela(ag)),
   };
@@ -94,6 +104,7 @@ export function emailNovoAgendamento(ag) {
 export function emailCancelamento(ag, porQuem = 'cliente') {
   const quem = porQuem === 'profissional' ? 'por você' : 'pelo cliente';
   return {
+    telegram: `❌ <b>Cancelado ${porQuem === 'profissional' ? 'por você' : 'pela cliente'}</b>\n\n${resumoTelegram(ag)}\n\nO horário ficou livre.`,
     assunto: `❌ Agendamento cancelado ${quem} — ${ag.nome} | ${formatarData(ag.data)}`,
     html: moldura('❌ Agendamento Cancelado', TEMA.erro,
       `<p style="color:${TEMA.apagado};margin:0 0 16px;">Cancelado ${quem}.</p>${tabela(ag)}`),
@@ -107,7 +118,12 @@ export function emailAgendaDoDia(dataISO, agendamentos) {
       ).join('')
     : `<li style="color:${TEMA.apagado};">Nenhum agendamento.</li>`;
 
+  const linhasTg = agendamentos.length
+    ? agendamentos.map(a => `${hhmm(a.horario)}  <b>${escapar(a.nome)}</b> · ${escapar(a.servico)}`).join('\n')
+    : 'Nenhum horário marcado.';
+
   return {
+    telegram: `📅 <b>Agenda de amanhã</b> · ${formatarData(dataISO)}\n\n${linhasTg}`,
     assunto: `📅 Agenda de amanhã — ${formatarData(dataISO)} (${agendamentos.length})`,
     html: moldura('📅 Agenda de amanhã', TEMA.destaque,
       `<p style="color:${TEMA.apagado};margin:0 0 16px;">${formatarData(dataISO)}</p>
