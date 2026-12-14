@@ -245,13 +245,18 @@ body.tela-acesso { background: #000; }
    foto fica com o que restar depois de ~25rem de título e campos. */
 @media (max-width: 767px) {
   .tela-acesso .acesso-foto {
-    height: clamp(12rem, calc(100vh - 25rem), 30rem);
-    height: clamp(12rem, calc(100svh - 25rem), 30rem);
+    height: clamp(12rem, calc(100vh - 29rem), 30rem);
+    height: clamp(12rem, calc(100svh - 29rem), 30rem);
   }
   .tela-acesso .acesso-foto img { object-position: 50% 22%; }
   .tela-acesso .acesso-marca { margin-top: -5rem; }
-  .tela-acesso .titulo-pagina { font-size: 2.1rem; margin-top: 1rem; }
-  .tela-acesso .sub-pagina { margin-bottom: 1.3rem; }
+  .tela-acesso .titulo-pagina { font-size: 2.1rem; margin-top: .2rem; }
+  .tela-acesso .sub-pagina { margin-bottom: 1rem; }
+  /* Mais junto, para "Criar conta" aparecer sem rolar */
+  .tela-acesso main { padding-top: .6rem; }
+  .tela-acesso .campo { margin-bottom: .65rem; }
+  .tela-acesso #painelLogin .centro.mt { margin-top: .6rem; }
+  .tela-acesso #rodapeLogin { margin-top: .9rem; }
 }
 
 /* 7. Campos preenchidos pelo navegador: sem o fundo azul claro do
@@ -283,7 +288,7 @@ body.tela-acesso { background: #000; }
    altura da tela, sumindo no preto em direção ao formulário. A foto não
    é espelhada, para não trocar o lado do piercing e dos anéis. */
 @media (min-width: 960px) {
-  body.tela-acesso {
+  .acesso-tela {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
     grid-template-rows: 1fr auto auto 1fr;

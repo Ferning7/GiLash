@@ -614,3 +614,6 @@ button.resumo-linha:disabled .resumo-editar { visibility: hidden; }
   .topo-nav { gap: 0; }
   .topo-nav a, .topo-nav button { padding: .45rem .55rem; font-size: .76rem; }
 }
+
+.rodape-legal { display: flex; justify-content: center; flex-wrap: wrap; gap: .4rem 1.4rem; margin-top: .6rem; font-size: .76rem; }
+.rodape-legal a { color: var(--texto-apagado); text-decoration: underline; text-underline-offset: 3px; }

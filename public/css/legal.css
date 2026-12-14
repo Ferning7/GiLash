@@ -1,0 +1,19 @@
+/* Páginas de Privacidade e Regras de agendamento: texto longo, para ler */
+.legal { padding-top: 1.5rem; }
+.legal .titulo-pagina { text-align: left; font-size: 2.1rem; margin-bottom: 1rem; }
+.legal-rotulo { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--destaque-texto); }
+.legal-resumo {
+  padding: 1rem 1.1rem; margin-bottom: 1.6rem; border-radius: 14px;
+  background: var(--painel); border: 1px solid var(--linha); color: var(--texto-2); line-height: 1.65;
+}
+.legal h2 { font-size: 1.05rem; font-weight: 700; margin: 2rem 0 .6rem; color: var(--texto); }
+.legal p, .legal li { color: var(--texto-2); line-height: 1.7; font-size: .95rem; }
+.legal p { margin-bottom: .8rem; }
+.legal ul, .legal ol { padding-left: 1.2rem; margin-bottom: .8rem; display: grid; gap: .45rem; }
+.legal strong { color: var(--texto); font-weight: 600; }
+.legal a { text-decoration: underline; text-underline-offset: 3px; }
+/* Ponto que a Giovanna ainda precisa responder: some antes de publicar */
+.pendente { background: color-mix(in srgb, var(--ouro) 28%, transparent); color: var(--texto); padding: .05rem .3rem; border-radius: 4px; }
+.legal-contato { margin-top: 2.4rem; padding: 1.2rem; border-radius: 16px; border: 1px solid var(--linha); background: var(--painel); }
+.legal-contato h2 { margin-top: 0; }
+.legal-outros { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin: 2rem 0 1rem; font-size: .88rem; }

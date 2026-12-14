@@ -111,7 +111,7 @@ export const confiavel = (texto) => new Html(texto);
 const DIAS_CURTOS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 
 /** Agrupa dias seguidos com o mesmo horário: "Seg a Sex · 08h às 16h". */
-function horarioResumido(semana) {
+export function horarioResumido(semana) {
   const h = (s) => s.slice(0, 5).replace(':00', 'h').replace(':', 'h');
   const abertos = [1, 2, 3, 4, 5, 6, 0]
     .map(d => semana.find(x => x.dow === d))
@@ -174,7 +174,11 @@ export async function montarRodape(cfg) {
         </div>`}
     </div>
 
-    <div class="rodape-copy">© ${new Date().getFullYear()} Giovanna Lash · Extensão de cílios e sobrancelhas</div>`);
+    <div class="rodape-copy">© ${new Date().getFullYear()} Giovanna Lash · Extensão de cílios e sobrancelhas</div>
+    <nav class="rodape-legal">
+      <a href="/privacidade">Política de Privacidade</a>
+      <a href="/termos">Regras de agendamento</a>
+    </nav>`);
 }
 
 // ── Toast ──

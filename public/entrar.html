@@ -10,8 +10,12 @@
   <link rel="stylesheet" href="/css/app.css">
   <link rel="stylesheet" href="/css/luxo.css">
   <link rel="stylesheet" href="/css/acesso.css">
+  <link rel="stylesheet" href="/css/apresentacao.css">
 </head>
 <body class="tela-luxo tela-acesso">
+
+  <!-- Primeira tela: o login. A apresentação vem logo abaixo. -->
+  <div class="acesso-tela" id="topo">
 
   <div class="acesso-foto" aria-hidden="true">
     <picture>
@@ -91,6 +95,9 @@
             <div class="erro-campo" id="erroCadSenha">A senha precisa ter ao menos 6 caracteres.</div>
           </div>
           <button class="btn btn-destaque btn-bloco" type="submit" id="btnCadastrar">Criar conta</button>
+          <p class="dica centro mt-p">Ao criar a conta, você concorda com as
+            <a href="/termos" target="_blank">Regras de agendamento</a> e a
+            <a href="/privacidade" target="_blank">Política de Privacidade</a>.</p>
         </form>
 
         <div class="centro mt">
@@ -138,7 +145,7 @@
         <div class="acesso-fecho" aria-hidden="true"><i></i>✦<i></i></div>
         <div class="acesso-redes">
           <a id="redeZap" class="oculto" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19l-4 1z"/><path d="M9 9.5c.3 1.8 1.7 3.6 3.6 4.4l1.2-1.1 1.7.8c-.2 1-1 1.6-2 1.5-3-.4-5.6-3-6-6 0-1 .5-1.8 1.5-2l.8 1.7z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.7 16.4A8.5 8.5 0 1 1 7.6 19.3L3.5 20.5z"/><path d="M9.2 8.2c.3-.3.8-.3 1 .1l.7 1.4c.2.3.1.7-.2.9l-.5.4c.5 1.1 1.4 2 2.5 2.5l.4-.5c.2-.3.6-.4.9-.2l1.4.7c.4.2.4.7.1 1l-.6.6c-.6.6-1.5.7-2.3.4-2-.8-3.6-2.4-4.4-4.4-.3-.8-.2-1.7.4-2.3z"/></svg>
           </a>
           <a id="redeInsta" class="oculto" target="_blank" rel="noopener" aria-label="Ver o Instagram">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>
@@ -149,7 +156,162 @@
 
     </div>
   </main>
+  </div><!-- /acesso-tela -->
+
+  <a href="#conheca" class="conheca-seta" data-conheca>
+    Conheça a Giovanna
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  </a>
+
+  <!-- ════════ APRESENTAÇÃO ════════
+       Para quem chega pelo Instagram e ainda não conhece a Giovanna.
+       Serviços, preços, horário e região vêm de /api/config
+       (editáveis no gerenciador); textos e fotos ficam aqui. -->
+  <div class="apresentacao" id="conheca">
+
+    <!-- Abertura -->
+    <section class="ap-secao ap-abertura">
+      <div class="ap-caixa ap-centro">
+        <p class="ap-rotulo revelar">Conheça a Giovanna</p>
+        <h2 class="ap-titulo ap-titulo-grande revelar">Cílios e sobrancelhas com <em>cuidado em cada detalhe</em></h2>
+        <p class="ap-texto ap-texto-grande revelar">Extensão de cílios e design de sobrancelhas com hora marcada.
+          Você escolhe o resultado junto com a Giovanna.</p>
+        <div class="ap-botoes revelar">
+          <a href="#topo" class="ap-btn" data-ir-login>Agendar meu horário</a>
+          <a href="#trabalhos" class="ap-btn ap-btn-contorno">Ver trabalhos</a>
+        </div>
+        <ul class="ap-selos revelar">
+          <li>Horário marcado pelo site</li>
+          <li>Ficha de anamnese antes</li>
+          <li data-ap-regiao class="oculto"></li>
+        </ul>
+      </div>
+
+      <div class="ap-leque revelar" aria-hidden="true">
+        <img src="/imagens/trabalhos/trabalho-2.jpg" alt="" width="800" height="1200" loading="lazy">
+        <img src="/imagens/trabalhos/trabalho-4.jpg" alt="" width="800" height="1200" loading="lazy">
+        <img src="/imagens/trabalhos/trabalho-6.jpg" alt="" width="800" height="1200" loading="lazy">
+      </div>
+    </section>
+
+    <!-- Faixa vinho com os números (todos vindos da agenda) -->
+    <section class="ap-faixa" data-ap-faixa>
+      <div class="ap-caixa ap-numeros">
+        <div class="revelar"><strong data-ap-qtd>—</strong><span>serviços de cílios e sobrancelhas</span></div>
+        <div class="revelar"><strong data-ap-preco>—</strong><span>é o serviço mais em conta</span></div>
+        <div class="revelar"><strong data-ap-dias>—</strong><span data-ap-horas></span></div>
+      </div>
+    </section>
+
+    <!-- Sobre ela -->
+    <section class="ap-secao">
+      <div class="ap-caixa ap-duas">
+        <div class="ap-fotos-sobre revelar">
+          <figure class="ap-foto-sobre">
+            <img src="/imagens/trabalhos/detalhe.jpg" alt="Close de uma sobrancelha com brow lamination"
+                 width="720" height="1280" loading="lazy">
+            <figcaption>Brow Lamination</figcaption>
+          </figure>
+          <figure class="ap-foto-sobre">
+            <img src="/imagens/trabalhos/manutencao.jpg" alt="Cílios antes e depois da manutenção"
+                 width="720" height="1280" loading="lazy">
+            <figcaption>Manutenção de cílios<small>antes e depois</small></figcaption>
+          </figure>
+        </div>
+        <div>
+          <p class="ap-rotulo revelar">Sobre mim</p>
+          <h2 class="ap-titulo revelar">Oi, eu sou a <em>Giovanna</em></h2>
+          <p class="ap-texto revelar">Tenho 16 anos e trabalho com extensão de cílios e design de sobrancelhas.
+            É muito especial poder fazer da área da beleza algo meu. Gosto de cada detalhe do que faço e de
+            proporcionar uma experiência em que você se sinta confortável, bem recebida e confiante para
+            escolher o que combina com você.</p>
+          <p class="ap-texto revelar">Espero te receber em breve!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trabalhos -->
+    <section class="ap-secao ap-secao-cartao" id="trabalhos">
+      <div class="ap-caixa">
+        <div class="ap-centro">
+          <p class="ap-rotulo revelar">Trabalhos</p>
+          <h2 class="ap-titulo revelar">Resultados de quem <em>já passou por aqui</em></h2>
+          <p class="ap-texto revelar">Toque numa foto para ver maior.</p>
+        </div>
+        <div class="ap-galeria">
+          <button type="button" class="revelar" data-foto="1"><img src="/imagens/trabalhos/trabalho-1.jpg" alt="Cliente com extensão de cílios volumosa" width="800" height="1200" loading="lazy"></button>
+          <button type="button" class="revelar" data-foto="2"><img src="/imagens/trabalhos/trabalho-2.jpg" alt="Cliente com extensão de cílios e sobrancelhas alinhadas" width="800" height="1200" loading="lazy"></button>
+          <button type="button" class="revelar" data-foto="3"><img src="/imagens/trabalhos/trabalho-3.jpg" alt="Cliente com design de sobrancelhas" width="800" height="1200" loading="lazy"></button>
+          <button type="button" class="revelar" data-foto="4"><img src="/imagens/trabalhos/trabalho-4.jpg" alt="Cliente com cílios e sobrancelhas feitos" width="800" height="1200" loading="lazy"></button>
+          <button type="button" class="revelar" data-foto="5"><img src="/imagens/trabalhos/trabalho-5.jpg" alt="Cliente com extensão de cílios" width="800" height="1200" loading="lazy"></button>
+          <button type="button" class="revelar" data-foto="6"><img src="/imagens/trabalhos/trabalho-6.jpg" alt="Cliente com extensão de cílios fio a fio" width="800" height="1200" loading="lazy"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Serviços e preços -->
+    <section class="ap-secao" data-ap-servicos-secao>
+      <div class="ap-caixa">
+        <div class="ap-centro">
+          <p class="ap-rotulo revelar">Serviços</p>
+          <h2 class="ap-titulo revelar">Escolha o que <em>combina com você</em></h2>
+          <p class="ap-texto revelar">Toque num serviço para ver como ele é. Dá para juntar até 3 no mesmo horário, na hora de agendar.</p>
+        </div>
+        <div class="ap-servicos" data-ap-servicos></div>
+        <div class="ap-notas revelar">
+          <p><strong>Tempo de aplicação.</strong> Cada aplicação é feita com calma e atenção aos detalhes,
+            para o resultado ficar bonito e uniforme. Reserve um tempinho a mais para o seu atendimento.</p>
+          <p>No cartão de crédito há acréscimo da maquininha.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Como funciona -->
+    <section class="ap-secao ap-secao-cartao">
+      <div class="ap-caixa">
+        <div class="ap-centro">
+          <p class="ap-rotulo revelar">Como funciona</p>
+          <h2 class="ap-titulo revelar">Do agendamento ao <em>resultado</em></h2>
+        </div>
+        <ol class="ap-passos">
+          <li class="revelar"><span>1</span><strong>Crie sua conta</strong>Leva um minuto: nome, WhatsApp e email.</li>
+          <li class="revelar"><span>2</span><strong>Escolha serviço e horário</strong>A agenda mostra só os horários livres de verdade.</li>
+          <li class="revelar"><span>3</span><strong>Ficha e sinal</strong>Preencha a ficha de anamnese e envie o sinal pelo Pix, no WhatsApp.</li>
+          <li class="revelar"><span>4</span><strong>É só vir</strong>A Giovanna confere o sinal e confirma seu horário.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Chamada final -->
+    <section class="ap-secao">
+      <div class="ap-caixa">
+        <div class="ap-chamada revelar">
+          <h2>Pronta para marcar seu horário?</h2>
+          <p data-ap-quando>Escolha o dia e a hora em poucos toques.</p>
+          <div class="ap-botoes">
+            <a href="#topo" class="ap-btn ap-btn-claro" data-ir-login>Agendar agora</a>
+            <a class="ap-btn ap-btn-vazado oculto" data-ap-zap target="_blank" rel="noopener">Falar no WhatsApp</a>
+            <a class="ap-btn ap-btn-vazado oculto" data-ap-insta target="_blank" rel="noopener">Instagram</a>
+          </div>
+        </div>
+        <p class="ap-assinatura">Giovanna <span>Lash</span></p>
+        <nav class="ap-legal">
+          <a href="/privacidade">Política de Privacidade</a>
+          <a href="/termos">Regras de agendamento</a>
+        </nav>
+      </div>
+    </section>
+  </div>
+
+  <!-- Foto ampliada da galeria -->
+  <dialog class="ap-ampliada" id="fotoAmpliada" aria-label="Foto ampliada">
+    <img alt="">
+    <button type="button" class="ap-amp-fechar" data-amp="fechar" aria-label="Fechar">✕</button>
+    <button type="button" class="ap-amp-seta ap-amp-ant" data-amp="-1" aria-label="Foto anterior">‹</button>
+    <button type="button" class="ap-amp-seta ap-amp-prox" data-amp="1" aria-label="Próxima foto">›</button>
+  </dialog>
 
   <script type="module" src="/js/entrar.js"></script>
+  <script type="module" src="/js/apresentacao.js"></script>
 </body>
 </html>
