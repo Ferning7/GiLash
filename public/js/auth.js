@@ -15,10 +15,29 @@ let cfgCache = null;
 /** Configurações do site (serviços, horários, chaves de auth). */
 export async function config() {
   if (cfgCache) return cfgCache;
-  const r = await fetch('/api/config');
-  if (!r.ok) throw new Error('Não foi possível carregar as configurações.');
-  cfgCache = await r.json();
-  return cfgCache;
+  try {
+    const r = await fetch('/api/config');
+    if (!r.ok) throw new Error('Não foi possível carregar as configurações.');
+    cfgCache = await r.json();
+    // Cópia no aparelho: se o sistema cair depois, ainda dá para mostrar
+    // o WhatsApp da Giovanna no aviso de instabilidade.
+    try {
+      const { auth, ...semChave } = cfgCache;
+      localStorage.setItem(CHAVE_CFG, JSON.stringify(semChave));
+    } catch { /* armazenamento cheio ou bloqueado */ }
+    return cfgCache;
+  } catch (err) {
+    const copia = configGuardada();
+    if (copia) return copia;
+    throw err;
+  }
+}
+
+const CHAVE_CFG = 'gilash_config';
+
+/** Última configuração que este aparelho recebeu (sem a parte de login). */
+export function configGuardada() {
+  try { return JSON.parse(localStorage.getItem(CHAVE_CFG)); } catch { return null; }
 }
 
 // ── Sessão no localStorage ──
@@ -158,7 +177,19 @@ export async function exigirLogin({ profissional = false } = {}) {
     return null;
   }
 
-  const r = await fetch('/api/agendamentos/eu', { headers: { authorization: `Bearer ${t}` } });
+  let r;
+  try {
+    r = await fetch('/api/agendamentos/eu', { headers: { authorization: `Bearer ${t}` } });
+  } catch { r = null; }
+
+  // Sistema fora do ar: a sessão continua valendo. Sair dela mandaria a
+  // pessoa para a tela de entrar, e o login também não funcionaria.
+  if (!r || r.status === 503) {
+    const { avisoInstavel } = await import('./ui.js');
+    avisoInstavel();
+    return null;
+  }
+
   if (!r.ok) {
     limparSessao();
     location.href = `/entrar?voltar=${encodeURIComponent(location.pathname)}`;

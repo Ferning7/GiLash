@@ -12,8 +12,9 @@ const ENDPOINT = 'https://api.brevo.com/v3/smtp/email';
  * Dispara um email. Nunca lança: falha de email não pode derrubar um
  * agendamento que já foi gravado.
  */
-export async function enviarEmail(env, { assunto, html }) {
-  if (!env.BREVO_API_KEY || !env.PROFISSIONAL_EMAIL) return false;
+export async function enviarEmail(env, { assunto, html, para }) {
+  const destino = para || env.PROFISSIONAL_EMAIL;
+  if (!env.BREVO_API_KEY || !destino) return false;
 
   try {
     const res = await fetch(ENDPOINT, {
@@ -25,7 +26,7 @@ export async function enviarEmail(env, { assunto, html }) {
       },
       body: JSON.stringify({
         sender:      { name: 'Giovanna Lash', email: env.BREVO_SENDER || env.PROFISSIONAL_EMAIL },
-        to:          [{ email: env.PROFISSIONAL_EMAIL }],
+        to:          [{ email: destino }],
         subject:     assunto,
         htmlContent: html,
       }),

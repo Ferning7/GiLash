@@ -617,3 +617,20 @@ button.resumo-linha:disabled .resumo-editar { visibility: hidden; }
 
 .rodape-legal { display: flex; justify-content: center; flex-wrap: wrap; gap: .4rem 1.4rem; margin-top: .6rem; font-size: .76rem; }
 .rodape-legal a { color: var(--texto-apagado); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── Aviso de sistema instável (ui.js avisoInstavel) ── */
+.aviso-instavel {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .4rem .8rem;
+  padding: .7rem 2.6rem .7rem 1rem; background: #8B0000; color: #fff;
+  font-size: .88rem; line-height: 1.4; text-align: center;
+  box-shadow: 0 2px 12px rgb(0 0 0 / .3);
+}
+.aviso-instavel a {
+  color: #8B0000; background: #fff; padding: .3rem .8rem; border-radius: 99px;
+  font-weight: 700; text-decoration: none;
+}
+.aviso-instavel button {
+  position: absolute; right: .6rem; top: 50%; transform: translateY(-50%);
+  background: none; border: 0; color: #fff; font-size: 1rem; cursor: pointer; padding: .3rem;
+}

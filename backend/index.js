@@ -11,6 +11,8 @@ import publico from './routes/publico.js';
 import agendamentos from './routes/agendamentos.js';
 import gerenciador from './routes/gerenciador.js';
 import { rodarCron } from './cron.js';
+import { db } from './lib/db.js';
+import { alertar, alertarDepois } from './lib/alerta.js';
 
 const app = new Hono();
 
@@ -51,7 +53,17 @@ app.route('/api', publico);
 app.route('/api/agendamentos', agendamentos);
 app.route('/api/gerenciador', gerenciador);
 
-app.get('/api/health', (c) => c.json({ status: 'ok', hora: new Date().toISOString() }));
+// Saúde do sistema, para um monitor externo (UptimeRobot e afins)
+// consultar a cada poucos minutos: 200 com o banco no ar, 503 sem ele.
+app.get('/api/health', async (c) => {
+  const { error } = await db(c.env).from('servicos').select('id', { head: true, count: 'exact' }).limit(1);
+  const hora = new Date().toISOString();
+  if (error) {
+    console.error('[health] banco fora:', error.message);
+    return c.json({ status: 'fora', banco: 'fora', hora }, 503);
+  }
+  return c.json({ status: 'ok', banco: 'ok', hora });
+});
 
 // A raiz deste domínio é a agenda, não uma vitrine: quem abre o
 // endereço quer marcar horário, então vai direto para lá. É o ponto
@@ -72,6 +84,11 @@ app.notFound(async (c) => {
 
 app.onError((err, c) => {
   console.error('[erro não tratado]', err?.stack || err?.message || err);
+  alertarDepois(c, {
+    tipo: `excecao:${c.req.path}`,
+    titulo: 'Erro inesperado no servidor',
+    detalhe: `${c.req.method} ${c.req.path}\n${String(err?.stack || err?.message || err)}`,
+  });
   return c.json({ erro: 'Erro interno do servidor.' }, 500);
 });
 
@@ -80,6 +97,13 @@ export default {
 
   // Cron Trigger — configurado em wrangler.toml
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(rodarCron(env));
+    ctx.waitUntil(rodarCron(env).catch((err) => {
+      console.error('[cron] quebrou:', err?.stack || err);
+      return alertar(env, {
+        tipo: 'cron',
+        titulo: 'A rotina das 8h falhou',
+        detalhe: String(err?.stack || err?.message || err),
+      });
+    }));
   },
 };

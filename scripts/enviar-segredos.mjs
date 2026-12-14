@@ -22,6 +22,10 @@ const OBRIGATORIOS = {
 const OPCIONAIS = {
   BREVO_API_KEY: { tipo: 'texto' },
   PROFISSIONAL_EMAIL:  { tipo: 'texto' },
+  // Alertas para quem cuida do sistema (backend/lib/alerta.js)
+  TELEGRAM_TOKEN:   { tipo: 'texto' },
+  TELEGRAM_CHAT_ID: { tipo: 'texto' },
+  ALERTA_EMAIL:     { tipo: 'texto' },
 };
 
 // ── Lê o .dev.vars ──

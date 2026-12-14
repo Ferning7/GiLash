@@ -1,6 +1,12 @@
 import { Hono } from 'hono';
 import { db } from '../lib/db.js';
-import { responderErro } from '../lib/erros.js';
+import { responderErro, bancoForaDoAr, avisarQueda } from '../lib/erros.js';
+
+// Última configuração boa, guardada no cache da Cloudflare. Se o banco
+// cair, o site continua mostrando serviços, horários e o WhatsApp, e o
+// login (que só precisa da URL e da chave pública) continua abrindo.
+const CHAVE_CONFIG = 'https://config.interno/ultima';
+const authDo = (env) => ({ url: env.SUPABASE_URL, anonKey: env.SUPABASE_ANON_KEY });
 
 const app = new Hono();
 
@@ -39,9 +45,16 @@ app.get('/config', async (c) => {
     sb.from('agenda_config').select('regiao').eq('id', 1).maybeSingle(),
   ]);
 
-  if (servicos.error) return responderErro(c, servicos.error, 'carregar os serviços');
+  if (servicos.error) {
+    if (bancoForaDoAr(servicos.error)) {
+      try { c.executionCtx.waitUntil(avisarQueda(c.env, 'carregar a configuração', servicos.error)); } catch { /* testes */ }
+      const guardada = await lerConfigGuardada();
+      if (guardada) return c.json({ ...guardada, auth: authDo(c.env), instavel: true });
+    }
+    return responderErro(c, servicos.error, 'carregar os serviços');
+  }
 
-  return c.json({
+  const resposta = {
     servicos: servicos.data ?? [],
     semana:   semana.data ?? [],
     slotMin:          config.data?.slot_min ?? 30,
@@ -62,12 +75,32 @@ app.get('/config', async (c) => {
     // O login acontece direto contra o Supabase Auth. A anon key é
     // pública por design (o RLS é que protege) — servi-la daqui evita
     // ter chave escrita dentro do HTML.
-    auth: {
-      url:     c.env.SUPABASE_URL,
-      anonKey: c.env.SUPABASE_ANON_KEY,
-    },
-  });
+    auth: authDo(c.env),
+  };
+
+  // Só guarda se a configuração veio inteira
+  if (!semana.error && !config.error) {
+    const { auth, ...semChave } = resposta;
+    try { c.executionCtx.waitUntil(guardarConfig(semChave)); } catch { /* testes */ }
+  }
+
+  return c.json(resposta);
 });
+
+async function guardarConfig(cfg) {
+  try {
+    await caches.default.put(new Request(CHAVE_CONFIG), new Response(JSON.stringify(cfg), {
+      headers: { 'content-type': 'application/json', 'cache-control': 'max-age=2592000' },
+    }));
+  } catch { /* cache indisponível (local) */ }
+}
+
+async function lerConfigGuardada() {
+  try {
+    const r = await caches.default.match(new Request(CHAVE_CONFIG));
+    return r ? await r.json() : null;
+  } catch { return null; }
+}
 
 // ── GET /api/agenda/dia?data=YYYY-MM-DD&servico=... ──
 // A fonte única da verdade. O navegador não calcula horário nenhum:

@@ -10,6 +10,7 @@
 import { db } from './lib/db.js';
 import { enviarEmail, emailAgendaDoDia, TEMA } from './lib/email.js';
 import { amanhaBrasilia } from './lib/dates.js';
+import { alertar, telegram } from './lib/alerta.js';
 
 export async function rodarCron(env) {
   const amanha = amanhaBrasilia();
@@ -24,6 +25,11 @@ export async function rodarCron(env) {
 
   if (error) {
     console.error('[cron] falha ao buscar a agenda de amanhã:', error.message);
+    await alertar(env, {
+      tipo: 'cron',
+      titulo: 'A rotina das 8h não conseguiu ler a agenda',
+      detalhe: `${error.code ?? ''} ${error.message}\nO email da agenda de amanhã não foi enviado para a Giovanna.`,
+    });
     return;
   }
 
@@ -41,10 +47,18 @@ export async function rodarCron(env) {
       <a href="${env.SITE_URL ?? ''}/gerenciador" style="color:${TEMA.destaque};">Abrir o gerenciador</a>
     </p>`;
 
-  await enviarEmail(env, {
+  const emailFoi = await enviarEmail(env, {
     assunto: msg.assunto,
     html:    msg.html.replace('</div>', `${rodape}</div>`),
   });
+
+  // Bom dia no Telegram de quem cuida do sistema. Chegar todo dia é o
+  // sinal de que está tudo de pé: se um dia não chegar, algo parou
+  // (o Worker, o cron ou o banco) mesmo sem erro registrado.
+  await telegram(env, [
+    emailFoi ? '✅ <b>Agenda Giovanna Lash</b>: tudo funcionando.' : '⚠️ <b>Agenda Giovanna Lash</b>: o email da agenda de amanhã para a Giovanna NÃO saiu (confira a chave da Brevo).',
+    `Amanhã: ${lista.length} horário(s) marcado(s).`,
+  ].join('\n'));
 
   console.log(`[cron] agenda de ${amanha}: ${lista.length} agendamento(s), ${sumidos?.length ?? 0} sumido(s).`);
 }

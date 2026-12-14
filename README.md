@@ -102,6 +102,9 @@ Repita para cada um:
 | `SUPABASE_SERVICE_KEY` | idem (**secreta** — nunca no frontend) |
 | `BREVO_API_KEY` | [brevo.com](https://brevo.com) → SMTP & API (300 emails/dia grátis) |
 | `PROFISSIONAL_EMAIL` | email que recebe os avisos |
+| `TELEGRAM_TOKEN` | opcional: robô de alertas, criado no @BotFather |
+| `TELEGRAM_CHAT_ID` | opcional: chat que recebe os alertas (`node scripts/telegram-chat-id.mjs` descobre) |
+| `ALERTA_EMAIL` | opcional: email que recebe os alertas de erro |
 
 `SITE_URL` (endereço da agenda) e `VITRINE_URL` (endereço de uma landing, se houver — vazio esconde o link) não são
 segredos — ficam em `[vars]` no `wrangler.toml`. Ajuste os dois ao publicar.

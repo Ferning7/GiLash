@@ -1,7 +1,7 @@
 // ── Utilitários de interface compartilhados ──
 // Reúne o que estava duplicado entre adm.js e agenda.js.
 
-import { token, limparSessao } from './auth.js';
+import { token, limparSessao, configGuardada } from './auth.js';
 
 /**
  * Chama a API do próprio domínio, já com o token da sessão.
@@ -10,18 +10,29 @@ import { token, limparSessao } from './auth.js';
 export async function api(caminho, { corpo, metodo, ...resto } = {}) {
   const t = await token();
 
-  const r = await fetch(`/api${caminho}`, {
-    ...resto,
-    method:  metodo ?? (corpo ? 'POST' : 'GET'),
-    headers: {
-      'content-type': 'application/json',
-      ...(t ? { authorization: `Bearer ${t}` } : {}),
-      ...resto.headers,
-    },
-    ...(corpo ? { body: JSON.stringify(corpo) } : {}),
-  });
+  let r;
+  try {
+    r = await fetch(`/api${caminho}`, {
+      ...resto,
+      method:  metodo ?? (corpo ? 'POST' : 'GET'),
+      headers: {
+        'content-type': 'application/json',
+        ...(t ? { authorization: `Bearer ${t}` } : {}),
+        ...resto.headers,
+      },
+      ...(corpo ? { body: JSON.stringify(corpo) } : {}),
+    });
+  } catch {
+    // Sem resposta nenhuma: internet da pessoa ou o site fora do ar
+    avisoInstavel();
+    const e = new Error('Sem conexão com o sistema. Confira sua internet e tente de novo.');
+    e.codigo = 'SEM_CONEXAO';
+    throw e;
+  }
 
   const j = await r.json().catch(() => ({}));
+
+  if (r.status === 503 || j.codigo === 'FORA_DO_AR') avisoInstavel();
 
   if (r.status === 401) {
     limparSessao();
@@ -36,6 +47,25 @@ export async function api(caminho, { corpo, metodo, ...resto } = {}) {
     throw e;
   }
   return j;
+}
+
+/**
+ * Faixa fixa no topo quando o sistema está fora do ar, com o WhatsApp
+ * da Giovanna. É o plano B: mesmo sem banco, a cliente consegue marcar
+ * pelo WhatsApp em vez de ficar presa num erro.
+ */
+export function avisoInstavel() {
+  if (document.getElementById('avisoInstavel')) return;
+  const zap = configGuardada()?.whatsappProfissional;
+  const el = document.createElement('div');
+  el.id = 'avisoInstavel';
+  el.className = 'aviso-instavel';
+  el.setAttribute('role', 'alert');
+  el.innerHTML = `<span>O sistema está instável agora.${zap ? ' Para marcar ou desmarcar, fale com a Giovanna:' : ' Tente de novo em alguns minutos.'}</span>
+    ${zap ? `<a href="https://wa.me/${esc(zap)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}
+    <button type="button" aria-label="Fechar aviso">✕</button>`;
+  el.querySelector('button').addEventListener('click', () => el.remove());
+  document.body.prepend(el);
 }
 
 /** Escapa texto digitado por cliente antes de ir para innerHTML. */

@@ -485,7 +485,14 @@ app.delete('/bloqueios/:id/pular/:data', async (c) => {
 
 // ── GET /api/gerenciador/clientes ──
 app.get('/clientes', async (c) => {
-  const busca = (c.req.query('busca') ?? '').trim();
+  // A busca entra num filtro .or() do PostgREST, que é texto: vírgula,
+  // parêntese, ponto e asterisco mudariam o filtro (dava para emendar
+  // "x,papel.eq.profissional"). Só letras, números, espaço e hífen.
+  const busca = (c.req.query('busca') ?? '')
+    .normalize('NFC')
+    .replace(/[^\p{L}\p{N} \-]/gu, '')
+    .trim()
+    .slice(0, 60);
   const sb = db(c.env);
 
   let query = sb.from('profiles')
