@@ -23,6 +23,51 @@
    forma de descobrir uma ação.
    ══════════════════════════════════════════════════════════════ */
 
+/* Tema claro: fundo off-white #F5EEE4, escolhido pela Giovanna.
+   Quem liga é js/tema.js, pondo data-tema="claro" no <html>.
+   Só troca os valores do bloco TEMA logo abaixo; o resto do CSS
+   não sabe qual tema está valendo. */
+:root[data-tema="claro"] {
+  color-scheme: light;
+  --fundo:          #F5EEE4;
+  --fundo-vidro:    rgba(245, 238, 228, .92);
+  --superficie:     #FFFBF6;
+  --superficie-2:   #EFE6DA;
+  --borda:          #DDD0BF;
+  --borda-2:        #C9B9A5;
+
+  --destaque-texto: #8B0000;
+  --destaque-texto-claro: #a50f0f;
+  --destaque-suave: color-mix(in srgb, var(--destaque) 10%, transparent);
+  --sobre-cor:      #ffffff;
+
+  --texto:          #2B211D;
+  --texto-2:        #43372F;
+  --texto-suave:    #5C4F46;
+  --texto-apagado:  #75675C;
+  --texto-mudo:     #978879;
+
+  --sucesso:        #2E7D4F;
+  --sucesso-texto:  #1E6B3F;
+  --erro:           #B3261E;
+  --erro-texto:     #9A1F18;
+  --info:           #2F62C4;
+
+  --painel:         #FFFBF6;
+  --linha:          rgb(70 45 25 / .12);
+  --linha-forte:    rgb(70 45 25 / .18);
+
+  --ouro:           #C08A2E;
+  --ouro-borda:     #B07A20;
+  --ouro-texto:     #7A4E00;
+  --sobre-ouro:     #ffffff;
+
+  --logo-lash:      #8B0000;
+
+  --sombra:         rgba(70, 45, 25, .15);
+  --veu:            rgba(40, 28, 20, .45);
+}
+
 /* ── TEMA ──────────────────────────────────────────────────────
    Toda cor das telas sai daqui. Os nomes dizem o PAPEL da cor, não
    a cor: trocar a identidade visual é mexer só neste bloco.
@@ -64,6 +109,19 @@
   --erro-texto:     #ffb3b3;
   --info:           #5b8dee;
   --info-suave:     color-mix(in srgb, var(--info) 12%, transparent);
+
+  /* Cartões das telas (luxo.css) e linhas finas sobre eles */
+  --painel:         #141415;
+  --linha:          rgb(255 255 255 / .08);
+  --linha-forte:    rgb(255 255 255 / .1);
+
+  /* Amarelo do sinal: aviso "ainda não confirmado" e botão do sinal */
+  --ouro:           #d4a24a;
+  --ouro-borda:     #b8862e;
+  --ouro-texto:     #f0c46a;
+  --sobre-ouro:     #1a1206;
+
+  --logo-lash:      #c43c3c;                 /* "Lash" do logo; texto grande, contraste 3.8 */
 
   /* Sombra e véu dos modais */
   --sombra:         rgba(0, 0, 0, .5);
@@ -112,12 +170,16 @@ a { color: var(--destaque-texto); text-decoration: none; }
   font-weight: 400; letter-spacing: 0; font-size: 2.3rem; line-height: 1;
   color: var(--texto);
 }
-.topo-logo span { color: #c43c3c; }   /* vinho mais fechado; texto grande, contraste 3.8 */
+.topo-logo span { color: var(--logo-lash); }
 .topo-nav { margin-left: auto; display: flex; align-items: center; gap: .35rem; }
 .topo-nav a, .topo-nav button {
   padding: .5rem .7rem; border-radius: var(--raio-s);
   font-size: .82rem; color: var(--texto-suave);
   background: none; border: none; cursor: pointer; font-family: inherit;
+}
+.topo-nav .btn-tema {
+  display: grid; place-items: center; width: 36px; height: 36px; padding: 0;
+  border: 1px solid var(--borda-2); border-radius: 999px; color: var(--texto-2);
 }
 .topo-nav a.ativo { color: var(--destaque-texto); background: var(--destaque-suave); }
 
@@ -494,7 +556,7 @@ select.entrada { appearance: none; background-image: none; cursor: pointer; }
   font-family: 'Great Vibes', var(--fonte-titulo);
   font-size: 2.4rem; line-height: 1; color: var(--texto);
 }
-.rodape-marca span { color: #c43c3c; }
+.rodape-marca span { color: var(--logo-lash); }
 .rodape-ornamento {
   display: flex; align-items: center; justify-content: center; gap: .7rem;
   margin: .9rem 0 2rem; color: var(--destaque-texto);

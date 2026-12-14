@@ -17,7 +17,7 @@
 /* ── Topo ── */
 .tela-luxo .topo {
   background: var(--fundo-vidro);
-  border-bottom-color: rgb(255 255 255 / .07);
+  border-bottom-color: var(--linha);
 }
 .tela-luxo .topo-nav a, .tela-luxo .topo-nav button { border-radius: 999px; padding: .5rem .9rem; }
 
@@ -46,8 +46,8 @@
 
 /* ── Cartões ── */
 .tela-luxo .painel {
-  background: #141415;
-  border: 1px solid rgb(255 255 255 / .08);
+  background: var(--painel);
+  border: 1px solid var(--linha);
   border-radius: 18px;
   padding: 1.4rem 1.25rem;
 }
@@ -59,14 +59,14 @@
 }
 .tela-luxo .painel-titulo::after {
   content: ""; flex: 1; height: 1px;
-  background: rgb(255 255 255 / .08);
+  background: var(--linha);
 }
 
 /* ── Serviços ── */
 .tela-luxo .servico {
   border-radius: 16px; padding: 1rem 1.1rem;
   background: var(--fundo);
-  border-color: rgb(255 255 255 / .09);
+  border-color: var(--linha);
 }
 .tela-luxo .servico[aria-pressed="true"] {
   border-color: var(--destaque-texto);
@@ -83,13 +83,13 @@
 .tela-luxo .slot {
   border-radius: 999px;
   background: var(--fundo);
-  border-color: rgb(255 255 255 / .1);
+  border-color: var(--linha-forte);
   font-weight: 500;
 }
 .tela-luxo .slot[aria-pressed="true"] { background: var(--destaque); border-color: var(--destaque); }
 
 /* ── Resumo e botões ── */
-.tela-luxo .resumo-linha { border-bottom-color: rgb(255 255 255 / .07); }
+.tela-luxo .resumo-linha { border-bottom-color: var(--linha); }
 .tela-luxo .resumo-rot { font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; align-self: center; }
 .tela-luxo .btn-destaque {
   min-height: 3.4rem; border-radius: 999px;
@@ -203,22 +203,22 @@
 }
 .pix-linha span { color: var(--texto-suave); font-size: .9rem; }
 .pix-chave { word-break: break-all; text-align: right; }
-.selo-pendente { background: color-mix(in srgb, #d4a24a 18%, transparent); color: #e0b45e; }
+.selo-pendente { background: color-mix(in srgb, var(--ouro) 18%, transparent); color: var(--ouro-texto); }
 
 /* Aviso "ainda não confirmado": precisa saltar aos olhos */
 .alerta-confirmar {
   text-align: left; margin: 0 0 1.4rem; padding: 1.1rem 1.2rem;
-  border-radius: 16px; border: 1px solid #b8862e;
-  background: color-mix(in srgb, #d4a24a 14%, var(--superficie));
+  border-radius: 16px; border: 1px solid var(--ouro-borda);
+  background: color-mix(in srgb, var(--ouro) 14%, var(--superficie));
 }
 .alerta-confirmar strong {
   display: flex; align-items: center; gap: .55rem;
-  color: #f0c46a; font-size: 1.02rem; font-weight: 600;
+  color: var(--ouro-texto); font-size: 1.02rem; font-weight: 600;
 }
 .alerta-confirmar strong::before {
   content: "!"; flex: none; display: grid; place-items: center;
   width: 1.5rem; height: 1.5rem; border-radius: 50%;
-  background: #d4a24a; color: #1a1206; font-size: .9rem; font-weight: 700;
+  background: var(--ouro); color: var(--sobre-ouro); font-size: .9rem; font-weight: 700;
 }
 .alerta-confirmar ol { margin: .7rem 0 0 1.2rem; padding: 0; color: var(--texto); line-height: 1.7; }
 .alerta-confirmar p { margin: .5rem 0 .8rem; color: var(--texto); font-size: .9rem; }
@@ -226,7 +226,7 @@
 /* Link discreto em forma de botão (ficha: "Prefere mandar em texto?") */
 .btn-link {
   display: block; margin-inline: auto; background: none; border: 0;
-  color: var(--destaque-texto, #d45a5a); font: inherit; font-size: .9rem;
+  color: var(--destaque-texto); font: inherit; font-size: .9rem;
   text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: .4rem;
 }
 
