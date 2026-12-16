@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<!-- Tela de entrar sempre no tema claro (#F5EEE4), pedido da Giovanna.
+     Não usa tema.js: aqui não tem o botão de trocar. -->
+<html lang="pt-BR" data-tema="claro">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,8 +21,7 @@
 
   <div class="acesso-foto" aria-hidden="true">
     <picture>
-      <source media="(min-width: 960px)" srcset="/imagens/giovanna-larga.jpg" width="2344" height="1882">
-      <img src="/imagens/giovanna.jpg" alt="" width="800" height="789" fetchpriority="high">
+      <img src="/imagens/giovanna-pincas.jpg" alt="" width="800" height="789" fetchpriority="high">
     </picture>
     <svg class="acesso-foto-curva" viewBox="0 0 400 80" preserveAspectRatio="none"><path d="M-10 70 C 120 10, 280 0, 410 40"/></svg>
   </div>
@@ -79,7 +80,7 @@
             <label class="rotulo sr-only" for="cadTelefone">WhatsApp</label>
             <div class="pilula-campo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><input class="entrada" type="tel" id="cadTelefone" autocomplete="tel"
                    placeholder="(31) 90000-0000" inputmode="numeric" required></div>
-            <div class="dica">É por aqui que a Giovanna Lash fala com você sobre o horário.</div>
+            <div class="dica">É por aqui que a Giovanna fala com você sobre o horário.</div>
             <div class="erro-campo" id="erroCadTelefone">Informe um telefone válido.</div>
           </div>
           <div class="campo">
@@ -114,7 +115,7 @@
             <label class="rotulo sr-only" for="recEmail">Email da conta</label>
             <div class="pilula-campo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><input class="entrada" type="email" id="recEmail" autocomplete="email"
                    placeholder="voce@email.com" required></div>
-            <div class="dica">Enviamos um link para você criar uma senha nova.</div>
+            <div class="dica">Vamos mandar um link para você criar uma senha nova.</div>
           </div>
           <button class="btn btn-destaque btn-bloco" type="submit" id="btnRecuperar">
             Enviar link
@@ -206,18 +207,10 @@
     <!-- Sobre ela -->
     <section class="ap-secao">
       <div class="ap-caixa ap-duas">
-        <div class="ap-fotos-sobre revelar">
-          <figure class="ap-foto-sobre">
-            <img src="/imagens/trabalhos/detalhe.jpg" alt="Close de uma sobrancelha com brow lamination"
-                 width="720" height="1280" loading="lazy">
-            <figcaption>Brow Lamination</figcaption>
-          </figure>
-          <figure class="ap-foto-sobre">
-            <img src="/imagens/trabalhos/manutencao.jpg" alt="Cílios antes e depois da manutenção"
-                 width="720" height="1280" loading="lazy">
-            <figcaption>Manutenção de cílios<small>antes e depois</small></figcaption>
-          </figure>
-        </div>
+        <figure class="ap-foto-ela revelar">
+          <img src="/imagens/giovanna-sobre.jpg" alt="Retrato da Giovanna"
+               width="800" height="789" loading="lazy">
+        </figure>
         <div>
           <p class="ap-rotulo revelar">Sobre mim</p>
           <h2 class="ap-titulo revelar">Oi, eu sou a <em>Giovanna</em></h2>
@@ -239,12 +232,12 @@
           <p class="ap-texto revelar">Toque numa foto para ver maior.</p>
         </div>
         <div class="ap-galeria">
-          <button type="button" class="revelar" data-foto="1"><img src="/imagens/trabalhos/trabalho-1.jpg" alt="Cliente com extensão de cílios volumosa" width="800" height="1200" loading="lazy"></button>
-          <button type="button" class="revelar" data-foto="2"><img src="/imagens/trabalhos/trabalho-2.jpg" alt="Cliente com extensão de cílios e sobrancelhas alinhadas" width="800" height="1200" loading="lazy"></button>
-          <button type="button" class="revelar" data-foto="3"><img src="/imagens/trabalhos/trabalho-3.jpg" alt="Cliente com design de sobrancelhas" width="800" height="1200" loading="lazy"></button>
-          <button type="button" class="revelar" data-foto="4"><img src="/imagens/trabalhos/trabalho-4.jpg" alt="Cliente com cílios e sobrancelhas feitos" width="800" height="1200" loading="lazy"></button>
-          <button type="button" class="revelar" data-foto="5"><img src="/imagens/trabalhos/trabalho-5.jpg" alt="Cliente com extensão de cílios" width="800" height="1200" loading="lazy"></button>
-          <button type="button" class="revelar" data-foto="6"><img src="/imagens/trabalhos/trabalho-6.jpg" alt="Cliente com extensão de cílios fio a fio" width="800" height="1200" loading="lazy"></button>
+          <button type="button" class="revelar" data-foto="1"><img src="/imagens/trabalhos/trabalho-1.jpg" alt="Cliente com extensão de cílios volume brasileiro" width="800" height="1200" loading="lazy"><span class="ap-legenda">Volume Brasileiro</span></button>
+          <button type="button" class="revelar" data-foto="2"><img src="/imagens/trabalhos/trabalho-2.jpg" alt="Cliente com extensão de cílios volume brasileiro" width="800" height="1200" loading="lazy"><span class="ap-legenda">Volume Brasileiro</span></button>
+          <button type="button" class="revelar" data-foto="3"><img src="/imagens/trabalhos/trabalho-3.jpg" alt="Cliente com design de sobrancelhas com henna" width="800" height="1200" loading="lazy"><span class="ap-legenda">Design de Sobrancelhas com Henna</span></button>
+          <button type="button" class="revelar" data-foto="4"><img src="/imagens/trabalhos/trabalho-4.jpg" alt="Cliente com extensão de cílios volume rímel" width="800" height="1200" loading="lazy"><span class="ap-legenda">Volume Rímel</span></button>
+          <button type="button" class="revelar" data-foto="5"><img src="/imagens/trabalhos/trabalho-5.jpg" alt="Cliente com extensão de cílios volume egípcio" width="800" height="1200" loading="lazy"><span class="ap-legenda">Volume Egípcio</span></button>
+          <button type="button" class="revelar" data-foto="6"><img src="/imagens/trabalhos/trabalho-6.jpg" alt="Cliente com extensão de cílios volume egípcio" width="800" height="1200" loading="lazy"><span class="ap-legenda">Volume Egípcio</span></button>
         </div>
       </div>
     </section>
@@ -275,7 +268,7 @@
         </div>
         <ol class="ap-passos">
           <li class="revelar"><span>1</span><strong>Crie sua conta</strong>Leva um minuto: nome, WhatsApp e email.</li>
-          <li class="revelar"><span>2</span><strong>Escolha serviço e horário</strong>A agenda mostra só os horários livres de verdade.</li>
+          <li class="revelar"><span>2</span><strong>Escolha serviço e horário</strong>A agenda só mostra os horários livres.</li>
           <li class="revelar"><span>3</span><strong>Ficha e sinal</strong>Preencha a ficha de anamnese e envie o sinal pelo Pix, no WhatsApp.</li>
           <li class="revelar"><span>4</span><strong>É só vir</strong>A Giovanna confere o sinal e confirma seu horário.</li>
         </ol>
@@ -306,6 +299,7 @@
   <!-- Foto ampliada da galeria -->
   <dialog class="ap-ampliada" id="fotoAmpliada" aria-label="Foto ampliada">
     <img alt="">
+    <p class="ap-amp-legenda"></p>
     <button type="button" class="ap-amp-fechar" data-amp="fechar" aria-label="Fechar">✕</button>
     <button type="button" class="ap-amp-seta ap-amp-ant" data-amp="-1" aria-label="Foto anterior">‹</button>
     <button type="button" class="ap-amp-seta ap-amp-prox" data-amp="1" aria-label="Próxima foto">›</button>

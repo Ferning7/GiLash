@@ -310,3 +310,61 @@ body.tela-acesso { background: #000; }
   .tela-acesso .acesso-logo { font-size: 4.4rem; text-shadow: none; }
   .tela-acesso .titulo-pagina { font-size: 2.4rem; margin-top: 1.6rem; }
 }
+
+/* ════════════════════════════════════════════════════════════
+   10. Tema claro (#F5EEE4), pedido da Giovanna.
+   entrar.html já nasce com data-tema="claro"; aqui só trocamos as cores
+   que os blocos acima deixaram fixas para o fundo preto. A foto continua
+   em preto e branco e agora esvai no creme.
+   ════════════════════════════════════════════════════════════ */
+:root[data-tema="claro"] body.tela-acesso { background: var(--fundo); }
+:root[data-tema="claro"] .tela-acesso .acesso-logo { text-shadow: 0 1px 14px rgb(245 238 228 / .9); }
+:root[data-tema="claro"] .tela-acesso .acesso-logo span { color: #8B0000; }
+:root[data-tema="claro"] .tela-acesso .acesso-assinatura { color: #6E6056; }
+:root[data-tema="claro"] .tela-acesso .acesso-assinatura i { background: #C9A9A0; }
+
+:root[data-tema="claro"] .tela-acesso .pilula-campo .entrada {
+  background: #FFFBF6; color: var(--texto); border-color: #DCC7BC;
+}
+:root[data-tema="claro"] .tela-acesso .pilula-campo .entrada::placeholder { color: #978879; }
+:root[data-tema="claro"] .tela-acesso .pilula-campo > svg { stroke: #8B0000; opacity: .75; }
+:root[data-tema="claro"] .tela-acesso .pilula-campo .entrada:focus {
+  border-color: #8B0000; box-shadow: 0 0 0 3px rgb(139 0 0 / .12);
+}
+:root[data-tema="claro"] .tela-acesso .pilula-campo .entrada:-webkit-autofill,
+:root[data-tema="claro"] .tela-acesso .pilula-campo .entrada:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--texto); caret-color: var(--texto);
+  box-shadow: 0 0 0 100px #FFFBF6 inset;
+}
+
+:root[data-tema="claro"] .tela-acesso .sub-pagina,
+:root[data-tema="claro"] .tela-acesso .link-sublinhado { color: var(--texto-suave); }
+:root[data-tema="claro"] .tela-acesso #rodapeLogin { color: var(--texto-apagado); }
+:root[data-tema="claro"] .tela-acesso #rodapeLogin .btn-fantasma {
+  color: #8B0000; border-bottom-color: rgb(139 0 0 / .35);
+}
+:root[data-tema="claro"] .tela-acesso .acesso-rodape { border-top-color: var(--borda); }
+:root[data-tema="claro"] .tela-acesso .acesso-redes a { border-color: var(--borda); color: #8B0000; }
+@media (hover: hover) {
+  :root[data-tema="claro"] .tela-acesso .link-sublinhado:hover { color: var(--texto); border-bottom-color: #8B0000; }
+  :root[data-tema="claro"] .tela-acesso #rodapeLogin .btn-fantasma:hover { color: #a50f0f; border-bottom-color: #a50f0f; }
+}
+
+/* 11. Celular: menos zoom na foto das pinças.
+   Com a tela baixa a faixa da foto fica com ~200 px de altura, e o corte
+   "cover" mostrava só a testa. Aqui a foto ocupa 80% da largura sobre um
+   fundo preto (o da própria foto), o rosto sobe para cima do logo, e o
+   degradê para o creme passa a ser feito no conjunto. */
+@media (max-width: 767px) {
+  .tela-acesso .acesso-foto {
+    background: #000;
+    -webkit-mask-image: linear-gradient(180deg, #000 45%, rgb(0 0 0 / .6) 72%, transparent 100%);
+            mask-image: linear-gradient(180deg, #000 45%, rgb(0 0 0 / .6) 72%, transparent 100%);
+  }
+  .tela-acesso .acesso-foto img {
+    width: 80%; margin: 0 auto;
+    object-position: 50% 58%;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  }
+}

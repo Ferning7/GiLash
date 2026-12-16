@@ -47,6 +47,21 @@ const DESCRICOES = {
     foto: '/imagens/trabalhos/manutencao-depois.jpg',
     texto: 'As extensões permitem de 4 a 5 manutenções. Para fazer a manutenção, você precisa voltar com pelo menos 50% dos fios em cada olho; abaixo disso, é cobrado o valor de uma nova aplicação. Não é feita manutenção de trabalho de outra profissional: nesse caso, é cobrada a remoção.',
   },
+  'brow lamination': {
+    foto: '/imagens/trabalhos/brow-lamination.jpg',
+    texto: 'Técnica que alinha e deixa os fios naturais mais maleáveis, para penteá-los e direcioná-los para cima. Deixa as sobrancelhas mais levantadas, alinhadas e com aspecto volumoso.',
+  },
+  // Texto escrito por nós a pedido; a Giovanna ainda vai revisar.
+  'manutencao brow lamination': {
+    foto: '/imagens/trabalhos/brow-lamination.jpg',
+    texto: 'Reaplicação da brow lamination para manter os fios alinhados e levantados. Indicada quando o efeito começa a sair e os fios voltam ao formato natural.',
+  },
+  'design de sobrancelhas': {
+    texto: 'Procedimento que valoriza o formato natural das sobrancelhas, respeitando o desenho do rosto, para um resultado harmonioso e bem definido.',
+  },
+  'design de sobrancelhas com henna': {
+    texto: 'Além do design personalizado, a henna preenche visualmente as falhas e destaca o formato das sobrancelhas, com um efeito mais marcado e definido.',
+  },
 };
 
 const MAIS = html`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>`;
@@ -78,7 +93,7 @@ function grupo(titulo, icone, lista) {
               <i class="ap-mais">${MAIS}</i>
             </summary>
             <div class="ap-descricao">
-              <img src="${d.foto}" alt="" width="360" height="360" loading="lazy">
+              ${d.foto && html`<img src="${d.foto}" alt="" width="360" height="360" loading="lazy">`}
               <div>
                 <p>${d.texto}</p>
                 ${d.duracao && html`<p class="ap-duracao">${d.duracao}</p>`}
@@ -186,6 +201,8 @@ function mostrarFoto(i) {
   const img = dialogo.querySelector('img');
   img.src = fotos[atual].src;
   img.alt = fotos[atual].alt;
+  dialogo.querySelector('.ap-amp-legenda').textContent =
+    fotos[atual].parentElement.querySelector('.ap-legenda')?.textContent ?? '';
 }
 um('.ap-galeria')?.addEventListener('click', (e) => {
   const b = e.target.closest('[data-foto]');

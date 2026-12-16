@@ -7,7 +7,7 @@ const $ = (id) => document.getElementById(id);
 
 const PAINEIS = {
   login:     { painel: 'painelLogin',     titulo: 'Bem-vinda',     sub: 'Entre na sua conta para agendar seu horário.' },
-  cadastro:  { painel: 'painelCadastro',  titulo: 'Criar conta',   sub: 'Leva menos de um minuto. Depois é só escolher o horário.' },
+  cadastro:  { painel: 'painelCadastro',  titulo: 'Criar conta',   sub: 'Leva um minuto. Depois é só escolher o horário.' },
   recuperar: { painel: 'painelRecuperar', titulo: 'Recuperar senha', sub: 'Informe o email da sua conta.' },
   nova:      { painel: 'painelNovaSenha', titulo: 'Nova senha',    sub: 'Escolha uma senha para voltar a acessar sua conta.' },
 };
