@@ -1,6 +1,6 @@
 import { Hono } from 'hono';
 import { db } from '../lib/db.js';
-import { exigeLogin } from '../lib/auth.js';
+import { exigeLogin, suspeita } from '../lib/auth.js';
 import { responderErro } from '../lib/erros.js';
 import { enviarEmail, emailNovoAgendamento, emailCancelamento } from '../lib/email.js';
 import { avisarGiovanna } from '../lib/alerta.js';
@@ -12,6 +12,7 @@ const app = new Hono();
 app.use('*', exigeLogin);
 
 const DATA_ISO = /^\d{4}-\d{2}-\d{2}$/;
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 // Valida a FAIXA, não só o formato. `\d{2}:\d{2}` aceitava "99:99", que
 // passava por aqui e só estourava no Postgres — devolvendo 500 onde o
@@ -101,6 +102,10 @@ app.get('/meus', async (c) => {
 app.post('/:id/cancelar', async (c) => {
   const u  = c.get('usuario');
   const id = c.req.param('id');
+  if (!UUID.test(id)) {
+    suspeita(c, 'id-invalido', 'Pedido com código de agendamento inventado', `Conta: ${u.email}`);
+    return c.json({ erro: 'Agendamento não encontrado.' }, 404);
+  }
   const { remarcar } = await c.req.json().catch(() => ({}));
   const sb = db(c.env);
 
@@ -113,7 +118,12 @@ app.post('/:id/cancelar', async (c) => {
     .maybeSingle();
 
   if (buscaErro) return responderErro(c, buscaErro, 'buscar o agendamento');
-  if (!ag)       return c.json({ erro: 'Agendamento não encontrado.' }, 404);
+  if (!ag) {
+    // O site só oferece cancelar os horários da própria cliente: um id
+    // que não é dela veio de alguém mexendo na requisição.
+    suspeita(c, 'cancelar-alheio', 'Tentativa de cancelar horário de outra pessoa', `Conta: ${u.email}`);
+    return c.json({ erro: 'Agendamento não encontrado.' }, 404);
+  }
 
   if (ag.status === 'cancelado') return c.json({ erro: 'Esse agendamento já foi cancelado.' }, 409);
   if (ag.data < hojeBrasilia())  return c.json({ erro: 'Não dá para cancelar um horário que já passou.' }, 409);

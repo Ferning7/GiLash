@@ -66,12 +66,23 @@ export function avisarQueda(env, contexto, error) {
  */
 export { FORA_DO_AR };
 
+// invalid_text_representation, datetime inválido/fora da faixa, número fora da faixa
+const ENTRADA_INVALIDA = new Set(['22P02', '22007', '22008', '22003']);
+
 export function traduzirErro(error, contexto = 'processar a solicitação') {
   const codigo = (error?.message || '').trim();
 
   if (MENSAGENS[codigo]) {
     const [status, erro] = MENSAGENS[codigo];
     return { status, erro, codigo };
+  }
+
+  // Texto que o Postgres não consegue converter (id que não é UUID, data
+  // impossível, número fora da faixa) é erro de quem pediu, não do
+  // sistema: 400 e sem alerta. Antes virava 500 e mandava alerta, então
+  // qualquer um disparava alertas no Telegram com um id inventado.
+  if (ENTRADA_INVALIDA.has(error?.code)) {
+    return { status: 400, erro: 'Dados inválidos.', codigo: 'ENTRADA_INVALIDA' };
   }
 
   console.error(`[erro] ao ${contexto}:`, error?.message, error?.details ?? '');

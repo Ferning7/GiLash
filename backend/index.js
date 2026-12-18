@@ -20,6 +20,8 @@ const app = new Hono();
 app.use('*', async (c, next) => {
   await next();
 
+  // Força HTTPS por um ano: o navegador nem tenta abrir em http://
+  c.header('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
   c.header('X-Content-Type-Options', 'nosniff');
   c.header('X-Frame-Options', 'DENY');
   c.header('Referrer-Policy', 'strict-origin-when-cross-origin');

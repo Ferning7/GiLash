@@ -63,7 +63,7 @@ try {
   const DATA = proximaTerca();
 
   const criado = await (await api('/api/agendamentos', A.token, { method: 'POST',
-    body: JSON.stringify({ servico: 'Corte Masculino', data: DATA, horario: '09:00' }) })).json();
+    body: JSON.stringify({ servico: 'Design de Sobrancelhas', data: DATA, horario: '09:00' }) })).json();
   const idDeA = criado.agendamento?.id;
   ok(!!idDeA, 'A criou o próprio agendamento', JSON.stringify(criado).slice(0, 90));
 
@@ -101,7 +101,7 @@ try {
   ok(pB[0]?.bloqueado === true, 'cliente bloqueado NÃO se desbloqueia', String(pB[0]?.bloqueado));
 
   const agBloq = await (await api('/api/agendamentos', B.token, { method: 'POST',
-    body: JSON.stringify({ servico: 'Corte Masculino', data: DATA, horario: '11:00' }) })).json();
+    body: JSON.stringify({ servico: 'Design de Sobrancelhas', data: DATA, horario: '11:00' }) })).json();
   ok(agBloq.codigo === 'CLIENTE_BLOQUEADO', 'e não consegue agendar', agBloq.codigo ?? JSON.stringify(agBloq).slice(0, 60));
 
   // ══════════════════════════════════════════════════════════
@@ -179,8 +179,8 @@ try {
   // ══════════════════════════════════════════════════════════
   console.log('\n▶ 5. Validação de entrada');
   const casos = [
-    ['data inválida',      { servico: 'Corte Masculino', data: 'nao-e-data', horario: '09:00' }],
-    ['horário inválido',   { servico: 'Corte Masculino', data: DATA, horario: '99:99' }],
+    ['data inválida',      { servico: 'Design de Sobrancelhas', data: 'nao-e-data', horario: '09:00' }],
+    ['horário inválido',   { servico: 'Design de Sobrancelhas', data: DATA, horario: '99:99' }],
     ['serviço inexistente',{ servico: 'Massagem Tailandesa', data: DATA, horario: '09:00' }],
     ['corpo vazio',        {}],
   ];
@@ -212,6 +212,7 @@ try {
   ok(h.get('x-content-type-options') === 'nosniff', 'nosniff presente');
   ok(/frame-ancestors 'none'/.test(csp), "frame-ancestors 'none'");
   ok(!h.get('x-powered-by'), 'sem X-Powered-By revelando a stack');
+  ok(/max-age=\d{7,}/.test(h.get('strict-transport-security') ?? ''), 'HTTPS forçado (HSTS)', h.get('strict-transport-security'));
 
 } catch (e) {
   fail++; console.log('\n✗ ERRO NO TESTE:', e.message);
