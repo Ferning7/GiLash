@@ -181,6 +181,8 @@ a { color: var(--destaque-texto); text-decoration: none; }
   display: grid; place-items: center; width: 36px; height: 36px; padding: 0;
   border: 1px solid var(--borda-2); border-radius: 999px; color: var(--texto-2);
 }
+/* Vence o padding dos botões do menu (aqui, no celular e no luxo.css), que tirava o ícone do centro */
+.topo-nav button.btn-tema[data-trocar-tema] { padding: 0; }
 .topo-nav a.ativo { color: var(--destaque-texto); background: var(--destaque-suave); }
 
 main { padding: 1.5rem 0 4rem; }
@@ -633,4 +635,17 @@ button.resumo-linha:disabled .resumo-editar { visibility: hidden; }
 .aviso-instavel button {
   position: absolute; right: .6rem; top: 50%; transform: translateY(-50%);
   background: none; border: 0; color: #fff; font-size: 1rem; cursor: pointer; padding: .3rem;
+}
+
+/* ── Troca de tema animada (js/tema.js) ───────────────────── */
+/* O círculo é animado no tema.js; aqui sai o esmaecer padrão do
+   navegador, e as cores trocam de uma vez dentro do círculo. */
+.trocando-tema::view-transition-old(root),
+.trocando-tema::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.trocando-tema *, .trocando-tema *::before, .trocando-tema *::after { transition: none !important; }
+.trocando-tema [data-trocar-tema] svg { animation: virar-tema .6s cubic-bezier(.2, .8, .3, 1); }
+@keyframes virar-tema { from { transform: rotate(-120deg) scale(.4); } }
+
+.esmaecendo-tema, .esmaecendo-tema *, .esmaecendo-tema *::before, .esmaecendo-tema *::after {
+  transition: background-color .4s, color .4s, border-color .4s, fill .4s, stroke .4s !important;
 }

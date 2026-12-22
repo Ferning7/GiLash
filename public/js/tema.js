@@ -46,9 +46,46 @@
     pintarBotoes(tema);
   }
 
-  function escolher(tema) {
+  // O tema novo se abre em círculo a partir do botão tocado. Navegador
+  // sem View Transitions faz só um esmaecer das cores, e quem pediu menos
+  // movimento no aparelho troca direto.
+  var trocas = 0;
+  function animar(tema, botao) {
+    var pouco = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (pouco) return aplicar(tema);
+
+    var esta = ++trocas;
+    // Num toque duplo, só a última troca limpa as classes
+    function limpar() {
+      if (esta === trocas) raiz.classList.remove('trocando-tema', 'esmaecendo-tema');
+    }
+
+    if (!document.startViewTransition) {
+      raiz.classList.add('esmaecendo-tema');
+      aplicar(tema);
+      setTimeout(limpar, 450);
+      return;
+    }
+
+    var r = botao.getBoundingClientRect();
+    var x = r.left + r.width / 2, y = r.top + r.height / 2;
+    var raio = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+
+    raiz.classList.add('trocando-tema');
+    var troca = document.startViewTransition(function () { aplicar(tema); });
+    troca.ready.then(function () {
+      raiz.animate(
+        { clipPath: ['circle(0 at ' + x + 'px ' + y + 'px)', 'circle(' + raio + 'px at ' + x + 'px ' + y + 'px)'] },
+        { duration: 600, easing: 'cubic-bezier(.45, 0, .2, 1)', pseudoElement: '::view-transition-new(root)' }
+      );
+    }).catch(function () { /* interrompida por outro toque: o tema já trocou */ });
+    troca.finished.then(limpar, limpar);
+  }
+
+  function escolher(tema, botao) {
+    var igual = tema === lido();
     try { localStorage.setItem(CHAVE, tema); } catch (e) {}
-    aplicar(tema);
+    if (igual) aplicar(tema); else animar(tema, botao);
   }
 
   aplicar(lido());
@@ -58,6 +95,6 @@
     var t = e.target.closest && e.target.closest('[data-trocar-tema], [data-tema-escolha]');
     if (!t) return;
     var escolha = t.getAttribute('data-tema-escolha');
-    escolher(escolha || (lido() === 'claro' ? 'escuro' : 'claro'));
+    escolher(escolha || (lido() === 'claro' ? 'escuro' : 'claro'), t);
   });
 })();
