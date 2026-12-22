@@ -84,7 +84,7 @@
   .acao-btn:hover        { background: var(--superficie); color: var(--texto); }
   .acao-sinal:hover      { background: var(--ouro); color: var(--sobre-ouro); }
   .acao-ok:hover         { background: var(--sucesso); color: var(--sobre-cor); }
-  .acao-perigo:hover     { background: var(--erro); border-color: var(--erro); color: var(--texto); }
+  .acao-perigo:hover     { background: var(--erro); border-color: var(--erro); color: var(--sobre-cor); }
 }
 
 /* Atendido: verde na lateral e na hora, para bater o olho e saber
@@ -96,6 +96,25 @@
 }
 .faixa.atendida .faixa-hora { color: var(--sucesso); }
 .faixa.atendida .faixa-nome { color: var(--texto-suave); }
+
+/* Grupo "Atendidos", embaixo da agenda do dia */
+.atendidos { margin-top: 1rem; padding-top: .4rem; border-top: 1px solid var(--borda); }
+.atendidos summary {
+  display: flex; align-items: center; gap: .5rem; min-height: 44px;
+  font-size: .85rem; font-weight: 600; color: var(--sucesso-texto);
+  cursor: pointer; list-style: none;
+}
+.atendidos summary::-webkit-details-marker { display: none; }
+.atendidos summary::after {
+  content: ''; width: 8px; height: 8px; margin: -4px .4rem 0 auto;
+  border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg);
+  transition: transform .2s;
+}
+.atendidos[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
+.atendidos-qtd {
+  min-width: 1.5rem; padding: .1rem .45rem; border-radius: 999px; text-align: center;
+  background: var(--sucesso-suave); border: 1px solid var(--sucesso); font-size: .76rem;
+}
 
 /* No celular os 4 botões comiam a largura e o nome virava "Mathe…".
    Descem para uma linha própria, e o texto fica com a linha inteira. */

@@ -25,6 +25,7 @@ const estado = {
   editandoAg: null,
   mesResumo: null,       // { ano, mes } da aba Resumo
   enviados: new Set(),   // itens de fila já tocados nesta sessão
+  verAtendidos: false,   // grupo "Atendidos" da agenda do dia, aberto ou fechado
 };
 
 // ════════════════════════════════════════════════════════════
@@ -160,7 +161,7 @@ function pintarLinhaTempo() {
 
   const diaPassado = estado.dia < hojeISO();
 
-  pintar(wrap, html`<div class="linha-tempo">${entradas.map(e => {
+  const faixa = (e) => {
     // Um dia inteiro atrás já passou, hora por hora. Sem o primeiro
     // termo, olhar ontem mostrava tudo como se ainda estivesse por vir.
     const passada = diaPassado || (ehHoje && e.hora < horaAgora);
@@ -251,7 +252,27 @@ function pintarLinhaTempo() {
         <div class="faixa-hora">${e.hora}</div>
         <div class="faixa-corpo"><div class="faixa-titulo">livre · toque para encaixar</div></div>
       </div>`;
-  })}</div>`);
+  };
+
+  // Quem já foi atendido sai da lista e vai para um grupo embaixo, que
+  // abre com um toque: em cima fica só o que ainda pede atenção.
+  const jaAtendido = (e) => e.tipo === 'agendamento' && e.dado.status === 'concluido';
+  const atendidos  = entradas.filter(jaAtendido);
+  const pendentes  = entradas.filter(e => !jaAtendido(e));
+
+  pintar(wrap, html`
+    ${pendentes.length > 0
+      ? html`<div class="linha-tempo">${pendentes.map(faixa)}</div>`
+      : html`<div class="vazio">Todos os atendimentos deste dia foram concluídos.</div>`}
+    ${atendidos.length > 0 && html`
+      <details class="atendidos" ${estado.verAtendidos ? 'open' : ''}>
+        <summary>Atendidos <span class="atendidos-qtd">${atendidos.length}</span></summary>
+        <div class="linha-tempo">${atendidos.map(faixa)}</div>
+      </details>`}`);
+
+  // A lista é refeita a cada ação; sem guardar, o grupo fecharia sozinho
+  const grupo = wrap.querySelector('.atendidos');
+  grupo?.addEventListener('toggle', () => { estado.verAtendidos = grupo.open; });
 }
 
 function mudarDia(delta) {

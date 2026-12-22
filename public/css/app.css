@@ -509,17 +509,18 @@ select.entrada { appearance: none; background-image: none; cursor: pointer; }
   a:hover { color: var(--destaque-texto-claro); }
   .topo-nav a:hover, .topo-nav button:hover { background: var(--superficie); color: var(--texto); }
   .btn:hover:not(:disabled) { background: var(--borda); }
-  .btn-destaque:hover:not(:disabled) { background: var(--destaque-claro); border-color: var(--destaque-claro); }
-  .btn-perigo:hover:not(:disabled) { background: var(--erro); color: var(--texto); }
+  .btn-destaque:hover:not(:disabled) { background: var(--destaque-claro); border-color: var(--destaque-claro); color: var(--sobre-destaque); } /* a cor vence o a:hover acima */
+  .btn-perigo:hover:not(:disabled) { background: var(--erro); color: var(--sobre-cor); }
   .btn-fantasma:hover:not(:disabled) { background: var(--superficie-2); color: var(--texto); }
-  .btn-zap:hover { background: var(--sucesso); color: var(--sobre-cor); }
+  .btn-zap:hover:not(:disabled) { background: var(--sucesso); color: var(--sobre-cor); } /* o :not empata com .btn:hover, senão o fundo de lá vence */
   .modal-btn-cancel:hover { background: var(--superficie-2); color: var(--texto); }
   .modal-btn-confirm:hover { background: var(--destaque-claro); }
+  .modal-btn-confirm.perigo:hover { background: var(--erro); color: var(--sobre-cor); }
   .slot:hover:not(:disabled) { border-color: var(--destaque-texto); color: var(--destaque-texto); }
   .cal-seta:hover:not(:disabled) { border-color: var(--destaque-texto); color: var(--destaque-texto); }
   .cal-dia:hover:not(:disabled) { border-color: var(--destaque-texto); }
   .icone-btn:hover { background: var(--superficie); color: var(--texto); }
-  .icone-btn.perigo:hover { background: var(--erro); border-color: var(--erro); color: var(--texto); }
+  .icone-btn.perigo:hover { background: var(--erro); border-color: var(--erro); color: var(--sobre-cor); }
   .icone-btn.ok:hover { background: var(--sucesso); border-color: var(--sucesso); color: var(--sobre-cor); }
   .servico:hover { border-color: var(--destaque-texto); }
 }

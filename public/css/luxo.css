@@ -108,7 +108,7 @@
 @media (hover: hover) {
   .tela-luxo .btn-destaque:hover:not(:disabled) .seta { transform: translateX(4px); }
   .tela-luxo .servico:hover { border-color: color-mix(in srgb, var(--destaque-texto) 55%, transparent); }
-  .tela-luxo .slot:hover:not(:disabled) { color: var(--texto); border-color: var(--destaque-texto); }
+  .tela-luxo .slot:hover:not(:disabled, [aria-pressed="true"]) { color: var(--texto); border-color: var(--destaque-texto); }
 }
 
 

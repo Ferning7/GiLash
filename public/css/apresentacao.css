@@ -60,10 +60,10 @@
 .ap-btn-claro    { background: #fff; border-color: #fff; color: var(--ap-vinho); }
 .ap-btn-vazado   { background: none; border-color: rgb(255 255 255 / .55); color: #fff; }
 @media (hover: hover) {
-  .ap-btn:hover          { background: var(--ap-vinho-2); border-color: var(--ap-vinho-2); transform: translateY(-1px); }
+  .ap-btn:hover          { background: var(--ap-vinho-2); border-color: var(--ap-vinho-2); color: #fff; transform: translateY(-1px); }
   .ap-btn-contorno:hover { background: var(--ap-vinho); color: #fff; }
   .ap-btn-claro:hover    { background: var(--ap-fundo); border-color: var(--ap-fundo); color: var(--ap-vinho); }
-  .ap-btn-vazado:hover   { background: rgb(255 255 255 / .12); border-color: #fff; }
+  .ap-btn-vazado:hover   { background: rgb(255 255 255 / .12); border-color: #fff; color: #fff; }
 }
 
 /* ── Selos com check ── */
@@ -271,10 +271,11 @@ details[open] .ap-mais { transform: rotate(180deg); background: color-mix(in srg
 }
 @keyframes conheca-entra { from { opacity: 0; translate: 0 12px; } }
 .conheca-seta svg {
-  width: 20px; height: 20px; fill: none; stroke: var(--destaque-texto); stroke-width: 1.8;
+  width: 20px; height: 20px; fill: none; stroke: #e07a7a; stroke-width: 1.8;
   stroke-linecap: round; stroke-linejoin: round;
   animation: conheca-pulo 1.6s ease-in-out 1s 3;
 }
+.conheca-seta:hover { color: #eee6e6; }   /* o fundo é sempre escuro: o vermelho do a:hover sumia aqui */
 .conheca-seta.sumiu { opacity: 0; visibility: hidden; }
 @keyframes conheca-pulo {
   0%, 100% { transform: translateY(0); }
